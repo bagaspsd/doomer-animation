@@ -1,0 +1,90 @@
+{
+ "shots_per_10s": [
+  1.313,
+  3.717
+ ],
+ "shot_len_median_s": [
+  2.014,
+  5.536
+ ],
+ "hard_cuts_per_10s": [
+  0.0,
+  0.05
+ ],
+ "dissolve_len_median_s": [
+  0.171,
+  0.411
+ ],
+ "transitions_per_10s": [
+  1.175,
+  3.566
+ ],
+ "dissolve_share_of_transitions": [
+  0.659,
+  1.0
+ ],
+ "moves_per_10s": [
+  2.46,
+  5.67
+ ],
+ "share_time_in_move": [
+  0.495,
+  1.0
+ ],
+ "move_len_median_s": [
+  0.729,
+  1.951
+ ],
+ "move_trans_extent_median_px": [
+  88.175,
+  442.825
+ ],
+ "move_zoom_extent_median_ln": [
+  0.14,
+  0.927
+ ],
+ "peak_trans_median_pctW_per_frame": [
+  0.488,
+  3.942
+ ],
+ "peak_zoom_median_pct_per_frame": [
+  1.006,
+  6.255
+ ],
+ "share_moves_parallax": [
+  0.626,
+  1.0
+ ],
+ "share_push_in": [
+  0.192,
+  0.589
+ ],
+ "share_non_zoom_moves": [
+  0.179,
+  0.771
+ ],
+ "whip_moves_per_min": [
+  1.647,
+  7.053
+ ],
+ "orbit_moves_per_min": [
+  0.0,
+  4.945
+ ],
+ "n_move_types": [
+  4.95,
+  9.05
+ ],
+ "share_shots_first_move_within_0.6s": [
+  0.739,
+  1.0
+ ],
+ "share_shots_with_move": [
+  0.779,
+  1.0
+ ],
+ "longest_blank_frame_run_s": [
+  0.0,
+  0.4
+ ]
+}

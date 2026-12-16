@@ -1,0 +1,29 @@
+[   0.1s] pass 1: every frame at 160 px (cuts, motion)
+[   3.3s] cuts and transitions
+[   4.8s] 1080x1920 30.0fps 23.3s, 697 frames read
+[   4.8s] camera moves (ECC every 3 frames)
+[   7.6s] frames at 4 fps, 540x960
+[  10.3s] colour and palette
+[  10.8s] faces (YuNet)
+[  12.3s] on-screen text (OCR on 93 frames)
+[  47.7s] transcribe (faster-whisper medium, CPU int8)
+[  82.3s] caption track: band read 8x a second, edges found to the frame
+[  85.9s] separating voice from music (Demucs htdemucs)
+[ 121.3s] boards and charts
+[ 122.6s] done with 2 warnings
+  ! grab: wanted 16 frames, got 0 (Unrecognized option '/filter:v'.
+Error splitting the argument list: Option not found
+)
+  ! grab: wanted 11 frames, got 0 (Unrecognized option '/filter:v'.
+Error splitting the argument list: Option not found
+)
+[  0.0s] loading AST and CLAP; music judged on the non-voice stem
+/root/.claude/skills/reverse-video/.venv/lib/python3.12/site-packages/transformers/audio_utils.py:860: UserWarning: At least one mel filter has all zero values. The value for `num_mel_filters` (128) may be set too high. Or, the value for `num_frequency_bins` (257) may be set too low.
+  warnings.warn(
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 60/203 [00:00<00:00, 599.52it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 1580.63it/s]
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 18711.18it/s]
+[  8.2s] tagging the non-voice stem every 1s
+[ 66.2s] classifying 6 sound-effect candidates
+[107.9s] voices
+[125.3s] done: listen.json and a Listening section in summary.md
+DONE

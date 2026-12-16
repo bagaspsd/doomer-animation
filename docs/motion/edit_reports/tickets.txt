@@ -1,0 +1,11 @@
+== tickets  63.3s  1898 frames @30 (source 30 fps)
+boundaries 17 = {'dissolve': 13, 'cut': 0, 'whiplink': 4}  cuts/10s 2.69  per-10s-window [3, 4, 3, 1, 4, 1, 1]
+shot length s {'mean': 3.51, 'median': 2.52, 'p10': 1.35, 'p90': 6.75, 'min': 0.5, 'max': 10.87}
+dissolve len frames {'median': 10.0, 'mean': 10.2, 'p10': 6.4, 'p90': 13.0, 'hist': {'5': 1, '6': 1, '8': 1, '9': 3, '10': 2, '12': 2, '13': 2, '16': 1}}  ms median 333  sharpness-dip 0.57
+direction continuity {'n_with_motion_both_sides': 5, 'frac_within_45deg': 0.2, 'median_angle_deg': 104.0}  moving frames 0.49  median speed px/f 1.5
+{'n': 17, 'median_off_ms': 0, 'mean_abs_off_ms': 109, 'within_40ms': 0.41, 'within_80ms': 0.47, 'within_120ms': 0.59, 'inside_word_pct': 0.24, 'random_within_40ms': 0.3, 'random_within_80ms': 0.56, 'random_within_120ms': 0.78, 'random_inside_word_pct': 0.35}
+in word gap 0.06 wpm 220
+boundary vs caption {'median_ms': 34, 'within_1f': 0.12, 'within_3f': 0.59, 'random_within_1f': 0.26, 'random_within_3f': 0.56}
+beats 27 fast moves {'n': 11, 'max_speed_px_f': 144.0, 'median_sharp_min': 0.96}
+captions {'n': 158, 'coverage': 0.995, 'dur_s_median': 0.3, 'dur_s_p10_p90': [0.17, 0.61], 'centre_x_median': 540, 'centre_y_frac_median': 0.703, 'text_h_px_median': 54, 'width_px_p10_median_p90': [116, 218, 412], 'pop_width_change_median': 0.0, 'onset_minus_word_onset_ms': {'median': -50, 'p10': -133, 'p90': 69}, 'words_per_caption_mean': 1.28, 'words_per_caption_hist': {'0': 16, '1': 91, '2': 43, '3': 7, '5': 1}}
+audio {'integrated_lufs': -14.0, 'peak_dbfs': -2.1, 'mid_side_db': -27.6, 'short_term_lufs_range': 3.5, 'band_db_rel_total': {'20-120': -18.3, '120-500': -1.2, '500-2k': -8.5, '2k-5k': -15.7, '5k-12k': -12.5}, 'voice_lufs': -14.1, 'bed_lufs': -32.8, 'voice_minus_bed_lu': 18.7, 'bed_source': 'demucs stems', 'hf_burst_db_at_boundaries': {'median': 11.2, 'p90': 20.7, 'frac_over_6db': 0.76}, 'hf_burst_db_random': {'median': 10.6, 'frac_over_6db': 0.75}, 'sfx_events': {'n': 55, 'per_min': 52.2, 'whoosh': 7, 'hit': 16, 'blip': 32, 'times': [2.083, 4.123, 5.723, 7.293, 7.963, 8.293, 23.523, 24.883, 28.273, 40.953, 42.003, 44.033, 47.303, 49.323, 50.333, 52.503, 52.943, 53.153, 54.323, 60.303, 61.573, 62.633, 63.033]}, 'sfx_at_edits': {'edits_with_whoosh_or_hit': 0.12, 'random_times': 0.22, 'window_s': [-0.25, 0.4], 'edits': 17}}

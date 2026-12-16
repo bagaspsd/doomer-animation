@@ -1,0 +1,61 @@
+{
+ "id": "tee",
+ "name": "Tee + trousers",
+ "desc": "plain short-sleeve tee, trousers, shoes",
+ "palette": {
+  "top": "#f6c473",
+  "trousers": "#5b7fe8",
+  "shoe": "#141414",
+  "capMain": "#58b457",
+  "capAlt": "#47a24a",
+  "stripe": "#ffffff"
+ },
+ "layers": [
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "pts": [
+    [
+     "colL",
+     4,
+     0
+    ],
+    [
+     "neck",
+     0,
+     28
+    ],
+    [
+     "colR",
+     -4,
+     0
+    ]
+   ],
+   "curve": "smooth"
+  }
+ ],
+ "hat": {
+  "id": "flatcap",
+  "depth": 0
+ },
+ "uniform": {
+  "torso": {
+   "fill": "top"
+  },
+  "upperArm": {
+   "fill": "top"
+  },
+  "leg": {
+   "fill": "trousers"
+  },
+  "foot": {
+   "fill": "shoe"
+  },
+  "period": 22,
+  "thick": 9
+ }
+}

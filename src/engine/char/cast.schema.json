@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Character cast entry (drives pose_adapter.specFromCast)",
+  "type": "object",
+  "required": ["id", "kind"],
+  "properties": {
+    "id": { "type": "string" },
+    "kind": { "enum": ["wojak", "npc"], "description": "wojak = White Wojak, the time-traveller HOST (never historical). npc = Gray NPC: every real/historical figure and extra." },
+    "costume": { "oneOf": [ { "type": "string" }, { "type": "object", "properties": { "id": { "type": "string" }, "colors": { "type": "object", "additionalProperties": { "type": "string" } }, "hat": { "type": ["string", "null"] }, "inline": { "type": "object" } } } ] },
+    "historical": { "description": "npc only. preset id from historical.json or inline modular layers", "oneOf": [ { "type": "string" }, { "type": "object", "properties": { "beard": {"type":"string"}, "moustache": {"type":"string"}, "hair": {"type":"string"}, "hat": {"type":"string"}, "glasses": {"type":"string"}, "scar": {"type":"string"}, "medals": {"type":"array","items":{"type":"string"}}, "robe": {"type":"string"}, "uniform": {"type":"string"}, "colors": {"type":"object"} } } ] },
+    "height": { "type": "number" },
+    "scale": { "type": "number" },
+    "hatOff": { "type": "boolean" },
+    "palette": { "type": "object", "additionalProperties": { "type": "string" } }
+  },
+  "if": { "properties": { "kind": { "const": "wojak" } } },
+  "then": { "not": { "required": ["historical"] } }
+}

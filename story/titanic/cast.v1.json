@@ -1,0 +1,8 @@
+{
+  "characters": [
+    { "id": "fabio",   "name": "Mr. Fabio (captain)",    "outfit": "fabio",   "height": 2.0, "role": "hero" },
+    { "id": "lookout", "name": "Green-Cap lookout",      "outfit": "lookout", "height": 1.8, "role": "support" },
+    { "id": "crew",    "name": "Yellow-Cap crewman",     "outfit": "crew",    "height": 1.8, "role": "support" },
+    { "id": "boss",    "name": "Black-Suit boss",        "outfit": "boss",    "height": 2.0, "role": "support" }
+  ]
+}

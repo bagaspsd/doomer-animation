@@ -1,0 +1,67 @@
+{
+ "_doc": "Gate thresholds, calibrated by calibrate.py against (a) perturbed-reference controls that must PASS and (b) the old procedural drawing + deliberately wrong controls that must FAIL. rel = |test/ref - 1|, abs = |test - ref|.",
+ "fig": {
+  "iou": {
+   "min": 0.86
+  },
+  "chamfer_rel": {
+   "max": 0.02
+  },
+  "head_fig": {
+   "rel": 0.1
+  },
+  "head_aspect": {
+   "rel": 0.13
+  },
+  "shoulder_w": {
+   "rel": 0.12
+  },
+  "hip_w": {
+   "rel": 0.15
+  },
+  "arm_t": {
+   "rel": 0.25
+  },
+  "hand_bottom": {
+   "abs": 0.045
+  },
+  "line_px": {
+   "rel": 0.6
+  },
+  "eye_y": {
+   "abs": 0.13
+  },
+  "mouth_y": {
+   "abs": 0.07
+  }
+ },
+ "head": {
+  "iou": {
+   "min": 0.86
+  },
+  "chamfer_rel": {
+   "max": 0.02
+  },
+  "aspect_all": {
+   "rel": 0.07
+  },
+  "line_px": {
+   "rel": 0.6
+  },
+  "eye_y": {
+   "abs": 0.13
+  },
+  "mouth_y": {
+   "abs": 0.06
+  },
+  "face_heat_corr": {
+   "min": 0.55
+  }
+ },
+ "soft": {
+  "fit_scale": [
+   0.92,
+   1.08
+  ]
+ }
+}

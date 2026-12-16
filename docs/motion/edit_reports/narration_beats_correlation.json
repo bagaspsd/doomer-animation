@@ -1,0 +1,185 @@
+{
+ "japan": {
+  "n_edits": 23,
+  "edits_vs_speed": 0.11,
+  "edits_vs_rms": -0.26,
+  "edits_vs_wps": -0.25,
+  "speed_vs_rms": 0.05,
+  "speed_vs_wps": 0.01,
+  "edits_per10s_by_decile": [
+   6.6,
+   3.3,
+   5.0,
+   5.0,
+   6.6,
+   1.7,
+   3.3,
+   5.0,
+   1.7,
+   0.0
+  ]
+ },
+ "lottery": {
+  "n_edits": 15,
+  "edits_vs_speed": 0.26,
+  "edits_vs_rms": -0.37,
+  "edits_vs_wps": -0.18,
+  "speed_vs_rms": 0.23,
+  "speed_vs_wps": -0.04,
+  "edits_per10s_by_decile": [
+   0.0,
+   3.5,
+   5.2,
+   1.7,
+   5.2,
+   1.7,
+   0.0,
+   1.7,
+   3.5,
+   3.5
+  ]
+ },
+ "memory": {
+  "n_edits": 26,
+  "edits_vs_speed": 0.28,
+  "edits_vs_rms": -0.02,
+  "edits_vs_wps": 0.05,
+  "speed_vs_rms": -0.01,
+  "speed_vs_wps": 0.1,
+  "edits_per10s_by_decile": [
+   5.1,
+   1.3,
+   3.9,
+   2.6,
+   2.6,
+   5.1,
+   3.9,
+   3.9,
+   3.9,
+   1.3
+  ]
+ },
+ "railroads": {
+  "n_edits": 20,
+  "edits_vs_speed": -0.05,
+  "edits_vs_rms": 0.15,
+  "edits_vs_wps": -0.33,
+  "speed_vs_rms": -0.12,
+  "speed_vs_wps": -0.13,
+  "edits_per10s_by_decile": [
+   1.5,
+   6.1,
+   4.6,
+   3.1,
+   4.6,
+   1.5,
+   0.0,
+   3.1,
+   1.5,
+   4.6
+  ]
+ },
+ "tickets": {
+  "n_edits": 17,
+  "edits_vs_speed": 0.15,
+  "edits_vs_rms": -0.16,
+  "edits_vs_wps": -0.05,
+  "speed_vs_rms": -0.22,
+  "speed_vs_wps": -0.21,
+  "edits_per10s_by_decile": [
+   1.6,
+   4.7,
+   3.2,
+   3.2,
+   3.2,
+   1.6,
+   1.6,
+   6.3,
+   0.0,
+   1.6
+  ]
+ },
+ "pooled": {
+  "n_windows": 106,
+  "edits_vs_speed": 0.16,
+  "edits_vs_rms": -0.06,
+  "edits_vs_wps": -0.09,
+  "edits_vs_position": -0.2,
+  "speed_vs_position": -0.16,
+  "rms_vs_position": 0.03,
+  "edits_per10s_by_decile_mean": [
+   2.97,
+   3.79,
+   4.36,
+   3.1,
+   4.43,
+   2.33,
+   1.75,
+   3.99,
+   2.1,
+   2.19
+  ],
+  "speed_px_f_by_decile_mean": [
+   8.1,
+   6.7,
+   7.6,
+   7.0,
+   5.7,
+   6.0,
+   4.9,
+   6.7,
+   7.9,
+   5.4
+  ],
+  "mix_rms_db_by_decile_mean": [
+   -16.6,
+   -16.9,
+   -17.4,
+   -17.3,
+   -17.5,
+   -17.7,
+   -17.2,
+   -16.8,
+   -17.3,
+   -16.7
+  ],
+  "words_per_s_by_decile_mean": [
+   3.47,
+   3.84,
+   3.55,
+   3.67,
+   3.51,
+   3.76,
+   3.77,
+   3.67,
+   3.46,
+   3.22
+  ],
+  "by_beat": {
+   "hook": {
+    "edits_per_10s": 3.68,
+    "speed": 7.7,
+    "rms_db": -16.8,
+    "wps": 3.61
+   },
+   "setup": {
+    "edits_per_10s": 3.83,
+    "speed": 7.2,
+    "rms_db": -17.3,
+    "wps": 3.64
+   },
+   "escalation": {
+    "edits_per_10s": 2.79,
+    "speed": 5.8,
+    "rms_db": -17.3,
+    "wps": 3.72
+   },
+   "payoff": {
+    "edits_per_10s": 2.35,
+    "speed": 6.2,
+    "rms_db": -16.9,
+    "wps": 3.31
+   }
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "id": "bowler",
+ "depth": 50,
+ "palette": {
+  "felt": "#2b2b33",
+  "ribbon": "#15151a"
+ },
+ "layers": [
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "felt",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     -22,
+     8
+    ],
+    [
+     "bandL",
+     4,
+     -6
+    ],
+    [
+     "cx",
+     0,
+     -12
+    ],
+    [
+     "bandR",
+     -4,
+     -6
+    ],
+    [
+     "bandR",
+     22,
+     8
+    ],
+    [
+     "cx",
+     0,
+     20
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "felt",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     4,
+     0
+    ],
+    [
+     "bandL",
+     6,
+     -50
+    ],
+    [
+     "top",
+     -50,
+     -34
+    ],
+    [
+     "top",
+     0,
+     -62
+    ],
+    [
+     "top",
+     50,
+     -34
+    ],
+    [
+     "bandR",
+     -6,
+     -50
+    ],
+    [
+     "bandR",
+     -4,
+     0
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "ribbon",
+   "pts": [
+    [
+     "bandL",
+     4,
+     -2
+    ],
+    [
+     "bandR",
+     -4,
+     -2
+    ],
+    [
+     "bandR",
+     -4,
+     -22
+    ],
+    [
+     "bandL",
+     4,
+     -22
+    ]
+   ]
+  }
+ ]
+}

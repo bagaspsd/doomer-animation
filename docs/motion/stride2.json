@@ -1,0 +1,66 @@
+[
+ {
+  "name": "lottery hat-man away",
+  "video": "lottery",
+  "frames": [
+   266,
+   306
+  ],
+  "z0": 0.9192818658567139,
+  "z1": 1.767460464761466,
+  "peak_BH_s": 1.505591439347298,
+  "mid_BH_s": 0.91015228817097,
+  "ramp_up_frames": 40,
+  "stop_frames": 0,
+  "bob_hz": 4.5263671875,
+  "step_BH": 0.20107787337369434
+ },
+ {
+  "name": "japan coworker approach",
+  "video": "japan",
+  "frames": [
+   1300,
+   1322
+  ],
+  "z0": 3.447769410543795,
+  "z1": 2.345386465166779,
+  "peak_BH_s": 2.814327000823229,
+  "mid_BH_s": 1.9715678877087537,
+  "ramp_up_frames": 5,
+  "stop_frames": 17,
+  "bob_hz": 3.5595703125,
+  "step_BH": 0.5538780567938996
+ },
+ {
+  "name": "memory kid skip",
+  "video": "memory",
+  "frames": [
+   1008,
+   1042
+  ],
+  "z0": 3.1977075793987066,
+  "z1": 2.3550026260842523,
+  "peak_BH_s": 2.9485151455468284,
+  "mid_BH_s": 1.3400191195220574,
+  "ramp_up_frames": 10,
+  "stop_frames": 24,
+  "bob_hz": 1.6845703125,
+  "step_BH": 0.7954664222554126
+ },
+ {
+  "name": "japan boss+worker (cam moving)",
+  "video": "japan",
+  "frames": [
+   150,
+   182
+  ],
+  "z0": 2.4002193908966807,
+  "z1": 3.904809906323604,
+  "peak_BH_s": 3.247121355193623,
+  "mid_BH_s": 1.2120842829134282,
+  "ramp_up_frames": 32,
+  "stop_frames": 0,
+  "bob_hz": 1.8310546875,
+  "step_BH": 0.6619596297084536
+ }
+]

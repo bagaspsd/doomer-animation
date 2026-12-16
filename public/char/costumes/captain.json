@@ -1,0 +1,381 @@
+{
+ "id": "captain",
+ "name": "Captain (navy double-breasted)",
+ "desc": "navy double-breasted jacket, gold buttons, 3 gold sleeve rings, epaulettes, white shirt + black tie, trousers, black shoes, white-top peaked cap",
+ "palette": {
+  "navy": "#1e2c63",
+  "navy2": "#17214d",
+  "gold": "#d9b23c",
+  "shirt": "#f6f4ee",
+  "tie": "#15151b",
+  "trousers": "#1b2756",
+  "shoe": "#16161b"
+ },
+ "layers": [
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "shirt",
+   "pts": [
+    [
+     "colL",
+     -2,
+     -4
+    ],
+    [
+     "colR",
+     2,
+     -4
+    ],
+    [
+     "chestC",
+     4,
+     64
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "z": 24,
+   "views": [
+    "front",
+    "34"
+   ],
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "fill": "shirt",
+   "pts": [
+    [
+     "neck",
+     -13,
+     2
+    ],
+    [
+     "col{S}",
+     4,
+     -4
+    ],
+    [
+     "col{S}",
+     12,
+     34
+    ],
+    [
+     "chestC",
+     -10,
+     44
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "tie",
+   "pts": [
+    [
+     "neck",
+     -13,
+     0
+    ],
+    [
+     "neck",
+     13,
+     0
+    ],
+    [
+     "neck",
+     10,
+     24
+    ],
+    [
+     "chestC",
+     16,
+     52
+    ],
+    [
+     "chestC",
+     4,
+     78
+    ],
+    [
+     "chestC",
+     -10,
+     52
+    ],
+    [
+     "neck",
+     -10,
+     24
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "navy2",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "pts": [
+    [
+     "col{S}",
+     -12,
+     -6
+    ],
+    [
+     "col{S}",
+     30,
+     -4
+    ],
+    [
+     "chestC",
+     4,
+     66
+    ],
+    [
+     "chestC",
+     -30,
+     70
+    ],
+    [
+     "chest{S}",
+     30,
+     22
+    ],
+    [
+     "col{S}",
+     -18,
+     42
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "back"
+   ],
+   "fill": "navy2",
+   "pts": [
+    [
+     "colL",
+     -6,
+     -6
+    ],
+    [
+     "colR",
+     6,
+     -6
+    ],
+    [
+     "neck",
+     20,
+     34
+    ],
+    [
+     "neck",
+     -20,
+     34
+    ]
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "back"
+   ],
+   "pts": [
+    [
+     "neck",
+     0,
+     34
+    ],
+    [
+     "waistC",
+     0,
+     40
+    ]
+   ]
+  },
+  {
+   "shape": "dots",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "fill": "gold",
+   "r": 8,
+   "n": 3,
+   "from": [
+    "chestC",
+    -46,
+    86
+   ],
+   "to": [
+    "waistC",
+    -46,
+    30
+   ]
+  },
+  {
+   "shape": "dots",
+   "part": "torso",
+   "views": [
+    "34"
+   ],
+   "fill": "gold",
+   "r": 8,
+   "n": 3,
+   "from": [
+    "chestC",
+    -6,
+    86
+   ],
+   "to": [
+    "waistC",
+    -6,
+    30
+   ]
+  },
+  {
+   "shape": "dots",
+   "part": "torso",
+   "views": [
+    "34"
+   ],
+   "fill": "gold",
+   "r": 8,
+   "n": 3,
+   "from": [
+    "chestC",
+    38,
+    86
+   ],
+   "to": [
+    "waistC",
+    38,
+    30
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "pts": [
+    [
+     "chestC",
+     4,
+     66
+    ],
+    [
+     "chestC",
+     22,
+     110
+    ],
+    [
+     "waistC",
+     22,
+     40
+    ]
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "34"
+   ],
+   "pts": [
+    [
+     "chestC",
+     18,
+     66
+    ],
+    [
+     "chestC",
+     28,
+     110
+    ],
+    [
+     "waistC",
+     28,
+     40
+    ]
+   ]
+  }
+ ],
+ "hat": {
+  "id": "captain",
+  "depth": 0
+ },
+ "uniform": {
+  "torso": {
+   "fill": "navy"
+  },
+  "upperArm": {
+   "fill": "navy",
+   "bands": [
+    {
+     "t": 0.1,
+     "w": 24,
+     "color": "gold"
+    }
+   ]
+  },
+  "foreArm": {
+   "fill": "navy",
+   "bands": [
+    {
+     "t": 0.62,
+     "w": 7,
+     "color": "gold"
+    },
+    {
+     "t": 0.75,
+     "w": 7,
+     "color": "gold"
+    },
+    {
+     "t": 0.88,
+     "w": 7,
+     "color": "gold"
+    }
+   ]
+  },
+  "leg": {
+   "fill": "trousers"
+  },
+  "foot": {
+   "fill": "shoe"
+  },
+  "period": 22,
+  "thick": 9,
+  "hemDrop": 44
+ }
+}

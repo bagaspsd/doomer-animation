@@ -1,0 +1,219 @@
+{
+ "jar": {
+  "summary": {
+   "score": 85.82089552238806,
+   "tierA_fail": 0,
+   "tierA_warn": 4,
+   "verdict": "PASS",
+   "n_measured": 51,
+   "n_na": 0,
+   "groups": {
+    "audio": 85.0,
+    "camera": 100.0,
+    "captions": 100.0,
+    "chars": 66.66666666666667,
+    "pacing": 90.0,
+    "richness": 81.81818181818181,
+    "tone": 80.0
+   }
+  },
+  "fails": [
+   "head_presence_pct",
+   "cuts_with_sfx_pct"
+  ],
+  "warns": [
+   "first_cut_s",
+   "cuts_on_word_pct",
+   "luma_p5",
+   "contrast",
+   "luma_std",
+   "n_colours",
+   "flat_frac",
+   "untextured_frac",
+   "sharp_spread",
+   "ink_thin_frac",
+   "share_above_4k_db"
+  ],
+  "failsA": []
+ },
+ "japan": {
+  "summary": {
+   "score": 91.04477611940298,
+   "tierA_fail": 0,
+   "tierA_warn": 4,
+   "verdict": "PASS",
+   "n_measured": 51,
+   "n_na": 0,
+   "groups": {
+    "audio": 90.0,
+    "camera": 57.142857142857146,
+    "captions": 100.0,
+    "chars": 100.0,
+    "pacing": 100.0,
+    "richness": 90.9090909090909,
+    "tone": 100.0
+   }
+  },
+  "fails": [
+   "zoom_rate_median"
+  ],
+  "warns": [
+   "motion_time_pct",
+   "flow_energy_median",
+   "untextured_frac",
+   "interior_texture",
+   "true_peak",
+   "lra"
+  ],
+  "failsA": []
+ },
+ "cashier": {
+  "summary": {
+   "score": 91.7910447761194,
+   "tierA_fail": 1,
+   "tierA_warn": 0,
+   "verdict": "PASS",
+   "n_measured": 51,
+   "n_na": 0,
+   "groups": {
+    "audio": 85.0,
+    "camera": 100.0,
+    "captions": 100.0,
+    "chars": 100.0,
+    "pacing": 70.0,
+    "richness": 97.72727272727273,
+    "tone": 95.0
+   }
+  },
+  "fails": [
+   "cuts_per_min",
+   "true_peak"
+  ],
+  "warns": [
+   "shot_p90_s",
+   "wpm",
+   "colourfulness",
+   "chroma_tile_var",
+   "lufs"
+  ],
+  "failsA": [
+   "cuts_per_min"
+  ]
+ },
+ "tickets": {
+  "summary": {
+   "score": 91.04477611940298,
+   "tierA_fail": 1,
+   "tierA_warn": 2,
+   "verdict": "PASS",
+   "n_measured": 51,
+   "n_na": 0,
+   "groups": {
+    "audio": 100.0,
+    "camera": 100.0,
+    "captions": 90.0,
+    "chars": 66.66666666666667,
+    "pacing": 85.0,
+    "richness": 86.36363636363636,
+    "tone": 100.0
+   }
+  },
+  "fails": [
+   "colour_entropy",
+   "head_size_p90"
+  ],
+  "warns": [
+   "shot_median_s",
+   "first_cut_s",
+   "local_contrast",
+   "cap_change_per_s"
+  ],
+  "failsA": [
+   "colour_entropy"
+  ]
+ },
+ "memory": {
+  "summary": {
+   "score": 82.83582089552239,
+   "tierA_fail": 2,
+   "tierA_warn": 1,
+   "verdict": "WARN",
+   "n_measured": 51,
+   "n_na": 0,
+   "groups": {
+    "audio": 70.0,
+    "camera": 100.0,
+    "captions": 70.0,
+    "chars": 83.33333333333333,
+    "pacing": 65.0,
+    "richness": 95.45454545454545,
+    "tone": 80.0
+   }
+  },
+  "fails": [
+   "shot_median_s",
+   "shots_under_1s_pct",
+   "vignette",
+   "cap_height",
+   "bed_under_voice_db",
+   "stereo_side_db"
+  ],
+  "warns": [
+   "shot_p90_s",
+   "luma_mean",
+   "sat_mean",
+   "blur_frac",
+   "cap_width",
+   "head_size_median"
+  ],
+  "failsA": [
+   "shot_median_s",
+   "bed_under_voice_db"
+  ]
+ },
+ "titanic": {
+  "summary": {
+   "score": 73.07692307692308,
+   "tierA_fail": 4,
+   "tierA_warn": 4,
+   "verdict": "FAIL",
+   "n_measured": 49,
+   "n_na": 2,
+   "groups": {
+    "audio": 60.0,
+    "camera": 100.0,
+    "captions": 80.0,
+    "chars": 100.0,
+    "pacing": 50.0,
+    "richness": 68.18181818181819,
+    "tone": 85.0
+   }
+  },
+  "fails": [
+   "shot_median_s",
+   "first_cut_s",
+   "flat_dom_pct",
+   "interior_texture",
+   "cap_cy",
+   "hits_per_min",
+   "share_above_4k_db"
+  ],
+  "warns": [
+   "cuts_per_min",
+   "luma_p5",
+   "sat_mean",
+   "colourfulness",
+   "n_colours",
+   "flat_frac",
+   "untextured_frac",
+   "lra",
+   "cuts_with_sfx_pct"
+  ],
+  "failsA": [
+   "shot_median_s",
+   "flat_dom_pct",
+   "interior_texture",
+   "hits_per_min"
+  ]
+ }
+}

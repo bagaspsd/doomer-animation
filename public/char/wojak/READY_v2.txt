@@ -1,0 +1,7 @@
+READY v2 (extract_wojak). v1 elements unchanged in geometry + NEW:
+ torso_{front,34,back}  neck-down body WITHOUT arms/legs (shorts included, open cut ends at shoulders & under shorts hem)
+ arm_{view}_{L,R}, arm_upper_*, arm_lower_* (elbow cut), forearm_hand_*, hand_*   (L/R = figure's image-left / image-right as on the sheet; 34 view has both arms)
+ leg_{view}_{L,R}, thigh_*, shin_*, foot_*   (leg_* = hem to toes; draw legs behind torso, skin tucks 14 px up under the shorts)
+ patches: mouth_smirk/o/scream/gritted/flat_sad/flat_front/flat_34, eyes_*, eye_front_L/R, brows_* (ink-only wrinkle sets). Each has attach:{head,at} = top-left in that head element's units.
+Part positioning: every part json has unit string 'sheetOrigin=[x,y]' and sheetOffset [x,y] (char units) = where its top-left sits in the ORIGINAL sheet*2.05 coordinates, so placing all parts at sheetOffset reproduces the sheet figure exactly (see evidence/assembly_check.png).
+Anchors on arms: shoulder, elbow, wrist, tip ; legs: hip, knee, ankle.

@@ -1,0 +1,712 @@
+{
+ "duration": 63.59,
+ "sr": 44100,
+ "bpm": 125,
+ "beat": 0.48,
+ "bar": 1.92,
+ "words_used": {
+  "ice1": 1.04,
+  "into": 4.54,
+  "spotted": 10.7,
+  "slammed": 12.04,
+  "swerve": 13.42,
+  "sliced": 14.5,
+  "ship": 15.9,
+  "later": 17.02,
+  "gone": 19.02,
+  "now": 19.52,
+  "what": 20.84,
+  "speed": 23.62,
+  "here": 25.66,
+  "ice2": 30.18,
+  "walls": 32.4,
+  "swerving": 33.42,
+  "six": 34.44,
+  "under": 37.18,
+  "but": 37.76,
+  "crushes": 39.18,
+  "first": 39.8,
+  "two": 40.08,
+  "slam": 42.92,
+  "shut": 43.28,
+  "lock": 43.92,
+  "in2": 45.04,
+  "crash": 46.74,
+  "flies": 47.9,
+  "across": 48.34,
+  "deck": 48.84,
+  "folds": 50.02,
+  "can": 50.96,
+  "and2": 51.56,
+  "nothing": 51.98,
+  "the": 52.64,
+  "survive": 55.74,
+  "movie": 59.26,
+  "safety": 60.24,
+  "ship2": 61.72,
+  "lastend": 63.14
+ },
+ "sections": [
+  {
+   "name": "1_sneaky_intro",
+   "start": 0.0,
+   "end": 19.52,
+   "bgm_gain_db": -24.05
+  },
+  {
+   "name": "2_sparse_tense",
+   "start": 20.84,
+   "end": 25.66,
+   "bgm_gain_db": -22.55
+  },
+  {
+   "name": "3_explainer_groove",
+   "start": 25.66,
+   "end": 45.04,
+   "bgm_gain_db": -26.82
+  },
+  {
+   "name": "3b_build",
+   "start": 45.04,
+   "end": 46.68,
+   "bgm_gain_db": -22.55
+  },
+  {
+   "name": "4_cartoon_run",
+   "start": 46.74,
+   "end": 51.98,
+   "bgm_gain_db": -25.05
+  },
+  {
+   "name": "5_triumphant_outro",
+   "start": 52.64,
+   "end": 63.14,
+   "bgm_gain_db": -28.8
+  }
+ ],
+ "accents": {
+  "crash_whistle_cymbal_thud": 46.74,
+  "tock": 51.98,
+  "stinger": 63.14
+ },
+ "master": {
+  "lufs": -14.1,
+  "true_peak_dbtp": -1.6,
+  "gain_db": 3.4,
+  "hpf_hz": 60
+ },
+ "sfx": [
+  {
+   "id": "horn_quiet_ice",
+   "t": 1.04,
+   "level_db_vs_voice": -20,
+   "final_db": -20,
+   "pan": -0.2,
+   "duck_db": 4,
+   "variation": "f0=74 quiet"
+  },
+  {
+   "id": "horn_big_swerve",
+   "t": 13.42,
+   "level_db_vs_voice": -8,
+   "final_db": -19.6,
+   "pan": 0.0,
+   "duck_db": 4,
+   "variation": "f0=62 big"
+  },
+  {
+   "id": "wheel_lock_clunk",
+   "t": 4.54,
+   "level_db_vs_voice": -8,
+   "final_db": -8,
+   "pan": 0.1,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "ship_bell_1",
+   "t": 10.7,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": 0.3,
+   "duck_db": 4,
+   "variation": "880 Hz"
+  },
+  {
+   "id": "ship_bell_2",
+   "t": 11.2,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": 0.0,
+   "duck_db": 4,
+   "variation": "988 Hz"
+  },
+  {
+   "id": "ship_bell_3",
+   "t": 11.7,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": -0.3,
+   "duck_db": 4,
+   "variation": "784 Hz"
+  },
+  {
+   "id": "wheel_spin",
+   "t": 12.04,
+   "level_db_vs_voice": -15,
+   "final_db": -15,
+   "pan": -0.2,
+   "duck_db": 6,
+   "variation": ""
+  },
+  {
+   "id": "ice_scrape",
+   "t": 14.5,
+   "level_db_vs_voice": -11,
+   "final_db": -11,
+   "pan": 0.0,
+   "duck_db": 5,
+   "variation": ""
+  },
+  {
+   "id": "hull_groan",
+   "t": 17.02,
+   "level_db_vs_voice": -14,
+   "final_db": -14,
+   "pan": 0.0,
+   "duck_db": 6,
+   "variation": ""
+  },
+  {
+   "id": "water_gurgle",
+   "t": 17.02,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.2,
+   "duck_db": 6,
+   "variation": ""
+  },
+  {
+   "id": "sinking_boom",
+   "t": 19.02,
+   "level_db_vs_voice": -6,
+   "final_db": -15.3,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "record_scratch",
+   "t": 19.52,
+   "level_db_vs_voice": -5,
+   "final_db": -5,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "vhs_rewind",
+   "t": 19.62,
+   "level_db_vs_voice": -14,
+   "final_db": -23.8,
+   "pan": 0.0,
+   "duck_db": 6,
+   "variation": ""
+  },
+  {
+   "id": "tape_stop",
+   "t": 20.84,
+   "level_db_vs_voice": -8,
+   "final_db": -8,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "telegraph_lever",
+   "t": 23.62,
+   "level_db_vs_voice": -9,
+   "final_db": -9,
+   "pan": -0.2,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "telegraph_ding_1",
+   "t": 23.66,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": 0.2,
+   "duck_db": 3,
+   "variation": ""
+  },
+  {
+   "id": "telegraph_ding_2",
+   "t": 23.9,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": 0.2,
+   "duck_db": 3,
+   "variation": ""
+  },
+  {
+   "id": "telegraph_chain",
+   "t": 23.66,
+   "level_db_vs_voice": -17,
+   "final_db": -17,
+   "pan": -0.3,
+   "duck_db": 6,
+   "variation": ""
+  },
+  {
+   "id": "pop_01",
+   "t": 30.18,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": -0.5,
+   "duck_db": 4,
+   "variation": "midi 72"
+  },
+  {
+   "id": "pop_02",
+   "t": 30.328,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": -0.43333333333333335,
+   "duck_db": 4,
+   "variation": "midi 74"
+  },
+  {
+   "id": "pop_03",
+   "t": 30.476,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": -0.3666666666666667,
+   "duck_db": 4,
+   "variation": "midi 76"
+  },
+  {
+   "id": "pop_04",
+   "t": 30.624,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": -0.3,
+   "duck_db": 4,
+   "variation": "midi 77"
+  },
+  {
+   "id": "pop_05",
+   "t": 30.772,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": -0.23333333333333334,
+   "duck_db": 4,
+   "variation": "midi 79"
+  },
+  {
+   "id": "pop_06",
+   "t": 30.92,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": -0.16666666666666669,
+   "duck_db": 4,
+   "variation": "midi 81"
+  },
+  {
+   "id": "pop_07",
+   "t": 31.068,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": -0.09999999999999998,
+   "duck_db": 4,
+   "variation": "midi 83"
+  },
+  {
+   "id": "pop_08",
+   "t": 31.216,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": -0.033333333333333326,
+   "duck_db": 4,
+   "variation": "midi 84"
+  },
+  {
+   "id": "pop_09",
+   "t": 31.364,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.033333333333333326,
+   "duck_db": 4,
+   "variation": "midi 86"
+  },
+  {
+   "id": "pop_10",
+   "t": 31.512,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.09999999999999998,
+   "duck_db": 4,
+   "variation": "midi 88"
+  },
+  {
+   "id": "pop_11",
+   "t": 31.66,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.16666666666666663,
+   "duck_db": 4,
+   "variation": "midi 89"
+  },
+  {
+   "id": "pop_12",
+   "t": 31.808,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.23333333333333328,
+   "duck_db": 4,
+   "variation": "midi 91"
+  },
+  {
+   "id": "pop_13",
+   "t": 31.956,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.30000000000000004,
+   "duck_db": 4,
+   "variation": "midi 93"
+  },
+  {
+   "id": "pop_14",
+   "t": 32.104,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.3666666666666667,
+   "duck_db": 4,
+   "variation": "midi 95"
+  },
+  {
+   "id": "pop_15",
+   "t": 32.252,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.43333333333333335,
+   "duck_db": 4,
+   "variation": "midi 96"
+  },
+  {
+   "id": "pop_16",
+   "t": 32.4,
+   "level_db_vs_voice": -16,
+   "final_db": -16,
+   "pan": 0.5,
+   "duck_db": 4,
+   "variation": "midi 98"
+  },
+  {
+   "id": "swerve_screech",
+   "t": 33.42,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": 0.0,
+   "duck_db": 5,
+   "variation": ""
+  },
+  {
+   "id": "bloop_1",
+   "t": 34.44,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": 0.4,
+   "duck_db": 3,
+   "variation": "720 Hz"
+  },
+  {
+   "id": "bloop_2",
+   "t": 34.72,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": 0.25,
+   "duck_db": 3,
+   "variation": "640 Hz"
+  },
+  {
+   "id": "bloop_3",
+   "t": 35.0,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": 0.10000000000000003,
+   "duck_db": 3,
+   "variation": "560 Hz"
+  },
+  {
+   "id": "bloop_4",
+   "t": 35.28,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": -0.04999999999999993,
+   "duck_db": 3,
+   "variation": "490 Hz"
+  },
+  {
+   "id": "bloop_5",
+   "t": 35.56,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": -0.19999999999999996,
+   "duck_db": 3,
+   "variation": "430 Hz"
+  },
+  {
+   "id": "bloop_6",
+   "t": 35.84,
+   "level_db_vs_voice": -13,
+   "final_db": -13,
+   "pan": -0.35,
+   "duck_db": 3,
+   "variation": "370 Hz"
+  },
+  {
+   "id": "under_groan",
+   "t": 37.18,
+   "level_db_vs_voice": -13,
+   "final_db": -20.9,
+   "pan": 0.0,
+   "duck_db": 6,
+   "variation": ""
+  },
+  {
+   "id": "crush_thud",
+   "t": 39.18,
+   "level_db_vs_voice": -4,
+   "final_db": -6.1,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "crunch_small_1",
+   "t": 39.8,
+   "level_db_vs_voice": -9,
+   "final_db": -9,
+   "pan": -0.2,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "crunch_small_2",
+   "t": 40.08,
+   "level_db_vs_voice": -9,
+   "final_db": -9,
+   "pan": 0.2,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "bulkhead_clang_big",
+   "t": 42.92,
+   "level_db_vs_voice": -4,
+   "final_db": -7.0,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "bulkhead_clang_small",
+   "t": 43.28,
+   "level_db_vs_voice": -9,
+   "final_db": -9,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "lock_latch",
+   "t": 43.92,
+   "level_db_vs_voice": -9,
+   "final_db": -9,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "IMPACT_crash",
+   "t": 46.74,
+   "level_db_vs_voice": -2,
+   "final_db": -12.8,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "bonk_1",
+   "t": 47.9,
+   "level_db_vs_voice": -7,
+   "final_db": -7,
+   "pan": -0.4,
+   "duck_db": 0,
+   "variation": "880 Hz"
+  },
+  {
+   "id": "bonk_2",
+   "t": 48.34,
+   "level_db_vs_voice": -7,
+   "final_db": -7,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": "620 Hz"
+  },
+  {
+   "id": "bonk_3",
+   "t": 48.84,
+   "level_db_vs_voice": -7,
+   "final_db": -7,
+   "pan": 0.4,
+   "duck_db": 0,
+   "variation": "1000 Hz"
+  },
+  {
+   "id": "oof",
+   "t": 49.06,
+   "level_db_vs_voice": -15,
+   "final_db": -15,
+   "pan": 0.0,
+   "duck_db": 3,
+   "variation": ""
+  },
+  {
+   "id": "tin_fold_squeak",
+   "t": 50.02,
+   "level_db_vs_voice": -14,
+   "final_db": -14,
+   "pan": 0.0,
+   "duck_db": 5,
+   "variation": ""
+  },
+  {
+   "id": "tin_clink",
+   "t": 51.2,
+   "level_db_vs_voice": -14,
+   "final_db": -14,
+   "pan": 0.2,
+   "duck_db": 3,
+   "variation": ""
+  },
+  {
+   "id": "water_lapping",
+   "t": 52.64,
+   "level_db_vs_voice": -20,
+   "final_db": -20,
+   "pan": 0.0,
+   "duck_db": 6,
+   "variation": ""
+  },
+  {
+   "id": "seagull_1",
+   "t": 53.14,
+   "level_db_vs_voice": -20,
+   "final_db": -20,
+   "pan": -0.4,
+   "duck_db": 6,
+   "variation": "1500 Hz"
+  },
+  {
+   "id": "seagull_2",
+   "t": 54.54,
+   "level_db_vs_voice": -20,
+   "final_db": -20,
+   "pan": 0.0,
+   "duck_db": 6,
+   "variation": "1750 Hz"
+  },
+  {
+   "id": "seagull_3",
+   "t": 55.74,
+   "level_db_vs_voice": -20,
+   "final_db": -20,
+   "pan": 0.4,
+   "duck_db": 6,
+   "variation": "1380 Hz"
+  },
+  {
+   "id": "sunrise_chime_1",
+   "t": 52.64,
+   "level_db_vs_voice": -22,
+   "final_db": -22,
+   "pan": -0.3,
+   "duck_db": 4,
+   "variation": ""
+  },
+  {
+   "id": "sunrise_chime_2",
+   "t": 52.74,
+   "level_db_vs_voice": -22,
+   "final_db": -22,
+   "pan": -0.09999999999999998,
+   "duck_db": 4,
+   "variation": ""
+  },
+  {
+   "id": "sunrise_chime_3",
+   "t": 52.84,
+   "level_db_vs_voice": -22,
+   "final_db": -22,
+   "pan": 0.10000000000000003,
+   "duck_db": 4,
+   "variation": ""
+  },
+  {
+   "id": "sunrise_chime_4",
+   "t": 52.94,
+   "level_db_vs_voice": -22,
+   "final_db": -22,
+   "pan": 0.3000000000000001,
+   "duck_db": 4,
+   "variation": ""
+  },
+  {
+   "id": "crowd_cheer",
+   "t": 55.74,
+   "level_db_vs_voice": -13,
+   "final_db": -18.3,
+   "pan": 0.0,
+   "duck_db": 5,
+   "variation": ""
+  },
+  {
+   "id": "clapperboard",
+   "t": 59.26,
+   "level_db_vs_voice": -6,
+   "final_db": -6,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "red_stamp",
+   "t": 59.42,
+   "level_db_vs_voice": -8,
+   "final_db": -8,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  },
+  {
+   "id": "sparkle_fade",
+   "t": 60.24,
+   "level_db_vs_voice": -18,
+   "final_db": -18,
+   "pan": 0.0,
+   "duck_db": 6,
+   "variation": ""
+  },
+  {
+   "id": "water_bed",
+   "t": 0.0,
+   "level_db_vs_voice": -35,
+   "final_db": -35,
+   "pan": 0.0,
+   "duck_db": 0,
+   "variation": ""
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "hardhat",
+ "depth": 54,
+ "palette": {
+  "helmet": "#e8c21a",
+  "helmetEdge": "#caa410"
+ },
+ "layers": [
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "helmet",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     -14,
+     12
+    ],
+    [
+     "bandL",
+     -22,
+     -26
+    ],
+    [
+     "top",
+     -60,
+     -48
+    ],
+    [
+     "top",
+     0,
+     -66
+    ],
+    [
+     "top",
+     60,
+     -48
+    ],
+    [
+     "bandR",
+     22,
+     -26
+    ],
+    [
+     "bandR",
+     14,
+     12
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "helmetEdge",
+   "pts": [
+    [
+     "bandL",
+     -22,
+     6
+    ],
+    [
+     "bandR",
+     22,
+     6
+    ],
+    [
+     "bandR",
+     24,
+     22
+    ],
+    [
+     "bandL",
+     -24,
+     22
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "line",
+   "color": "#111",
+   "lw": 3,
+   "pts": [
+    [
+     "top",
+     0,
+     -60
+    ],
+    [
+     "top",
+     0,
+     -6
+    ]
+   ]
+  }
+ ]
+}

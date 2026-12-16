@@ -1,0 +1,895 @@
+[
+ {
+  "frame": "t0046.png",
+  "label": "wall:green_brick",
+  "roi": [
+   700,
+   100,
+   1060,
+   500
+  ],
+  "n_bands": 2,
+  "bands": [
+   {
+    "hex": "#4b9b90",
+    "share": 0.888,
+    "L": 58.9
+   },
+   {
+    "hex": "#3a837d",
+    "share": 0.066,
+    "L": 50.5
+   }
+  ],
+  "L_gaps": [
+   8.5
+  ],
+  "off_band_share": 0.046,
+  "n_px": 144000,
+  "steps6": 2
+ },
+ {
+  "frame": "t0046.png",
+  "label": "floor:blue_tile",
+  "roi": [
+   50,
+   1500,
+   350,
+   1800
+  ],
+  "n_bands": 1,
+  "bands": [
+   {
+    "hex": "#4172c0",
+    "share": 0.948,
+    "L": 48.5
+   }
+  ],
+  "L_gaps": [],
+  "off_band_share": 0.052,
+  "n_px": 88182,
+  "steps6": 1
+ },
+ {
+  "frame": "t0046.png",
+  "label": "prop:desk_top",
+  "roi": [
+   200,
+   760,
+   700,
+   900
+  ],
+  "n_bands": 4,
+  "bands": [
+   {
+    "hex": "#b8c7d9",
+    "share": 0.116,
+    "L": 79.6
+   },
+   {
+    "hex": "#a6bad5",
+    "share": 0.416,
+    "L": 74.9
+   },
+   {
+    "hex": "#94b7f4",
+    "share": 0.155,
+    "L": 74.2
+   },
+   {
+    "hex": "#627eb9",
+    "share": 0.219,
+    "L": 53.3
+   }
+  ],
+  "L_gaps": [
+   4.7,
+   0.8,
+   20.9
+  ],
+  "off_band_share": 0.094,
+  "n_px": 62633,
+  "steps6": 2
+ },
+ {
+  "frame": "t0046.png",
+  "label": "prop:chair_seat",
+  "roi": [
+   500,
+   1080,
+   880,
+   1280
+  ],
+  "n_bands": 1,
+  "bands": [
+   {
+    "hex": "#345ba1",
+    "share": 0.978,
+    "L": 39.5
+   }
+  ],
+  "L_gaps": [],
+  "off_band_share": 0.022,
+  "n_px": 74605,
+  "steps6": 1
+ },
+ {
+  "frame": "t0033.png",
+  "label": "ceiling:tiles",
+  "roi": [
+   150,
+   380,
+   900,
+   640
+  ],
+  "n_bands": 2,
+  "bands": [
+   {
+    "hex": "#fae3d3",
+    "share": 0.099,
+    "L": 92.0
+   },
+   {
+    "hex": "#e7c9bb",
+    "share": 0.835,
+    "L": 83.5
+   }
+  ],
+  "L_gaps": [
+   8.5
+  ],
+  "off_band_share": 0.066,
+  "n_px": 195000,
+  "steps6": 2
+ },
+ {
+  "frame": "t0033.png",
+  "label": "wall:peach_corridor",
+  "roi": [
+   200,
+   100,
+   450,
+   380
+  ],
+  "n_bands": 2,
+  "bands": [
+   {
+    "hex": "#e4c6b6",
+    "share": 0.213,
+    "L": 82.0
+   },
+   {
+    "hex": "#dab7a4",
+    "share": 0.782,
+    "L": 76.9
+   }
+  ],
+  "L_gaps": [
+   5.1
+  ],
+  "off_band_share": 0.005,
+  "n_px": 70000,
+  "steps6": 1
+ },
+ {
+  "frame": "t0033.png",
+  "label": "floor:blue_carpet",
+  "roi": [
+   450,
+   1550,
+   850,
+   1850
+  ],
+  "n_bands": 2,
+  "bands": [
+   {
+    "hex": "#d0a7b4",
+    "share": 0.064,
+    "L": 72.6
+   },
+   {
+    "hex": "#0433b0",
+    "share": 0.889,
+    "L": 28.4
+   }
+  ],
+  "L_gaps": [
+   44.2
+  ],
+  "off_band_share": 0.047,
+  "n_px": 96329,
+  "steps6": 2
+ },
+ {
+  "frame": "t0010.png",
+  "label": "wall:brick_night",
+  "roi": [
+   0,
+   50,
+   150,
+   300
+  ],
+  "n_bands": 2,
+  "bands": [
+   {
+    "hex": "#504e97",
+    "share": 0.476,
+    "L": 37.1
+   },
+   {
+    "hex": "#32224d",
+    "share": 0.495,
+    "L": 17.6
+   }
+  ],
+  "L_gaps": [
+   19.6
+  ],
+  "off_band_share": 0.029,
+  "n_px": 33917,
+  "steps6": 2
+ },
+ {
+  "frame": "t0010.png",
+  "label": "prop:red_awning",
+  "roi": [
+   520,
+   520,
+   900,
+   640
+  ],
+  "n_bands": 5,
+  "bands": [
+   {
+    "hex": "#5f598d",
+    "share": 0.096,
+    "L": 40.4
+   },
+   {
+    "hex": "#892d38",
+    "share": 0.064,
+    "L": 33.1
+   },
+   {
+    "hex": "#701725",
+    "share": 0.401,
+    "L": 24.6
+   },
+   {
+    "hex": "#09264e",
+    "share": 0.15,
+    "L": 15.3
+   },
+   {
+    "hex": "#480f1c",
+    "share": 0.076,
+    "L": 14.7
+   }
+  ],
+  "L_gaps": [
+   7.4,
+   8.5,
+   9.2,
+   0.6
+  ],
+  "off_band_share": 0.213,
+  "n_px": 39377,
+  "steps6": 4
+ },
+ {
+  "frame": "t0010.png",
+  "label": "floor:wet_sidewalk",
+  "roi": [
+   600,
+   1500,
+   1000,
+   1900
+  ],
+  "n_bands": 3,
+  "bands": [
+   {
+    "hex": "#1e3590",
+    "share": 0.392,
+    "L": 26.7
+   },
+   {
+    "hex": "#0e3094",
+    "share": 0.456,
+    "L": 24.8
+   },
+   {
+    "hex": "#061752",
+    "share": 0.043,
+    "L": 11.1
+   }
+  ],
+  "L_gaps": [
+   1.9,
+   13.7
+  ],
+  "off_band_share": 0.11,
+  "n_px": 157452,
+  "steps6": 2
+ },
+ {
+  "frame": "t0010.png",
+  "label": "prop:lit_shopfront",
+  "roi": [
+   380,
+   600,
+   780,
+   800
+  ],
+  "n_bands": 4,
+  "bands": [
+   {
+    "hex": "#fceed6",
+    "share": 0.091,
+    "L": 94.7
+   },
+   {
+    "hex": "#fde9c3",
+    "share": 0.42,
+    "L": 93.1
+   },
+   {
+    "hex": "#7c6162",
+    "share": 0.059,
+    "L": 44.0
+   },
+   {
+    "hex": "#771b28",
+    "share": 0.057,
+    "L": 26.7
+   }
+  ],
+  "L_gaps": [
+   1.6,
+   49.1,
+   17.4
+  ],
+  "off_band_share": 0.374,
+  "n_px": 79452,
+  "steps6": 3
+ },
+ {
+  "frame": "t0019.png",
+  "label": "wall:sky_gradient",
+  "roi": [
+   0,
+   20,
+   400,
+   200
+  ],
+  "n_bands": 1,
+  "bands": [
+   {
+    "hex": "#72abd7",
+    "share": 0.985,
+    "L": 68.1
+   }
+  ],
+  "L_gaps": [],
+  "off_band_share": 0.015,
+  "n_px": 72000,
+  "steps6": 1
+ },
+ {
+  "frame": "t0019.png",
+  "label": "prop:lounger_cushion",
+  "roi": [
+   100,
+   1350,
+   650,
+   1480
+  ],
+  "n_bands": 4,
+  "bands": [
+   {
+    "hex": "#f9dca5",
+    "share": 0.513,
+    "L": 89.4
+   },
+   {
+    "hex": "#a1a8b4",
+    "share": 0.193,
+    "L": 68.8
+   },
+   {
+    "hex": "#8c99b3",
+    "share": 0.06,
+    "L": 63.2
+   },
+   {
+    "hex": "#c67f32",
+    "share": 0.049,
+    "L": 59.6
+   }
+  ],
+  "L_gaps": [
+   20.5,
+   5.7,
+   3.6
+  ],
+  "off_band_share": 0.184,
+  "n_px": 57939,
+  "steps6": 2
+ },
+ {
+  "frame": "t0019.png",
+  "label": "floor:deck",
+  "roi": [
+   650,
+   1550,
+   1050,
+   1850
+  ],
+  "n_bands": 1,
+  "bands": [
+   {
+    "hex": "#a19e93",
+    "share": 0.958,
+    "L": 65.2
+   }
+  ],
+  "L_gaps": [],
+  "off_band_share": 0.042,
+  "n_px": 119053,
+  "steps6": 1
+ },
+ {
+  "frame": "t0004.png",
+  "label": "prop:counter_top",
+  "roi": [
+   350,
+   1500,
+   850,
+   1900
+  ],
+  "n_bands": 2,
+  "bands": [
+   {
+    "hex": "#553a52",
+    "share": 0.082,
+    "L": 28.5
+   },
+   {
+    "hex": "#3e2b4c",
+    "share": 0.918,
+    "L": 21.4
+   }
+  ],
+  "L_gaps": [
+   7.1
+  ],
+  "off_band_share": 0.0,
+  "n_px": 10444,
+  "steps6": 2
+ },
+ {
+  "frame": "t0004.png",
+  "label": "wall:cubby_grid",
+  "roi": [
+   30,
+   320,
+   480,
+   900
+  ],
+  "n_bands": 5,
+  "bands": [
+   {
+    "hex": "#5f3e34",
+    "share": 0.091,
+    "L": 30.0
+   },
+   {
+    "hex": "#503635",
+    "share": 0.149,
+    "L": 25.7
+   },
+   {
+    "hex": "#333560",
+    "share": 0.1,
+    "L": 23.9
+   },
+   {
+    "hex": "#20284e",
+    "share": 0.195,
+    "L": 17.3
+   },
+   {
+    "hex": "#1e2151",
+    "share": 0.086,
+    "L": 15.3
+   }
+  ],
+  "L_gaps": [
+   4.2,
+   1.8,
+   6.7,
+   2.0
+  ],
+  "off_band_share": 0.379,
+  "n_px": 36479,
+  "steps6": 2
+ },
+ {
+  "frame": "t0002.png",
+  "label": "prop:counter_top",
+  "roi": [
+   50,
+   1500,
+   900,
+   1850
+  ],
+  "n_bands": 4,
+  "bands": [
+   {
+    "hex": "#949293",
+    "share": 0.357,
+    "L": 61.0
+   },
+   {
+    "hex": "#847f84",
+    "share": 0.099,
+    "L": 53.8
+   },
+   {
+    "hex": "#716d75",
+    "share": 0.465,
+    "L": 46.9
+   },
+   {
+    "hex": "#5d5867",
+    "share": 0.051,
+    "L": 38.7
+   }
+  ],
+  "L_gaps": [
+   7.2,
+   6.9,
+   8.2
+  ],
+  "off_band_share": 0.028,
+  "n_px": 297500,
+  "steps6": 4
+ },
+ {
+  "frame": "t0002.png",
+  "label": "prop:red_shirt",
+  "roi": [
+   150,
+   420,
+   480,
+   660
+  ],
+  "n_bands": 5,
+  "bands": [
+   {
+    "hex": "#fcecb0",
+    "share": 0.089,
+    "L": 93.6
+   },
+   {
+    "hex": "#ff7469",
+    "share": 0.115,
+    "L": 65.6
+   },
+   {
+    "hex": "#fd5b51",
+    "share": 0.07,
+    "L": 61.1
+   },
+   {
+    "hex": "#fe443a",
+    "share": 0.443,
+    "L": 57.7
+   },
+   {
+    "hex": "#f12d21",
+    "share": 0.042,
+    "L": 52.9
+   }
+  ],
+  "L_gaps": [
+   28.1,
+   4.5,
+   3.4,
+   4.8
+  ],
+  "off_band_share": 0.241,
+  "n_px": 73606,
+  "steps6": 2
+ },
+ {
+  "frame": "t0002.png",
+  "label": "wall:wood_panel",
+  "roi": [
+   30,
+   330,
+   300,
+   450
+  ],
+  "n_bands": 5,
+  "bands": [
+   {
+    "hex": "#f2a232",
+    "share": 0.066,
+    "L": 73.2
+   },
+   {
+    "hex": "#e38e22",
+    "share": 0.243,
+    "L": 66.6
+   },
+   {
+    "hex": "#fd665d",
+    "share": 0.045,
+    "L": 63.0
+   },
+   {
+    "hex": "#fc554a",
+    "share": 0.08,
+    "L": 60.0
+   },
+   {
+    "hex": "#ff3e36",
+    "share": 0.43,
+    "L": 57.4
+   }
+  ],
+  "L_gaps": [
+   6.6,
+   3.6,
+   3.0,
+   2.6
+  ],
+  "off_band_share": 0.137,
+  "n_px": 20209,
+  "steps6": 2
+ },
+ {
+  "frame": "t0030.png",
+  "label": "wall:teal",
+  "roi": [
+   100,
+   100,
+   480,
+   400
+  ],
+  "n_bands": 2,
+  "bands": [
+   {
+    "hex": "#65bbdb",
+    "share": 0.464,
+    "L": 72.0
+   },
+   {
+    "hex": "#37b2cf",
+    "share": 0.533,
+    "L": 67.7
+   }
+  ],
+  "L_gaps": [
+   4.3
+  ],
+  "off_band_share": 0.003,
+  "n_px": 114000,
+  "steps6": 1
+ },
+ {
+  "frame": "t0030.png",
+  "label": "prop:counter_white",
+  "roi": [
+   500,
+   1620,
+   1000,
+   1900
+  ],
+  "n_bands": 3,
+  "bands": [
+   {
+    "hex": "#d8d7d3",
+    "share": 0.584,
+    "L": 86.1
+   },
+   {
+    "hex": "#c7c9cc",
+    "share": 0.305,
+    "L": 80.9
+   },
+   {
+    "hex": "#b9bfcd",
+    "share": 0.069,
+    "L": 77.4
+   }
+  ],
+  "L_gaps": [
+   5.3,
+   3.4
+  ],
+  "off_band_share": 0.042,
+  "n_px": 137233,
+  "steps6": 1
+ },
+ {
+  "frame": "t0030.png",
+  "label": "prop:claim_form_paper",
+  "roi": [
+   60,
+   1480,
+   360,
+   1700
+  ],
+  "n_bands": 3,
+  "bands": [
+   {
+    "hex": "#e4dfda",
+    "share": 0.849,
+    "L": 89.3
+   },
+   {
+    "hex": "#b3b0b1",
+    "share": 0.054,
+    "L": 72.3
+   },
+   {
+    "hex": "#162861",
+    "share": 0.052,
+    "L": 18.3
+   }
+  ],
+  "L_gaps": [
+   17.0,
+   54.0
+  ],
+  "off_band_share": 0.044,
+  "n_px": 61052,
+  "steps6": 3
+ },
+ {
+  "frame": "t0036.png",
+  "label": "wall:yellow",
+  "roi": [
+   100,
+   360,
+   650,
+   500
+  ],
+  "n_bands": 3,
+  "bands": [
+   {
+    "hex": "#ddbd21",
+    "share": 0.649,
+    "L": 77.6
+   },
+   {
+    "hex": "#d5be36",
+    "share": 0.044,
+    "L": 77.1
+   },
+   {
+    "hex": "#122668",
+    "share": 0.181,
+    "L": 18.2
+   }
+  ],
+  "L_gaps": [
+   0.5,
+   58.9
+  ],
+  "off_band_share": 0.126,
+  "n_px": 75662,
+  "steps6": 2
+ },
+ {
+  "frame": "t0036.png",
+  "label": "floor:terrazzo",
+  "roi": [
+   100,
+   1550,
+   900,
+   1850
+  ],
+  "n_bands": 3,
+  "bands": [
+   {
+    "hex": "#e9e2d6",
+    "share": 0.502,
+    "L": 90.5
+   },
+   {
+    "hex": "#dfd8dc",
+    "share": 0.072,
+    "L": 87.3
+   },
+   {
+    "hex": "#c7c8d4",
+    "share": 0.317,
+    "L": 81.1
+   }
+  ],
+  "L_gaps": [
+   3.2,
+   6.2
+  ],
+  "off_band_share": 0.109,
+  "n_px": 217933,
+  "steps6": 2
+ },
+ {
+  "frame": "t0036.png",
+  "label": "prop:coral_seat",
+  "roi": [
+   250,
+   1230,
+   430,
+   1320
+  ],
+  "n_bands": 6,
+  "bands": [
+   {
+    "hex": "#f8a023",
+    "share": 0.05,
+    "L": 73.1
+   },
+   {
+    "hex": "#cc9154",
+    "share": 0.104,
+    "L": 65.1
+   },
+   {
+    "hex": "#ba793e",
+    "share": 0.051,
+    "L": 56.8
+   },
+   {
+    "hex": "#a1632d",
+    "share": 0.306,
+    "L": 47.9
+   },
+   {
+    "hex": "#7c4a24",
+    "share": 0.158,
+    "L": 36.5
+   },
+   {
+    "hex": "#4c2a23",
+    "share": 0.059,
+    "L": 21.2
+   }
+  ],
+  "L_gaps": [
+   8.1,
+   8.3,
+   8.9,
+   11.4,
+   15.3
+  ],
+  "off_band_share": 0.272,
+  "n_px": 15113,
+  "steps6": 6
+ },
+ {
+  "frame": "t0036.png",
+  "label": "ceiling:tiles",
+  "roi": [
+   100,
+   30,
+   800,
+   120
+  ],
+  "n_bands": 1,
+  "bands": [
+   {
+    "hex": "#c4cde5",
+    "share": 1.0,
+    "L": 82.7
+   }
+  ],
+  "L_gaps": [],
+  "off_band_share": 0.0,
+  "n_px": 63000,
+  "steps6": 1
+ }
+]

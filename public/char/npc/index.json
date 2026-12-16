@@ -1,0 +1,1157 @@
+{
+ "scale": 2.05,
+ "character": "npc",
+ "skin": "#a8a8a8",
+ "ink": "#000000",
+ "cloth": "#dadada",
+ "figureHeightUnits": 703,
+ "figureHeightNote": "345 sheet px * 2.05; brief's 900-unit canvas figure = multiply everything by 1.28",
+ "headHeightUnits": 256,
+ "L_R": "L/R = SCREEN-left/right as in the sheet image (character's right hand is 'L' in the front view)",
+ "expNormScale": 0.478,
+ "lineWeightUnits": {
+  "turnaround": 4.1,
+  "expressionHeads": 8.2
+ },
+ "drawOrder": [
+  "leg_*",
+  "foot_*",
+  "torso_*",
+  "arm_*",
+  "hand_*",
+  "head_*"
+ ],
+ "kind": "gray NPC; skin #a8a8a8, ink #000, shorts #dadada",
+ "elements": {
+  "arm_34_L": {
+   "file": "arm_34_L.json",
+   "w": 102.5,
+   "h": 243.9,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_34_L_cap": {
+   "file": "arm_34_L_cap.json",
+   "w": 30.7,
+   "h": 92.2,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "cutcap"
+   ]
+  },
+  "arm_34_R": {
+   "file": "arm_34_R.json",
+   "w": 92.2,
+   "h": 239.8,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_34_R_cap": {
+   "file": "arm_34_R_cap.json",
+   "w": 32.8,
+   "h": 88.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "cutcap"
+   ]
+  },
+  "arm_back_L": {
+   "file": "arm_back_L.json",
+   "w": 112.7,
+   "h": 252.1,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_back_L_cap": {
+   "file": "arm_back_L_cap.json",
+   "w": 53.3,
+   "h": 102.5,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "cutcap"
+   ]
+  },
+  "arm_back_R": {
+   "file": "arm_back_R.json",
+   "w": 114.8,
+   "h": 252.1,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_back_R_cap": {
+   "file": "arm_back_R_cap.json",
+   "w": 53.3,
+   "h": 102.5,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "cutcap"
+   ]
+  },
+  "arm_front_L": {
+   "file": "arm_front_L.json",
+   "w": 100.4,
+   "h": 252.1,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_front_L_cap": {
+   "file": "arm_front_L_cap.json",
+   "w": 38.9,
+   "h": 102.5,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "cutcap"
+   ]
+  },
+  "arm_front_R": {
+   "file": "arm_front_R.json",
+   "w": 96.3,
+   "h": 252.1,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_front_R_cap": {
+   "file": "arm_front_R_cap.json",
+   "w": 38.9,
+   "h": 102.5,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "cutcap"
+   ]
+  },
+  "arm_lower_34_L": {
+   "file": "arm_lower_34_L.json",
+   "w": 82.0,
+   "h": 94.3,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_lower_34_R": {
+   "file": "arm_lower_34_R.json",
+   "w": 73.8,
+   "h": 94.3,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_lower_back_L": {
+   "file": "arm_lower_back_L.json",
+   "w": 67.6,
+   "h": 94.3,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_lower_back_R": {
+   "file": "arm_lower_back_R.json",
+   "w": 69.7,
+   "h": 94.3,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_lower_front_L": {
+   "file": "arm_lower_front_L.json",
+   "w": 75.8,
+   "h": 94.3,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_lower_front_R": {
+   "file": "arm_lower_front_R.json",
+   "w": 71.8,
+   "h": 94.3,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_upper_34_L": {
+   "file": "arm_upper_34_L.json",
+   "w": 102.5,
+   "h": 174.2,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_upper_34_R": {
+   "file": "arm_upper_34_R.json",
+   "w": 86.1,
+   "h": 170.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_upper_back_L": {
+   "file": "arm_upper_back_L.json",
+   "w": 112.7,
+   "h": 182.4,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_upper_back_R": {
+   "file": "arm_upper_back_R.json",
+   "w": 114.8,
+   "h": 182.4,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_upper_front_L": {
+   "file": "arm_upper_front_L.json",
+   "w": 100.4,
+   "h": 182.4,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "arm_upper_front_R": {
+   "file": "arm_upper_front_R.json",
+   "w": 96.3,
+   "h": 182.4,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "body_34": {
+   "file": "body_34.json",
+   "w": 289.0,
+   "h": 500.2,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "shorts",
+    "skin",
+    "ticks"
+   ]
+  },
+  "body_back": {
+   "file": "body_back.json",
+   "w": 317.8,
+   "h": 502.2,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "shorts",
+    "skin",
+    "ticks"
+   ]
+  },
+  "body_front": {
+   "file": "body_front.json",
+   "w": 321.8,
+   "h": 506.3,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "shorts",
+    "skin",
+    "ticks"
+   ]
+  },
+  "brow_angry_L": {
+   "file": "brow_angry_L.json",
+   "w": 56.8,
+   "h": 27.4,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "brows"
+   ]
+  },
+  "brow_angry_R": {
+   "file": "brow_angry_R.json",
+   "w": 49.0,
+   "h": 26.5,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "brows"
+   ]
+  },
+  "brow_angry_mid": {
+   "file": "brow_angry_mid.json",
+   "w": 12.7,
+   "h": 21.6,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "brows"
+   ]
+  },
+  "brow_mark_L": {
+   "file": "brow_mark_L.json",
+   "w": 10.8,
+   "h": 13.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "marks"
+   ]
+  },
+  "brow_mark_R": {
+   "file": "brow_mark_R.json",
+   "w": 6.9,
+   "h": 15.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "marks"
+   ]
+  },
+  "brow_mark_smirk_L": {
+   "file": "brow_mark_smirk_L.json",
+   "w": 11.8,
+   "h": 13.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "marks"
+   ]
+  },
+  "brow_mark_smirk_R": {
+   "file": "brow_mark_smirk_R.json",
+   "w": 5.9,
+   "h": 15.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "marks"
+   ]
+  },
+  "brow_shock_L": {
+   "file": "brow_shock_L.json",
+   "w": 51.0,
+   "h": 15.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "brows"
+   ]
+  },
+  "brow_shock_R": {
+   "file": "brow_shock_R.json",
+   "w": 39.2,
+   "h": 14.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "brows"
+   ]
+  },
+  "brow_smirk_L": {
+   "file": "brow_smirk_L.json",
+   "w": 51.0,
+   "h": 15.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "brows"
+   ]
+  },
+  "brow_smirk_R": {
+   "file": "brow_smirk_R.json",
+   "w": 42.1,
+   "h": 11.8,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "brows"
+   ]
+  },
+  "brows_angry": {
+   "file": "brows_angry.json",
+   "w": 122.5,
+   "h": 27.4,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "brows"
+   ]
+  },
+  "chin_mark": {
+   "file": "chin_mark.json",
+   "w": 18.6,
+   "h": 7.8,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "mouth"
+   ]
+  },
+  "exp_angry": {
+   "file": "exp_angry.json",
+   "w": 545.3,
+   "h": 662.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "brows",
+    "eyes",
+    "mouth",
+    "nose",
+    "outline",
+    "skin"
+   ]
+  },
+  "exp_angry_base": {
+   "file": "exp_angry_base.json",
+   "w": 545.3,
+   "h": 662.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "exp_shock": {
+   "file": "exp_shock.json",
+   "w": 545.3,
+   "h": 662.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "brows",
+    "chin_mark",
+    "eyes",
+    "marks",
+    "mouth",
+    "nose",
+    "outline",
+    "skin",
+    "wrinkles"
+   ]
+  },
+  "exp_shock_base": {
+   "file": "exp_shock_base.json",
+   "w": 545.3,
+   "h": 662.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "exp_smirk": {
+   "file": "exp_smirk.json",
+   "w": 545.3,
+   "h": 662.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "bags",
+    "brows",
+    "eye_white",
+    "eyes",
+    "marks",
+    "mouth",
+    "nose",
+    "outline",
+    "skin",
+    "wrinkles"
+   ]
+  },
+  "exp_smirk_base": {
+   "file": "exp_smirk_base.json",
+   "w": 545.3,
+   "h": 662.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "eye_bag_L": {
+   "file": "eye_bag_L.json",
+   "w": 19.6,
+   "h": 10.8,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "bags"
+   ]
+  },
+  "eye_bag_R": {
+   "file": "eye_bag_R.json",
+   "w": 18.6,
+   "h": 10.8,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "bags"
+   ]
+  },
+  "eye_dot_L": {
+   "file": "eye_dot_L.json",
+   "w": 20.6,
+   "h": 21.6,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "eyes"
+   ]
+  },
+  "eye_dot_R": {
+   "file": "eye_dot_R.json",
+   "w": 21.6,
+   "h": 21.6,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "eyes"
+   ]
+  },
+  "eye_smirk_L": {
+   "file": "eye_smirk_L.json",
+   "w": 47.0,
+   "h": 21.6,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "eye_white",
+    "eyes"
+   ]
+  },
+  "eye_smirk_R": {
+   "file": "eye_smirk_R.json",
+   "w": 36.3,
+   "h": 23.5,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "eye_white",
+    "eyes"
+   ]
+  },
+  "foot_34_L": {
+   "file": "foot_34_L.json",
+   "w": 102.5,
+   "h": 69.7,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "foot_34_R": {
+   "file": "foot_34_R.json",
+   "w": 108.6,
+   "h": 59.4,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "foot_back_L": {
+   "file": "foot_back_L.json",
+   "w": 92.2,
+   "h": 67.6,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "foot_back_R": {
+   "file": "foot_back_R.json",
+   "w": 90.2,
+   "h": 67.6,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "foot_front_L": {
+   "file": "foot_front_L.json",
+   "w": 96.3,
+   "h": 71.8,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "foot_front_R": {
+   "file": "foot_front_R.json",
+   "w": 96.3,
+   "h": 71.8,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "forearm_hand_34_L": {
+   "file": "forearm_hand_34_L.json",
+   "w": 84.0,
+   "h": 164.0,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "forearm_hand_34_R": {
+   "file": "forearm_hand_34_R.json",
+   "w": 79.9,
+   "h": 164.0,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "forearm_hand_back_L": {
+   "file": "forearm_hand_back_L.json",
+   "w": 67.6,
+   "h": 143.5,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "forearm_hand_back_R": {
+   "file": "forearm_hand_back_R.json",
+   "w": 69.7,
+   "h": 143.5,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "forearm_hand_front_L": {
+   "file": "forearm_hand_front_L.json",
+   "w": 75.8,
+   "h": 145.5,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "forearm_hand_front_R": {
+   "file": "forearm_hand_front_R.json",
+   "w": 73.8,
+   "h": 145.5,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "hand_34_L": {
+   "file": "hand_34_L.json",
+   "w": 79.9,
+   "h": 94.3,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "hand_34_R": {
+   "file": "hand_34_R.json",
+   "w": 79.9,
+   "h": 94.3,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "hand_back_L": {
+   "file": "hand_back_L.json",
+   "w": 61.5,
+   "h": 73.8,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "hand_back_R": {
+   "file": "hand_back_R.json",
+   "w": 63.5,
+   "h": 73.8,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "hand_front_L": {
+   "file": "hand_front_L.json",
+   "w": 63.5,
+   "h": 75.8,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "hand_front_R": {
+   "file": "hand_front_R.json",
+   "w": 63.5,
+   "h": 75.8,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "head_34": {
+   "file": "head_34.json",
+   "w": 237.8,
+   "h": 272.6,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "eyes",
+    "mouth",
+    "nose",
+    "outline",
+    "skin"
+   ]
+  },
+  "head_34_base": {
+   "file": "head_34_base.json",
+   "w": 237.8,
+   "h": 272.6,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "head_back": {
+   "file": "head_back.json",
+   "w": 231.6,
+   "h": 260.3,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "head_front": {
+   "file": "head_front.json",
+   "w": 202.9,
+   "h": 272.6,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "eyes",
+    "mouth",
+    "nose",
+    "outline",
+    "skin"
+   ]
+  },
+  "head_front_base": {
+   "file": "head_front_base.json",
+   "w": 202.9,
+   "h": 272.6,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "leg_34_L": {
+   "file": "leg_34_L.json",
+   "w": 96.3,
+   "h": 143.5,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "leg_34_R": {
+   "file": "leg_34_R.json",
+   "w": 118.9,
+   "h": 143.5,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "leg_back_L": {
+   "file": "leg_back_L.json",
+   "w": 112.7,
+   "h": 143.5,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "leg_back_R": {
+   "file": "leg_back_R.json",
+   "w": 110.7,
+   "h": 143.5,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "leg_front_L": {
+   "file": "leg_front_L.json",
+   "w": 108.6,
+   "h": 143.5,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "leg_front_R": {
+   "file": "leg_front_R.json",
+   "w": 106.6,
+   "h": 143.5,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "mouth_flat": {
+   "file": "mouth_flat.json",
+   "w": 65.7,
+   "h": 13.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "mouth"
+   ]
+  },
+  "mouth_o": {
+   "file": "mouth_o.json",
+   "w": 44.1,
+   "h": 24.5,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "mouth"
+   ]
+  },
+  "mouth_smirk": {
+   "file": "mouth_smirk.json",
+   "w": 75.5,
+   "h": 28.4,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "mouth"
+   ]
+  },
+  "nose_L": {
+   "file": "nose_L.json",
+   "w": 55.9,
+   "h": 64.7,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "nose"
+   ]
+  },
+  "shin_34_L": {
+   "file": "shin_34_L.json",
+   "w": 84.0,
+   "h": 86.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "shin_34_R": {
+   "file": "shin_34_R.json",
+   "w": 110.7,
+   "h": 86.1,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "shin_back_L": {
+   "file": "shin_back_L.json",
+   "w": 96.3,
+   "h": 86.1,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "shin_back_R": {
+   "file": "shin_back_R.json",
+   "w": 96.3,
+   "h": 86.1,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "shin_front_L": {
+   "file": "shin_front_L.json",
+   "w": 88.1,
+   "h": 86.1,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "shin_front_R": {
+   "file": "shin_front_R.json",
+   "w": 88.1,
+   "h": 86.1,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "thigh_34_L": {
+   "file": "thigh_34_L.json",
+   "w": 96.3,
+   "h": 82.0,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "thigh_34_R": {
+   "file": "thigh_34_R.json",
+   "w": 84.0,
+   "h": 82.0,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "thigh_back_L": {
+   "file": "thigh_back_L.json",
+   "w": 92.2,
+   "h": 82.0,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "thigh_back_R": {
+   "file": "thigh_back_R.json",
+   "w": 92.2,
+   "h": 82.0,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "thigh_front_L": {
+   "file": "thigh_front_L.json",
+   "w": 98.4,
+   "h": 82.0,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "thigh_front_R": {
+   "file": "thigh_front_R.json",
+   "w": 96.3,
+   "h": 82.0,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "skin"
+   ]
+  },
+  "torso_34": {
+   "file": "torso_34.json",
+   "w": 215.2,
+   "h": 360.8,
+   "kind": "npc",
+   "view": "34",
+   "parts": [
+    "outline",
+    "shorts",
+    "skin",
+    "ticks"
+   ]
+  },
+  "torso_back": {
+   "file": "torso_back.json",
+   "w": 254.2,
+   "h": 364.9,
+   "kind": "npc",
+   "view": "back",
+   "parts": [
+    "outline",
+    "shorts",
+    "skin",
+    "ticks"
+   ]
+  },
+  "torso_front": {
+   "file": "torso_front.json",
+   "w": 227.5,
+   "h": 364.9,
+   "kind": "npc",
+   "view": "front",
+   "parts": [
+    "outline",
+    "shorts",
+    "skin",
+    "ticks"
+   ]
+  },
+  "wrinkles_shock": {
+   "file": "wrinkles_shock.json",
+   "w": 124.5,
+   "h": 29.4,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "wrinkles"
+   ]
+  },
+  "wrinkles_smirk": {
+   "file": "wrinkles_smirk.json",
+   "w": 124.5,
+   "h": 29.4,
+   "kind": "npc",
+   "view": null,
+   "parts": [
+    "wrinkles"
+   ]
+  }
+ }
+}

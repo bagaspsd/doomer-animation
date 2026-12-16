@@ -1,0 +1,16 @@
+{
+ "front":   {"face":"pill","arms":"down","view":"front"},
+ "34":      {"face":"pill","arms":"down","view":"side34","turn":1},
+ "back":    {"face":"pill","arms":"down","view":"back","turn":1},
+ "steer":   {"face":"cold","mouth":"teeth","arms":"down","handL":[-140,-363],"handR":[140,-363],"turn":0.5,"stretch":0.6,"hatLift":30},
+ "wheel":   {"face":"cold","arms":"wheel","turn":0.5},
+ "shout":   {"face":"panic","mouth":"scream","talk":0.8,"arms":"up","turn":0.5},
+ "hips":    {"face":"smug","mouth":"smirk","arms":"hips","view":"front","hatLift":30},
+ "point":   {"face":"cold","arms":"point","view":"side34","turn":1},
+ "shrug":   {"face":"worried","arms":"shrug","view":"front","sweat":1},
+ "walk":    {"face":"pill","arms":"relax","walk":0.3,"view":"side34","turn":1},
+ "lean":    {"face":"angry","arms":"slam","lean":0.5,"view":"side34","turn":1},
+ "chest":   {"face":"shock","arms":"chest","view":"front"},
+ "headgrab":{"face":"panic","arms":"headgrab","view":"front"},
+ "sit":     {"face":"sad","arms":"relax","sit":1,"view":"front"}
+}

@@ -1,0 +1,350 @@
+{
+ "id": "suit_brown",
+ "name": "Passenger, brown tweed + flat cap",
+ "desc": "single-breasted suit jacket, shirt, tie, trousers, shoes",
+ "palette": {
+  "jacket": "#7a5a3c",
+  "jacket2": "#7a5a3c",
+  "navy": "#7a5a3c",
+  "navy2": "#00000033",
+  "shirt": "#f6f4ee",
+  "tie": "#2b4a2d",
+  "trousers": "#6c4f35",
+  "shoe": "#241a14",
+  "vest": "#8a8a90",
+  "gold": "#d9b23c",
+  "lapel": "#7a5a3c"
+ },
+ "layers": [
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "shirt",
+   "pts": [
+    [
+     "colL",
+     -2,
+     -4
+    ],
+    [
+     "colR",
+     2,
+     -4
+    ],
+    [
+     "chestC",
+     4,
+     72
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "tie",
+   "pts": [
+    [
+     "neck",
+     -13,
+     0
+    ],
+    [
+     "neck",
+     13,
+     0
+    ],
+    [
+     "neck",
+     10,
+     24
+    ],
+    [
+     "chestC",
+     16,
+     52
+    ],
+    [
+     "chestC",
+     4,
+     70
+    ],
+    [
+     "chestC",
+     -10,
+     52
+    ],
+    [
+     "neck",
+     -10,
+     24
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "jacket",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "pts": [
+    [
+     "col{S}",
+     -12,
+     -6
+    ],
+    [
+     "col{S}",
+     30,
+     -4
+    ],
+    [
+     "chestC",
+     4,
+     64
+    ],
+    [
+     "chestC",
+     -30,
+     68
+    ],
+    [
+     "chest{S}",
+     30,
+     22
+    ],
+    [
+     "col{S}",
+     -18,
+     42
+    ]
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "color": "#000000",
+   "lw": 3,
+   "pts": [
+    [
+     "col{S}",
+     28,
+     0
+    ],
+    [
+     "chestC",
+     6,
+     64
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "back"
+   ],
+   "fill": "jacket",
+   "pts": [
+    [
+     "colL",
+     -6,
+     -6
+    ],
+    [
+     "colR",
+     6,
+     -6
+    ],
+    [
+     "neck",
+     20,
+     34
+    ],
+    [
+     "neck",
+     -20,
+     34
+    ]
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "back"
+   ],
+   "pts": [
+    [
+     "neck",
+     0,
+     34
+    ],
+    [
+     "waistC",
+     0,
+     40
+    ]
+   ]
+  },
+  {
+   "shape": "dots",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "fill": "jacket",
+   "r": 6,
+   "n": 3,
+   "from": [
+    "chestC",
+    14,
+    92
+   ],
+   "to": [
+    "waistC",
+    14,
+    34
+   ]
+  },
+  {
+   "shape": "dots",
+   "part": "torso",
+   "views": [
+    "34"
+   ],
+   "fill": "jacket",
+   "r": 6,
+   "n": 3,
+   "from": [
+    "chestC",
+    40,
+    92
+   ],
+   "to": [
+    "waistC",
+    40,
+    34
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "pts": [
+    [
+     "chestC",
+     4,
+     70
+    ],
+    [
+     "chestC",
+     16,
+     114
+    ],
+    [
+     "waistC",
+     16,
+     40
+    ]
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "34"
+   ],
+   "pts": [
+    [
+     "chestC",
+     12,
+     70
+    ],
+    [
+     "chestC",
+     22,
+     114
+    ],
+    [
+     "waistC",
+     22,
+     40
+    ]
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "lw": 3,
+   "pts": [
+    [
+     "chestC",
+     -80,
+     150
+    ],
+    [
+     "chestC",
+     -44,
+     146
+    ]
+   ]
+  }
+ ],
+ "hat": {
+  "id": "flatcap",
+  "depth": 0
+ },
+ "uniform": {
+  "torso": {
+   "fill": "jacket"
+  },
+  "upperArm": {
+   "fill": "jacket"
+  },
+  "foreArm": {
+   "fill": "jacket"
+  },
+  "leg": {
+   "fill": "trousers"
+  },
+  "foot": {
+   "fill": "shoe"
+  },
+  "period": 22,
+  "thick": 9
+ }
+}

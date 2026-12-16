@@ -1,0 +1,94 @@
+{
+  "title": "Almost History: Titanic Head-On",
+  "film": "titanic",
+  "comp": "Titanic",
+  "mode": "hand",
+  "fps": 60,
+  "deliver": {
+    "fps": 60,
+    "width": 1080,
+    "height": 1920
+  },
+  "voice": {
+    "file": "voice.mp3",
+    "ingest": {
+      "trimSilenceOver": 0.12,
+      "keepGap": 0.1,
+      "thresholdDb": -44,
+      "tempo": 1.1,
+      "peak": 0.9
+    },
+    "install": "if-missing"
+  },
+  "words": {
+    "mode": "keep",
+    "model": "small.en"
+  },
+  "look": "dusk-sea",
+  "sets": [
+    {
+      "id": "ext",
+      "kit": "stage.sea",
+      "look": "dusk-sea"
+    },
+    {
+      "id": "bridge",
+      "kit": "stage.room",
+      "look": "bridge-gold"
+    },
+    {
+      "id": "under",
+      "kit": "stage.water",
+      "look": "underwater"
+    },
+    {
+      "id": "cut",
+      "kit": "stage.void",
+      "look": "cutaway-day"
+    },
+    {
+      "id": "deck",
+      "kit": "stage.sea",
+      "look": "deck-day"
+    },
+    {
+      "id": "payoff",
+      "kit": "stage.sea",
+      "look": "sunrise"
+    }
+  ],
+  "music": {
+    "style": "quirky",
+    "bpm": 125,
+    "key": "A minor"
+  },
+  "audio": {
+    "lufs": -14,
+    "truePeak": -1.5,
+    "script": "scripts/tit_audio.py"
+  },
+  "captions": {
+    "words": 1,
+    "lead": 0.08,
+    "y": 0.79,
+    "size": 96,
+    "stroke": 22,
+    "strokeColor": "#0a0a0a",
+    "color": "#ffffff"
+  },
+  "plan": {
+    "seed": 8,
+    "targetShotLen": [
+      1.3,
+      2.0
+    ]
+  },
+  "qa": {
+    "reference": "teardown/reference_spec.json",
+    "testClip": {
+      "from": 6.0,
+      "to": 14.0
+    }
+  },
+  "notes": "Hand-authored film (src/films/titanic/film.ts). The package still drives voice ingest, words, beats, plan, audio, stills, test clip, QA, chunked render, mux and packaging."
+}

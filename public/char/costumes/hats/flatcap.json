@@ -1,0 +1,133 @@
+{
+ "id": "flatcap",
+ "depth": 52,
+ "palette": {
+  "capMain": "#7b6a58",
+  "capAlt": "#5e5042"
+ },
+ "layers": [
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "capMain",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     -6,
+     6
+    ],
+    [
+     "bandL",
+     -12,
+     -20
+    ],
+    [
+     "top",
+     -40,
+     -38
+    ],
+    [
+     "top",
+     40,
+     -46
+    ],
+    [
+     "bandR",
+     22,
+     -22
+    ],
+    [
+     "bandR",
+     14,
+     8
+    ],
+    [
+     "cx",
+     0,
+     14
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "line",
+   "color": "#111",
+   "lw": 3,
+   "pts": [
+    [
+     "top",
+     -20,
+     -30
+    ],
+    [
+     "top",
+     10,
+     -40
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "views": [
+    "front"
+   ],
+   "fill": "capAlt",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     6,
+     8
+    ],
+    [
+     "cx",
+     0,
+     20
+    ],
+    [
+     "bandR",
+     -6,
+     8
+    ],
+    [
+     "cx",
+     0,
+     28
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "views": [
+    "34"
+   ],
+   "fill": "capAlt",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandR",
+     -50,
+     8
+    ],
+    [
+     "bandR",
+     34,
+     10
+    ],
+    [
+     "bandR",
+     56,
+     20
+    ],
+    [
+     "bandR",
+     -40,
+     24
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+out/
+work/
+__pycache__/
+.env
+*.mp4
+*.npy
+teardown/ref1/
+teardown/ref2/
+teardown/ref3/
+teardown/ref_thumbs/
+teardown/v1/

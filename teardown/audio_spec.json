@@ -1,0 +1,474 @@
+{
+ "refs": [
+  "jar",
+  "japan",
+  "cashier",
+  "tickets",
+  "memory"
+ ],
+ "loudness": {
+  "lufs": {
+   "min": -15.11,
+   "max": -14.06,
+   "mean": -14.28,
+   "per_ref": [
+    -14.06,
+    -14.08,
+    -15.11,
+    -14.06,
+    -14.09
+   ]
+  },
+  "lra": {
+   "min": 1.81,
+   "max": 2.19,
+   "mean": 1.97,
+   "per_ref": [
+    2.19,
+    1.81,
+    1.82,
+    2.03,
+    1.99
+   ]
+  },
+  "true_peak_db": {
+   "min": -3.2,
+   "max": -1.56,
+   "mean": -2.2,
+   "per_ref": [
+    -2.07,
+    -1.56,
+    -3.2,
+    -2.11,
+    -2.06
+   ]
+  }
+ },
+ "stems": {
+  "voice_lufs": {
+   "min": -15.21,
+   "max": -14.16,
+   "mean": -14.41,
+   "per_ref": [
+    -14.23,
+    -14.16,
+    -15.21,
+    -14.16,
+    -14.27
+   ]
+  },
+  "bed_lufs": {
+   "min": -35.28,
+   "max": -29.53,
+   "mean": -32.25,
+   "per_ref": [
+    -29.73,
+    -33.81,
+    -35.28,
+    -32.91,
+    -29.53
+   ]
+  },
+  "voice_to_bed_lu": {
+   "min": 15.26,
+   "max": 20.07,
+   "mean": 17.85,
+   "per_ref": [
+    15.5,
+    19.65,
+    20.07,
+    18.75,
+    15.26
+   ]
+  }
+ },
+ "stereo": {
+  "master_side_to_mid_db": {
+   "min": -28.74,
+   "max": -23.93,
+   "mean": -27.45,
+   "per_ref": [
+    -28.45,
+    -28.54,
+    -28.74,
+    -27.58,
+    -23.93
+   ]
+  },
+  "master_corr": {
+   "min": 0.99,
+   "max": 1.0,
+   "mean": 1.0,
+   "per_ref": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.99
+   ]
+  },
+  "bed_side_to_mid_db": {
+   "min": -16.25,
+   "max": -9.69,
+   "mean": -12.63,
+   "per_ref": [
+    -16.25,
+    -13.1,
+    -13.48,
+    -10.63,
+    -9.69
+   ]
+  },
+  "voice_side_to_mid_db": {
+   "min": -34.67,
+   "max": -33.17,
+   "mean": -33.54,
+   "per_ref": [
+    -33.37,
+    -33.25,
+    -33.25,
+    -34.67,
+    -33.17
+   ]
+  }
+ },
+ "voice": {
+  "active_pct": {
+   "min": 98.4,
+   "max": 99.8,
+   "mean": 99.0,
+   "per_ref": [
+    99.0,
+    98.4,
+    99.8,
+    99.1,
+    98.7
+   ]
+  },
+  "wpm": {
+   "min": 208,
+   "max": 227,
+   "mean": 218.6,
+   "per_ref": [
+    217,
+    222,
+    208,
+    219,
+    227
+   ]
+  },
+  "crest_db": {
+   "min": 8.9,
+   "max": 9.1,
+   "mean": 8.98,
+   "per_ref": [
+    8.9,
+    9.0,
+    9.0,
+    9.1,
+    8.9
+   ]
+  },
+  "centroid_hz": {
+   "min": 530,
+   "max": 589,
+   "mean": 559.4,
+   "per_ref": [
+    560,
+    551,
+    589,
+    567,
+    530
+   ]
+  },
+  "octave_db_mean": [
+   -28.4,
+   -16.7,
+   -3.2,
+   -5.7,
+   -9.8,
+   -14.2,
+   -17.3,
+   -14.1,
+   -14.8
+  ]
+ },
+ "bed": {
+  "octave_bands_hz": [
+   [
+    31,
+    63
+   ],
+   [
+    63,
+    125
+   ],
+   [
+    125,
+    250
+   ],
+   [
+    250,
+    500
+   ],
+   [
+    500,
+    1000
+   ],
+   [
+    1000,
+    2000
+   ],
+   [
+    2000,
+    4000
+   ],
+   [
+    4000,
+    8000
+   ],
+   [
+    8000,
+    16000
+   ]
+  ],
+  "octave_db_mean": [
+   -9.3,
+   -5.4,
+   -9.6,
+   -10.7,
+   -5.7,
+   -11.9,
+   -13.7,
+   -16.5,
+   -26.5
+  ],
+  "octave_db_per_ref": {
+   "jar": [
+    -7.7,
+    -4.0,
+    -10.7,
+    -9.9,
+    -9.7,
+    -10.3,
+    -14.5,
+    -20.2,
+    -29.4
+   ],
+   "japan": [
+    -8.4,
+    -4.5,
+    -10.0,
+    -12.5,
+    -6.8,
+    -11.4,
+    -13.5,
+    -16.8,
+    -28.6
+   ],
+   "cashier": [
+    -9.4,
+    -5.1,
+    -9.9,
+    -10.2,
+    -6.7,
+    -11.5,
+    -12.8,
+    -14.6,
+    -24.7
+   ],
+   "tickets": [
+    -11.8,
+    -6.0,
+    -8.3,
+    -12.3,
+    -4.7,
+    -13.0,
+    -12.9,
+    -15.2,
+    -24.3
+   ],
+   "memory": [
+    -10.2,
+    -9.4,
+    -9.5,
+    -9.3,
+    -3.2,
+    -14.8,
+    -15.6,
+    -18.0,
+    -28.1
+   ]
+  },
+  "tempo_bpm": {
+   "jar": 97,
+   "japan": 104.5,
+   "cashier": 100,
+   "tickets": 100.5,
+   "memory": 96.8,
+   "note": "low-band acf; all-band acf often reports the double (170-180)"
+  },
+  "key": {
+   "jar": [
+    "D major",
+    0.662
+   ],
+   "japan": [
+    "D minor",
+    0.951
+   ],
+   "cashier": [
+    "D minor",
+    0.757
+   ],
+   "tickets": [
+    "D minor",
+    0.862
+   ],
+   "memory": [
+    "G major",
+    0.614
+   ]
+  },
+  "bass": {
+   "note_median_s": "0.24-0.54",
+   "duty_pct": "56-72",
+   "pitch_range_hz": "34-140",
+   "root_pc_mostly": "D (jar), D/A (japan, tickets), A (cashier), F/F# (memory)"
+  },
+  "clap_style": {
+   "jar": [
+    "tense suspense music",
+    "chillhop",
+    "an upbeat pop instrumental"
+   ],
+   "japan": [
+    "tense suspense music",
+    "corporate upbeat background music",
+    "chillhop"
+   ],
+   "cashier": [
+    "tense suspense music",
+    "phonk",
+    "corporate upbeat background music"
+   ],
+   "tickets": [
+    "tense suspense music",
+    "corporate upbeat background music",
+    "epic trailer music"
+   ],
+   "memory": [
+    "tense suspense music",
+    "chillhop",
+    "a trap beat"
+   ]
+  },
+  "clap_mood": {
+   "jar": [
+    "tense music",
+    "dreamy music"
+   ],
+   "japan": [
+    "tense music",
+    "dreamy music"
+   ],
+   "cashier": [
+    "tense music",
+    "inspiring music"
+   ],
+   "tickets": [
+    "tense music",
+    "dreamy music"
+   ],
+   "memory": [
+    "sad music",
+    "tense music"
+   ]
+  },
+  "present_pct": {
+   "jar": 100.0,
+   "japan": 100.0,
+   "cashier": 92.9,
+   "tickets": 100.0,
+   "memory": 100.0
+  }
+ },
+ "duck": {
+  "jar_by_band_db": {
+   "bass": 0.6,
+   "mid": 3.4,
+   "high": 4.5
+  },
+  "measure_py_ducking_db": {
+   "jar": null,
+   "japan": -7.7,
+   "cashier": 2.8,
+   "tickets": 0.4,
+   "memory": null
+  },
+  "note": "voice is active 98-99.8% of the time so there are almost no gaps; ducking is a few dB in mids/highs, bass untouched"
+ },
+ "sfx": {
+  "candidates_per_min": {
+   "min": 28.1,
+   "max": 39.3,
+   "mean": 33.72,
+   "per_ref": [
+    30.5,
+    33.7,
+    28.1,
+    37.0,
+    39.3
+   ]
+  },
+  "discrete_real_per_min": {
+   "min": 4.96,
+   "max": 9.48,
+   "mean": 7.5,
+   "per_ref": [
+    8.33,
+    4.96,
+    9.35,
+    9.48,
+    5.4
+   ]
+  },
+  "cuts_with_sfx_pct": {
+   "min": 0.0,
+   "max": 66.7,
+   "mean": 31.86,
+   "per_ref": [
+    17.6,
+    50.0,
+    0.0,
+    25.0,
+    66.7
+   ]
+  },
+  "cuts_per_min": {
+   "min": 2.3,
+   "max": 21.8,
+   "mean": 11.14,
+   "per_ref": [
+    15.7,
+    21.8,
+    8.3,
+    7.6,
+    2.3
+   ]
+  },
+  "kinds": "coin/pickup blips, punch/impact hits, notification chimes, occasional boing, swoosh, record scratch; ~75% of onset candidates are musical notes of the bed",
+  "median_vs_voice_db": {
+   "min": -9.9,
+   "max": -5.0,
+   "mean": -7.78,
+   "per_ref": [
+    -5.0,
+    -8.9,
+    -9.9,
+    -9.6,
+    -5.5
+   ]
+  }
+ }
+}

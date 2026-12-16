@@ -1,0 +1,132 @@
+{
+ "new": [
+  {
+   "video": "japan",
+   "start": 416,
+   "frames": 30,
+   "head_w_px": 420.0,
+   "still_speed_lt0p25": 1.0,
+   "still_lt1px": 0.13793103448275862,
+   "drift_rms_Hw": 0.012596506522381683,
+   "drift_p2p_Hw": 0.040214285714285425
+  },
+  {
+   "video": "jar",
+   "start": 753,
+   "frames": 52,
+   "head_w_px": 348.0,
+   "still_speed_lt0p25": 0.7307692307692307,
+   "still_lt1px": 0.0784313725490196,
+   "drift_rms_Hw": 0.04376200782832683,
+   "drift_p2p_Hw": 0.17528735632183912
+  },
+  {
+   "video": "lottery",
+   "start": 1,
+   "frames": 30,
+   "head_w_px": 360.0,
+   "still_speed_lt0p25": 0.7666666666666667,
+   "still_lt1px": 0.13793103448275862,
+   "drift_rms_Hw": 0.03819601006892192,
+   "drift_p2p_Hw": 0.09999999999999998
+  },
+  {
+   "video": "lottery",
+   "start": 774,
+   "frames": 53,
+   "head_w_px": 330.0,
+   "still_speed_lt0p25": 0.9056603773584906,
+   "still_lt1px": 0.2692307692307692,
+   "drift_rms_Hw": 0.03939948612927456,
+   "drift_p2p_Hw": 0.09287878787878778
+  },
+  {
+   "video": "memory",
+   "start": 1641,
+   "frames": 38,
+   "head_w_px": 300.0,
+   "still_speed_lt0p25": 0.8421052631578947,
+   "still_lt1px": 0.21621621621621623,
+   "drift_rms_Hw": 0.020229788122602274,
+   "drift_p2p_Hw": 0.07333333333333325
+  },
+  {
+   "video": "memory",
+   "start": 2020,
+   "frames": 109,
+   "head_w_px": 390.0,
+   "still_speed_lt0p25": 0.944954128440367,
+   "still_lt1px": 0.1574074074074074,
+   "drift_rms_Hw": 0.027227804108393164,
+   "drift_p2p_Hw": 0.10256410256410264
+  },
+  {
+   "video": "memory",
+   "start": 1797,
+   "frames": 46,
+   "head_w_px": 854.0,
+   "still_speed_lt0p25": 1.0,
+   "still_lt1px": 0.08888888888888889,
+   "drift_rms_Hw": 0.0073868516310750506,
+   "drift_p2p_Hw": 0.023419203747072626
+  },
+  {
+   "video": "memory",
+   "start": 2166,
+   "frames": 39,
+   "head_w_px": 780.0,
+   "still_speed_lt0p25": 0.9743589743589743,
+   "still_lt1px": 0.23684210526315788,
+   "drift_rms_Hw": 0.015276993860432386,
+   "drift_p2p_Hw": 0.041025641025641026
+  },
+  {
+   "video": "rail",
+   "start": 821,
+   "frames": 32,
+   "head_w_px": 214.0,
+   "still_speed_lt0p25": 0.25,
+   "still_lt1px": 0.16129032258064516,
+   "drift_rms_Hw": 0.05144167957080375,
+   "drift_p2p_Hw": 0.20560747663551404
+  },
+  {
+   "video": "rail",
+   "start": 1383,
+   "frames": 38,
+   "head_w_px": 320.0,
+   "still_speed_lt0p25": 0.9736842105263158,
+   "still_lt1px": 0.21621621621621623,
+   "drift_rms_Hw": 0.008178595648613,
+   "drift_p2p_Hw": 0.028124999999999956
+  },
+  {
+   "video": "japan",
+   "start": 819,
+   "frames": 40,
+   "head_w_px": 210.0,
+   "still_speed_lt0p25": 0.35,
+   "still_lt1px": 0.07692307692307693,
+   "drift_rms_Hw": 0.12824496140089306,
+   "drift_p2p_Hw": 0.3142857142857143
+  }
+ ],
+ "old": [
+  [
+   "lottery 1140-1182 hat-man",
+   0.89
+  ],
+  [
+   "lottery cheer hold 1046-1100",
+   0.89
+  ],
+  [
+   "lottery hat idle 196-258",
+   0.95
+  ],
+  [
+   "lottery kyle 84-125",
+   0.74
+  ]
+ ]
+}

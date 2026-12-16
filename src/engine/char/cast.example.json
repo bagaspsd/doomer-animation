@@ -1,0 +1,7 @@
+[
+  { "id": "fabio", "kind": "wojak", "costume": "captain", "height": 1.8 },
+  { "id": "lookout", "kind": "wojak", "costume": "sailor", "height": 1.8 },
+  { "id": "boss", "kind": "npc", "costume": "owner", "historical": { "moustache": "handlebar", "glasses": "monocle" } },
+  { "id": "crew", "kind": "npc", "costume": "stoker" },
+  { "id": "napoleon", "kind": "npc", "costume": { "id": "bare" }, "historical": "napoleon" }
+]

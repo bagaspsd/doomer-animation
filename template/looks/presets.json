@@ -1,0 +1,393 @@
+{
+ "dusk-sea": {
+  "top": "#2257c9",
+  "hor": "#ffb27a",
+  "bot": "#1a3f8f",
+  "sunDir": [
+   0.2,
+   0.05,
+   -1
+  ],
+  "sunSize": 0.05,
+  "sunCol": "#fff0b0",
+  "fog": "#ffc9a0",
+  "fogD": 0.0028,
+  "hemiSky": "#cfe3ff",
+  "hemiGround": "#ffd9b0",
+  "hemi": 1.15,
+  "keyColor": "#ffe2bd",
+  "key": 2.9,
+  "keyDir": [
+   -0.4,
+   0.55,
+   -0.6
+  ],
+  "ink": 0.55,
+  "bloom": 0.16,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.0,
+   "sat": 1.12,
+   "contrast": 1.04,
+   "lift": 0.05
+  },
+  "shadow": 60
+ },
+ "dusk-sea-bow": {
+  "top": "#2257c9",
+  "hor": "#ffb27a",
+  "bot": "#1a3f8f",
+  "sunDir": [
+   0.3,
+   0.07,
+   1
+  ],
+  "sunSize": 0.055,
+  "sunCol": "#fff0b0",
+  "fog": "#ffc9a0",
+  "fogD": 0.0028,
+  "hemiSky": "#cfe3ff",
+  "hemiGround": "#ffd9b0",
+  "hemi": 1.15,
+  "keyColor": "#ffe2bd",
+  "key": 2.9,
+  "keyDir": [
+   -0.4,
+   0.55,
+   -0.6
+  ],
+  "ink": 0.55,
+  "bloom": 0.16,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.0,
+   "sat": 1.12,
+   "contrast": 1.04,
+   "lift": 0.05
+  },
+  "shadow": 60
+ },
+ "bridge-gold": {
+  "top": "#2257c9",
+  "hor": "#ffb27a",
+  "bot": "#1a3f8f",
+  "sunDir": [
+   0.2,
+   0.05,
+   -1
+  ],
+  "sunSize": 0.05,
+  "sunCol": "#fff0b0",
+  "fog": "#ffd9b8",
+  "fogD": 0.0,
+  "hemiSky": "#ffe3c2",
+  "hemiGround": "#d9a56a",
+  "hemi": 1.1,
+  "keyColor": "#ffe2bd",
+  "key": 2.4,
+  "keyDir": [
+   0.3,
+   0.8,
+   0.6
+  ],
+  "ink": 0.55,
+  "bloom": 0.16,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.02,
+   "sat": 1.12,
+   "contrast": 1.05,
+   "lift": 0.05
+  },
+  "shadow": 12
+ },
+ "underwater": {
+  "top": "#2fb0c8",
+  "hor": "#0b78a6",
+  "bot": "#04384f",
+  "sunDir": [
+   0.2,
+   0.05,
+   -1
+  ],
+  "sunSize": 0.05,
+  "sunCol": "#fff0b0",
+  "fog": "#0a6f9c",
+  "fogD": 0.022,
+  "hemiSky": "#9fe7ff",
+  "hemiGround": "#0a5a80",
+  "hemi": 2.3,
+  "keyColor": "#d6fbff",
+  "key": 3.2,
+  "keyDir": [
+   -0.3,
+   1,
+   0.2
+  ],
+  "ink": 0.55,
+  "bloom": 0.25,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.05,
+   "sat": 1.15,
+   "contrast": 1.05,
+   "lift": 0.04
+  },
+  "shadow": 30
+ },
+ "cutaway-day": {
+  "top": "#9fd8ff",
+  "hor": "#e9f7ff",
+  "bot": "#9fd0f5",
+  "sunDir": [
+   0.2,
+   0.05,
+   -1
+  ],
+  "sunSize": 0,
+  "sunCol": "#fff0b0",
+  "fog": "#d8efff",
+  "fogD": 0.0,
+  "hemiSky": "#ffffff",
+  "hemiGround": "#b9d6f2",
+  "hemi": 1.5,
+  "keyColor": "#ffffff",
+  "key": 2.4,
+  "keyDir": [
+   -0.3,
+   1,
+   -0.4
+  ],
+  "ink": 0.55,
+  "bloom": 0.16,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.0,
+   "sat": 1.1,
+   "contrast": 1.06,
+   "lift": 0.05
+  },
+  "shadow": 14
+ },
+ "deck-day": {
+  "top": "#2f7be8",
+  "hor": "#bfe3ff",
+  "bot": "#3a7ad0",
+  "sunDir": [
+   -0.5,
+   0.35,
+   -1
+  ],
+  "sunSize": 0.04,
+  "sunCol": "#fff0b0",
+  "fog": "#cfe6ff",
+  "fogD": 0.002,
+  "hemiSky": "#e6f3ff",
+  "hemiGround": "#e9c79a",
+  "hemi": 1.2,
+  "keyColor": "#fff1d6",
+  "key": 3.0,
+  "keyDir": [
+   -0.4,
+   0.7,
+   0.5
+  ],
+  "ink": 0.55,
+  "bloom": 0.16,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.02,
+   "sat": 1.12,
+   "contrast": 1.05,
+   "lift": 0.05
+  },
+  "shadow": 16
+ },
+ "sunrise": {
+  "top": "#4a63d8",
+  "hor": "#ffb066",
+  "bot": "#c0597a",
+  "sunDir": [
+   0.15,
+   0.07,
+   1
+  ],
+  "sunSize": 0.085,
+  "sunCol": "#fff2c4",
+  "fog": "#ffb48a",
+  "fogD": 0.0035,
+  "hemiSky": "#ffd6c0",
+  "hemiGround": "#c0597a",
+  "hemi": 1.25,
+  "keyColor": "#ffc78a",
+  "key": 3.0,
+  "keyDir": [
+   0.1,
+   0.35,
+   -1
+  ],
+  "ink": 0.55,
+  "bloom": 0.3,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.02,
+   "sat": 1.16,
+   "contrast": 1.05,
+   "lift": 0.05
+  },
+  "shadow": 40
+ },
+ "office-day": {
+  "top": "#bcd7f2",
+  "hor": "#f4ead8",
+  "bot": "#c9b99a",
+  "sunDir": [
+   0.2,
+   0.05,
+   -1
+  ],
+  "sunSize": 0,
+  "sunCol": "#fff0b0",
+  "fog": "#f1e6d0",
+  "fogD": 0.0,
+  "hemiSky": "#fff6e6",
+  "hemiGround": "#c9a679",
+  "hemi": 1.4,
+  "keyColor": "#fff0d0",
+  "key": 2.6,
+  "keyDir": [
+   -0.5,
+   0.8,
+   0.5
+  ],
+  "ink": 0.55,
+  "bloom": 0.12,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.02,
+   "sat": 1.1,
+   "contrast": 1.05,
+   "lift": 0.05
+  },
+  "shadow": 14
+ },
+ "night-moon": {
+  "top": "#0a1030",
+  "hor": "#2b3f78",
+  "bot": "#070c22",
+  "sunDir": [
+   -0.4,
+   0.35,
+   -1
+  ],
+  "sunSize": 0.03,
+  "sunCol": "#dfe8ff",
+  "fog": "#1a2a55",
+  "fogD": 0.004,
+  "hemiSky": "#6f86c8",
+  "hemiGround": "#1b2448",
+  "hemi": 0.9,
+  "keyColor": "#b9ccff",
+  "key": 1.8,
+  "keyDir": [
+   0.4,
+   0.6,
+   0.3
+  ],
+  "ink": 0.55,
+  "bloom": 0.3,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.06,
+   "sat": 1.1,
+   "contrast": 1.06,
+   "lift": 0.05
+  },
+  "shadow": 40,
+  "stars": 0.9
+ },
+ "overcast-day": {
+  "top": "#9fb0c4",
+  "hor": "#d9dfe6",
+  "bot": "#8795a8",
+  "sunDir": [
+   0.2,
+   0.05,
+   -1
+  ],
+  "sunSize": 0,
+  "sunCol": "#fff0b0",
+  "fog": "#cfd6de",
+  "fogD": 0.004,
+  "hemiSky": "#e8edf3",
+  "hemiGround": "#9a9a8a",
+  "hemi": 1.7,
+  "keyColor": "#f2f4f8",
+  "key": 1.4,
+  "keyDir": [
+   -0.2,
+   1,
+   0.2
+  ],
+  "ink": 0.55,
+  "bloom": 0.1,
+  "bloomThr": 0.95,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "grade": {
+   "exposure": 1.0,
+   "sat": 1.05,
+   "contrast": 1.04,
+   "lift": 0.06
+  },
+  "shadow": 20
+ }
+}

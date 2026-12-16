@@ -1,0 +1,7 @@
+// Acting of story/{{id}}: return a StumblePose for a character at a time. Created ONCE by scripts/pipeline/film.mjs.
+// `null` = use the kit's perform() clips (src/engine/kit/chars.ts) when present, else the template's default acting.
+// Example of a hand-made override for one character, falling back to the default for everyone else:
+//   export const acting: ActingFn | null = (who, c) => (who.id === 'boss' && c.mood === 'panic' ? { face: 'shock', arms: 'headgrab' } : defaultActing(who, c));
+import type { ActingFn } from '../../../template/runtime/acting';
+
+export const acting: ActingFn | null = null;

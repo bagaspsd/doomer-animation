@@ -1,0 +1,104 @@
+{
+  "source": "/home/user/ws/ref5",
+  "videos": {
+    "cashier": {
+      "duration": 57.754,
+      "shots": 9,
+      "cuts_per_min": 8.3,
+      "mean": 6.42,
+      "median": 4.8,
+      "p10": 0.96,
+      "p90": 10.75,
+      "under_1s_pct": 11.1,
+      "over_4s_pct": 55.6,
+      "words": 200,
+      "wpm": 207.8
+    },
+    "japan": {
+      "duration": 60.514,
+      "shots": 23,
+      "cuts_per_min": 21.8,
+      "mean": 2.63,
+      "median": 2.4,
+      "p10": 0.78,
+      "p90": 4.79,
+      "under_1s_pct": 21.7,
+      "over_4s_pct": 26.1,
+      "words": 224,
+      "wpm": 222.1
+    },
+    "jar": {
+      "duration": 64.854,
+      "shots": 18,
+      "cuts_per_min": 15.7,
+      "mean": 3.6,
+      "median": 2.17,
+      "p10": 0.73,
+      "p90": 8.24,
+      "under_1s_pct": 22.2,
+      "over_4s_pct": 27.8,
+      "words": 235,
+      "wpm": 217.4
+    },
+    "memory": {
+      "duration": 77.814,
+      "shots": 4,
+      "cuts_per_min": 2.3,
+      "mean": 19.45,
+      "median": 19.75,
+      "p10": 6.94,
+      "p90": 31.73,
+      "under_1s_pct": 0.0,
+      "over_4s_pct": 100.0,
+      "words": 295,
+      "wpm": 227.5
+    },
+    "tickets": {
+      "duration": 63.294,
+      "shots": 9,
+      "cuts_per_min": 7.6,
+      "mean": 7.03,
+      "median": 1.9,
+      "p10": 0.53,
+      "p90": 18.88,
+      "under_1s_pct": 22.2,
+      "over_4s_pct": 33.3,
+      "words": 231,
+      "wpm": 219.0
+    }
+  },
+  "range": {
+    "cuts_per_min": [
+      2.3,
+      21.8
+    ],
+    "mean": [
+      2.63,
+      19.45
+    ],
+    "median": [
+      1.9,
+      19.75
+    ],
+    "p10": [
+      0.53,
+      6.94
+    ],
+    "p90": [
+      4.79,
+      31.73
+    ],
+    "under_1s_pct": [
+      0.0,
+      22.2
+    ],
+    "over_4s_pct": [
+      26.1,
+      100.0
+    ],
+    "wpm": [
+      207.8,
+      227.5
+    ]
+  }
+}

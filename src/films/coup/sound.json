@@ -1,0 +1,19 @@
+{
+ "end": "last+0.45",
+ "music": "music.mp3",
+ "music_start": 0,
+ "bed_under": 25,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "events": [
+  ["ring.wav", 0.05, 0.0, -14, null, 0.1],
+  ["impact.wav", "collapsed", 0.0, -9, null, 0.3],
+  ["whoosh.wav", "Tanks-0.45", 0.45, -12, null, 0.2],
+  ["whoosh.wav", "locked-0.45", 0.45, -14, null, 0.2],
+  ["alarm.wav", "Three-1.2", 0.1, -16, null, 0.2],
+  ["impact.wav", "no", 0.0, -5, null, 0.3],
+  ["whoosh.wav", "flip-0.45", 0.45, -9, null, 0.2],
+  ["impact.wav", "yes", 0.0, -6, null, 0.3],
+  ["whoosh.wav", "never-0.45", 0.45, -12, null, 0.2],
+  ["impact.wav", "today-0.1", 0.0, -9, null, 0.4]
+ ]
+}

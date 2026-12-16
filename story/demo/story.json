@@ -1,0 +1,62 @@
+{
+  "title": "Demo: template check",
+  "film": "demo",
+  "comp": "Demo",
+  "mode": "template",
+  "fps": 60,
+  "voice": {
+    "file": "voice.mp3",
+    "ingest": {
+      "trimSilenceOver": 0.12,
+      "keepGap": 0.1,
+      "thresholdDb": -44,
+      "tempo": 1,
+      "peak": 0.9
+    },
+    "install": "always"
+  },
+  "words": {
+    "mode": "auto",
+    "model": "small.en"
+  },
+  "look": "office-day",
+  "sets": [
+    {
+      "id": "room",
+      "kit": "stage.room",
+      "look": "office-day"
+    },
+    {
+      "id": "sea",
+      "kit": "stage.sea",
+      "look": "deck-day"
+    },
+    {
+      "id": "void",
+      "kit": "stage.void",
+      "look": "cutaway-day"
+    }
+  ],
+  "music": {
+    "style": "quirky",
+    "bpm": 120,
+    "key": "A minor"
+  },
+  "audio": {
+    "lufs": -14,
+    "truePeak": -1.5,
+    "bed": "auto"
+  },
+  "captions": {
+    "words": 1,
+    "lead": 0.08,
+    "y": 0.79,
+    "size": 96,
+    "stroke": 22,
+    "strokeColor": "#0a0a0a",
+    "color": "#ffffff"
+  },
+  "plan": {
+    "seed": 1
+  }
+}

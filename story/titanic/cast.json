@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "note": "Titanic: the four ids the film and beats.md already use are kept (fabio, lookout, crew, boss). Host = White Wojak in a captain's costume; everyone else on the ship is a Gray NPC. The first 2 are Wojak (the time-traveller wearing the job), the rest NPC. The v1 file (Stumble outfits) is cast.v1.json.",
+  "characters": [
+    { "id": "fabio",   "name": "Captain Wojak (host, in the captain's uniform)", "kind": "wojak", "role": "host", "height": 1.8, "costume": "captain", "face": "worried", "arms": "hips" },
+    { "id": "lookout", "name": "Lookout Wojak (striped jersey, wool cap)",       "kind": "wojak", "role": "lead", "height": 1.8, "costume": "sailor",  "face": "neutral" },
+    { "id": "crew",    "name": "Stoker NPC (dungarees, flat cap)",               "kind": "npc",   "role": "support", "height": 1.8, "costume": "stoker" },
+    { "id": "boss",    "name": "Owner NPC (tailcoat, top hat, round glass)",     "kind": "npc",   "role": "support", "height": 1.85, "costume": "owner", "face": "smirk" },
+
+    { "id": "pax_gentleman", "name": "Passenger: gentleman in a bowler", "kind": "npc", "role": "extra", "height": 1.78, "costume": "gentleman" },
+    { "id": "pax_clerk",     "name": "Passenger: clerk, round glasses",  "kind": "npc", "role": "extra", "height": 1.7,  "costume": "clerk" },
+    { "id": "pax_lady",      "name": "Passenger: lady in a plum dress",  "kind": "npc", "role": "extra", "height": 1.65, "costume": "lady" },
+    { "id": "steward",       "name": "Deck steward",                     "kind": "npc", "role": "extra", "height": 1.75, "costume": "steward" },
+    { "id": "officer",       "name": "First officer",                    "kind": "npc", "role": "extra", "height": 1.82, "costume": "officer" },
+    { "id": "pax_tycoon",    "name": "Passenger: tycoon, a recoloured owner suit with a moustache", "kind": "npc", "role": "extra", "height": 1.8,
+      "costume": { "base": "owner", "hat": "bowler", "topColor": "#3a2e28" },
+      "historical": { "mustache": "walrus", "hat": "bowler" } }
+  ]
+}

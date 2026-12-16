@@ -1,0 +1,182 @@
+[
+ {
+  "video": "japan",
+  "start": 416,
+  "frames": 30,
+  "resid_median": 4.097541809082031,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0,
+  "rigid_shift_px_per_frame_median": 3.452794254956297
+ },
+ {
+  "video": "japan",
+  "start": 493,
+  "frames": 30,
+  "resid_median": 4.5781731605529785,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0,
+  "rigid_shift_px_per_frame_median": 1.6030666668961477
+ },
+ {
+  "video": "japan",
+  "start": 819,
+  "frames": 40,
+  "resid_median": 7.841383457183838,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0,
+  "rigid_shift_px_per_frame_median": 0.28398740713142184
+ },
+ {
+  "video": "japan",
+  "start": 1671,
+  "frames": 41,
+  "resid_median": 3.466201901435852,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.1,
+  "rigid_shift_px_per_frame_median": 3.0868575119267074
+ },
+ {
+  "video": "jar",
+  "start": 753,
+  "frames": 52,
+  "resid_median": 3.525879383087158,
+  "resid_still_lt1": 0.13725490196078433,
+  "resid_still_lt2": 0.19607843137254902,
+  "rigid_shift_px_per_frame_median": 0.4621294189468132
+ },
+ {
+  "video": "jar",
+  "start": 959,
+  "frames": 33,
+  "resid_median": 3.2882579565048218,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0,
+  "rigid_shift_px_per_frame_median": 2.862556846098581
+ },
+ {
+  "video": "lottery",
+  "start": 1,
+  "frames": 30,
+  "resid_median": 3.7796738147735596,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0,
+  "rigid_shift_px_per_frame_median": 3.1557286586903426
+ },
+ {
+  "video": "lottery",
+  "start": 213,
+  "frames": 45,
+  "resid_median": 1.8549590706825256,
+  "resid_still_lt1": 0.022727272727272728,
+  "resid_still_lt2": 0.5909090909090909,
+  "rigid_shift_px_per_frame_median": 1.4604093219054253
+ },
+ {
+  "video": "lottery",
+  "start": 774,
+  "frames": 53,
+  "resid_median": 2.516936421394348,
+  "resid_still_lt1": 0.1346153846153846,
+  "resid_still_lt2": 0.40384615384615385,
+  "rigid_shift_px_per_frame_median": 0.7187869869655816
+ },
+ {
+  "video": "lottery",
+  "start": 1045,
+  "frames": 39,
+  "resid_median": 8.845159530639648,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0,
+  "rigid_shift_px_per_frame_median": 1.8200659064841451
+ },
+ {
+  "video": "lottery",
+  "start": 1378,
+  "frames": 40,
+  "resid_median": 3.020413875579834,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.02564102564102564,
+  "rigid_shift_px_per_frame_median": 0.5165896354018961
+ },
+ {
+  "video": "memory",
+  "start": 438,
+  "frames": 33,
+  "resid_median": 2.668282985687256,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.15625,
+  "rigid_shift_px_per_frame_median": 1.0993613198554844
+ },
+ {
+  "video": "memory",
+  "start": 950,
+  "frames": 54,
+  "resid_median": 5.383234024047852,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.018867924528301886,
+  "rigid_shift_px_per_frame_median": 0.8032096380723933
+ },
+ {
+  "video": "memory",
+  "start": 1641,
+  "frames": 38,
+  "resid_median": 4.654455661773682,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0,
+  "rigid_shift_px_per_frame_median": 1.8697910972312677
+ },
+ {
+  "video": "memory",
+  "start": 1797,
+  "frames": 46,
+  "resid_median": 1.429421305656433,
+  "resid_still_lt1": 0.28888888888888886,
+  "resid_still_lt2": 0.7777777777777778,
+  "rigid_shift_px_per_frame_median": 0.4942560578846732
+ },
+ {
+  "video": "memory",
+  "start": 2020,
+  "frames": 109,
+  "resid_median": 1.6112239956855774,
+  "resid_still_lt1": 0.1111111111111111,
+  "resid_still_lt2": 0.5833333333333334,
+  "rigid_shift_px_per_frame_median": 1.0388789634868956
+ },
+ {
+  "video": "memory",
+  "start": 2166,
+  "frames": 39,
+  "resid_median": 2.744717001914978,
+  "resid_still_lt1": 0.15789473684210525,
+  "resid_still_lt2": 0.34210526315789475,
+  "rigid_shift_px_per_frame_median": 0.7005964084584793
+ },
+ {
+  "video": "rail",
+  "start": 821,
+  "frames": 32,
+  "resid_median": 2.825960874557495,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0967741935483871,
+  "rigid_shift_px_per_frame_median": 1.4284547768522335
+ },
+ {
+  "video": "rail",
+  "start": 1275,
+  "frames": 46,
+  "resid_median": 2.979072093963623,
+  "resid_still_lt1": 0.022222222222222223,
+  "resid_still_lt2": 0.2222222222222222,
+  "rigid_shift_px_per_frame_median": 1.7181722499783982
+ },
+ {
+  "video": "rail",
+  "start": 1383,
+  "frames": 38,
+  "resid_median": 5.014806270599365,
+  "resid_still_lt1": 0.0,
+  "resid_still_lt2": 0.0,
+  "rigid_shift_px_per_frame_median": 1.2002657943833432
+ }
+]

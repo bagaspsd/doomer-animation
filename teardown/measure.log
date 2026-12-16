@@ -1,0 +1,139 @@
+[   0.1s] pass 1: every frame at 160 px (cuts, motion)
+[   2.4s] cuts and transitions
+[   4.7s] 1080x1920 30.0fps 19.1s, 572 frames read
+[   4.7s] camera moves (ECC every 3 frames)
+[   7.6s] frames at 4 fps, 540x960
+[  10.5s] colour and palette
+[  11.8s] faces (YuNet)
+[  16.8s] on-screen text (OCR on 76 frames)
+[  34.5s] transcribe (faster-whisper medium, CPU int8)
+[ 111.1s] caption track: band read 8x a second, edges found to the frame
+[ 113.7s] separating voice from music (Demucs htdemucs)
+[ 155.5s] boards and charts
+[ 156.6s] done with 2 warnings
+  ! grab: wanted 4 frames, got 0 (Unrecognized option '/filter:v'.
+Error splitting the argument list: Option not found
+)
+  ! grab: wanted 8 frames, got 0 (Unrecognized option '/filter:v'.
+Error splitting the argument list: Option not found
+)
+[  0.0s] loading AST and CLAP; music judged on the non-voice stem
+/root/.claude/skills/reverse-video/.venv/lib/python3.12/site-packages/transformers/audio_utils.py:860: UserWarning: At least one mel filter has all zero values. The value for `num_mel_filters` (128) may be set too high. Or, the value for `num_frequency_bins` (257) may be set too low.
+  warnings.warn(
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights:   1%|          | 2/203 [00:00<00:35,  5.71it/s]Loading weights:   4%|▍         | 8/203 [00:00<00:13, 14.41it/s]Loading weights:   5%|▍         | 10/203 [00:00<00:14, 13.33it/s]Loading weights:   6%|▌         | 12/203 [00:00<00:13, 13.94it/s]Loading weights:   7%|▋         | 14/203 [00:01<00:16, 11.21it/s]Loading weights:   9%|▉         | 19/203 [00:01<00:10, 17.37it/s]Loading weights:  11%|█         | 22/203 [00:01<00:12, 13.98it/s]Loading weights:  12%|█▏        | 24/203 [00:02<00:19,  9.22it/s]Loading weights:  16%|█▌        | 32/203 [00:02<00:11, 14.90it/s]Loading weights:  17%|█▋        | 35/203 [00:02<00:13, 12.87it/s]Loading weights:  19%|█▊        | 38/203 [00:03<00:18,  8.88it/s]Loading weights:  20%|█▉        | 40/203 [00:03<00:21,  7.62it/s]Loading weights:  20%|██        | 41/203 [00:03<00:21,  7.44it/s]Loading weights:  23%|██▎       | 47/203 [00:04<00:16,  9.29it/s]Loading weights:  29%|██▊       | 58/203 [00:04<00:08, 17.22it/s]Loading weights:  30%|███       | 61/203 [00:04<00:08, 16.92it/s]Loading weights:  33%|███▎      | 66/203 [00:05<00:08, 17.08it/s]Loading weights:  34%|███▍      | 69/203 [00:05<00:11, 12.15it/s]Loading weights:  36%|███▌      | 73/203 [00:06<00:11, 11.49it/s]Loading weights:  40%|████      | 82/203 [00:06<00:07, 15.17it/s]Loading weights:  41%|████▏     | 84/203 [00:06<00:07, 15.25it/s]Loading weights:  43%|████▎     | 87/203 [00:06<00:09, 12.38it/s]Loading weights:  44%|████▍     | 89/203 [00:07<00:09, 11.48it/s]Loading weights:  45%|████▍     | 91/203 [00:07<00:11,  9.88it/s]Loading weights:  46%|████▌     | 93/203 [00:07<00:12,  9.04it/s]Loading weights:  47%|████▋     | 96/203 [00:07<00:09, 10.86it/s]Loading weights:  48%|████▊     | 98/203 [00:08<00:10,  9.78it/s]Loading weights:  52%|█████▏    | 105/203 [00:08<00:05, 16.40it/s]Loading weights:  55%|█████▌    | 112/203 [00:08<00:04, 19.97it/s]Loading weights:  57%|█████▋    | 116/203 [00:09<00:06, 14.06it/s]Loading weights:  61%|██████    | 123/203 [00:09<00:05, 13.50it/s]Loading weights:  63%|██████▎   | 127/203 [00:09<00:05, 14.58it/s]Loading weights:  67%|██████▋   | 135/203 [00:10<00:03, 19.34it/s]Loading weights:  69%|██████▉   | 140/203 [00:10<00:03, 19.44it/s]Loading weights:  73%|███████▎  | 149/203 [00:10<00:02, 22.27it/s]Loading weights:  75%|███████▌  | 153/203 [00:11<00:02, 19.14it/s]Loading weights: 100%|██████████| 203/203 [00:11<00:00, 18.17it/s]
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 8254.57it/s]
+[ 49.9s] tagging the non-voice stem every 1s
+[ 82.5s] CLAP on the music
+[114.4s] classifying 6 sound-effect candidates
+[158.5s] voices
+[171.9s] done: listen.json and a Listening section in summary.md
+[   0.1s] pass 1: every frame at 160 px (cuts, motion)
+[   2.5s] cuts and transitions
+[   4.5s] 1080x1920 30.0fps 18.2s, 546 frames read
+[   4.5s] camera moves (ECC every 3 frames)
+[   6.1s] frames at 4 fps, 540x960
+[   9.0s] colour and palette
+[   9.3s] faces (YuNet)
+[  10.4s] on-screen text (OCR on 73 frames)
+[  27.0s] transcribe (faster-whisper medium, CPU int8)
+[  55.9s] caption track: band read 8x a second, edges found to the frame
+[  58.3s] separating voice from music (Demucs htdemucs)
+[  69.4s] boards and charts
+[  70.5s] done with 3 warnings
+  ! many frames repeat the one before (new content averages ~19.9 fps in a 30 fps file: footage shot at a lower frame rate, maybe with graphics at the full rate): cuts were judged against the other new frames only, so jump cuts inside a talking-head shot can't be told from movement and may be missed; layout and shot changes are counted
+  ! grab: wanted 15 frames, got 0 (Unrecognized option '/filter:v'.
+Error splitting the argument list: Option not found
+)
+  ! grab: wanted 12 frames, got 0 (Unrecognized option '/filter:v'.
+Error splitting the argument list: Option not found
+)
+[  0.0s] loading AST and CLAP; music judged on the non-voice stem
+/root/.claude/skills/reverse-video/.venv/lib/python3.12/site-packages/transformers/audio_utils.py:860: UserWarning: At least one mel filter has all zero values. The value for `num_mel_filters` (128) may be set too high. Or, the value for `num_frequency_bins` (257) may be set too low.
+  warnings.warn(
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 3968.97it/s]
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 9612.77it/s]
+[  5.4s] tagging the non-voice stem every 1s
+[ 16.6s] CLAP on the music
+[ 17.2s] classifying 16 sound-effect candidates
+[ 42.3s] voices
+[ 52.7s] done: listen.json and a Listening section in summary.md
+[   0.1s] pass 1: every frame at 160 px (cuts, motion)
+[   2.2s] cuts and transitions
+[   4.3s] 1080x1920 30.0fps 18.2s, 546 frames read
+[   4.3s] camera moves (ECC every 3 frames)
+[   6.2s] frames at 4 fps, 540x960
+[   8.6s] colour and palette
+[   8.9s] faces (YuNet)
+[   9.9s] on-screen text (OCR on 73 frames)
+[  25.1s] transcribe (faster-whisper medium, CPU int8)
+[  44.7s] caption track: band read 8x a second, edges found to the frame
+[  47.0s] separating voice from music (Demucs htdemucs)
+[  59.5s] boards and charts
+[  60.5s] done with 3 warnings
+  ! transcript: dropped 1 likely-invented segment(s): 0:17.9 "and I'll see you in the next one."
+  ! grab: wanted 18 frames, got 0 (Unrecognized option '/filter:v'.
+Error splitting the argument list: Option not found
+)
+  ! grab: wanted 10 frames, got 0 (Unrecognized option '/filter:v'.
+Error splitting the argument list: Option not found
+)
+[  0.0s] loading AST and CLAP; music judged on the non-voice stem
+/root/.claude/skills/reverse-video/.venv/lib/python3.12/site-packages/transformers/audio_utils.py:860: UserWarning: At least one mel filter has all zero values. The value for `num_mel_filters` (128) may be set too high. Or, the value for `num_frequency_bins` (257) may be set too low.
+  warnings.warn(
+Loading weights:   0%|          | 0/203 [00:00<?, ?it/s]Loading weights: 100%|██████████| 203/203 [00:00<00:00, 3515.14it/s]
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 9764.59it/s]
+[  5.0s] tagging the non-voice stem every 1s
+[ 16.9s] CLAP on the music
+[ 17.6s] classifying 11 sound-effect candidates
+[ 59.0s] voices
+[ 93.2s] done: listen.json and a Listening section in summary.md
+wrote teardown/compare.md
+| Metric | teardown | teardown | teardown | Median / mode | |
+|---|---|---|---|---|---|
+| Duration (s) | 19.087 | 18.204 | 18.204 | 18.204 | STEADY |
+| Aspect | 9:16 | 9:16 | 9:16 | 9:16 | STEADY |
+| Cuts / min | 9.4 | 46.1 | 56 | 46.1 | VARIES |
+| Mean shot (s) | 4.77 | 1.21 | 1.01 | 1.21 | VARIES |
+| Median shot (s) | 5.28 | 0.1 | 0.7 | 0.7 | VARIES |
+| Shots under 1 s (%) | 25 | 66.7 | 66.7 | 66.7 | VARIES |
+| First cut (s) | 8 | 1.7 | 0.2 | 1.7 | VARIES |
+| Cuts in first 5 s | 0 | 6 | 10 | 6 | VARIES |
+| Jump cuts (%) | 0 | 71.4 | 11.8 | 11.8 | VARIES |
+| Punch-ins (%) | 0 | 7.1 | 11.8 | 7.1 | VARIES |
+| Cuts on a word start (%) | 100 | 100 | 88.2 | 100 | STEADY |
+| Main camera move | handheld push/pull | handheld push/pull | handheld push/pull | handheld push/pull | STEADY |
+| Face on screen (%) | 63.2 | 11 | 17.8 | 17.8 | VARIES |
+| Face size | medium | wide | medium close-up | medium | VARIES |
+| Eyeline y | 0.405 | 0.219 | 0.414 | 0.405 |  |
+| Brightness | 0.392 | 0.586 | 0.545 | 0.545 |  |
+| Saturation | 0.488 | 0.354 | 0.375 | 0.375 |  |
+| Warmth | 0.211 | 0.04 | -0.083 | 0.04 | VARIES |
+| Text on screen (% frames) | 100 | 100 | 100 | 100 | STEADY |
+| Caption words | 1 | 1 | 1 | 1 | STEADY |
+| Caption hold (s) | 0.25 | 0.25 | 0.25 | 0.25 | STEADY |
+| Caption y (%) | 76.8 | 70.6 | 70.5 | 70.6 | STEADY |
+| Caption height (% frame) | 4.79 | 4.53 | 4.38 | 4.53 | STEADY |
+| Captions all caps (%) | 3.3 | 2 | 0 | 2 | VARIES |
+| Caption vs voice (s) | -0.08 | -0.08 | -0.12 | -0.08 |  |
+| WPM while talking | 233 | 236 | 226 | 233 | STEADY |
+| Talking (% of time) | 99.9 | 97.8 | 96.4 | 97.8 | STEADY |
+| Words in first 3 s | 12 | 12 | 10 | 12 | STEADY |
+| Words / sentence | 10.6 | 14 | 11 | 11 |  |
+| Questions | 0 | 1 | 0 | 0 | VARIES |
+| you / 100 words | 1.4 | 0 | 9.1 | 1.4 | VARIES |
+| I / 100 words | 0 | 0 | 0 | 0 | STEADY |
+| Loudness (LUFS) | -15.1 | -14.1 | -14 | -14.1 | STEADY |
+| Non-voice layer | continuous non-voice layer (music or room tone: listen.py says which) | continuous non-voice layer (music or room tone: listen.py says which) | continuous non-voice layer (music or room tone: listen.py says which) | continuous non-voice layer (music or room tone: listen.py says which) | STEADY |
+| Music (% of time, heard) | 100 | 100 | 94.1 | 100 | STEADY |
+| Bed vs voice (dB) | -17.4 | -22 | -23.4 | -22 |  |
+| Tempo (BPM) | 208.3 | 118.5 | 114.4 | 118.5 | VARIES |
+| Effect candidates / min | 18.9 | 52.7 | 36.3 | 36.3 |  |
+| Candidates just after a cut (%) | 16.7 | 18.8 | 72.7 | 18.8 | VARIES |
+
+Palettes (top 4 per video):
+
+- teardown: `#39242F` `#705C5D` `#A07559` `#C28C45`
+- teardown: `#E0DBD4` `#B0B1C7` `#434BB0` `#342D4E`
+- teardown: `#D0D0D5` `#78B47F` `#7C91BB` `#3C3744`
+
+ALLDONE

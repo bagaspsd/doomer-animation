@@ -1,0 +1,32 @@
+{
+  "_about": "The ids a cast.json may reference. ONE place to update when the costume / npc agents add data (costume ids = src/films/*/costumes.ts or public/char/costumes/*.json; historical ids = public/char/layers/historical.json). The validator WARNS (never fails) on an id missing here, so a brand-new asset can be used before it is listed.",
+  "kinds": { "wojak": "White Wojak: the time-traveller host. Never historical.", "npc": "Gray NPC: every real historical figure, every extra, every crowd member." },
+  "roles": ["host", "lead", "support", "extra"],
+  "costumes": {
+    "captain": "navy double-breasted jacket, gold buttons, sleeve stripes, peaked white cap",
+    "officer": "the captain's uniform, no beard, moustache",
+    "sailor": "breton striped jersey, wool cap, neckerchief (lookout)",
+    "stoker": "blue dungarees, flat cap, rag at the neck",
+    "owner": "black tailcoat, silk top hat, round glass, waxed moustache (ship owner)",
+    "gentleman": "brown three-piece, bowler",
+    "clerk": "grey suit, flat cap, round glasses",
+    "lady": "plum dress, long hair",
+    "steward": "white deck-steward jacket, white cap",
+    "passenger_suit": "plain dark passenger suit (costume agent)",
+    "none": "bare: grey shorts only (the sheet's turnaround)"
+  },
+  "historical_presets": ["napoleon", "lincoln", "churchill", "caesar", "khan", "victorian_admiral", "samurai", "soviet_general", "pharaoh"],
+  "historical_slots": {
+    "hair": "balding_sides combed long curls wig bun ...",
+    "beard": "full goatee mutton_chops long pointed ...",
+    "mustache": "handlebar walrus pencil toothbrush ...",
+    "hat": "tophat bicorn helmet crown turban fez kepi ushanka laurel ...",
+    "outfit": "military_coat frock_coat toga robe armour ...",
+    "glasses": "round square monocle",
+    "scar": "cheek brow",
+    "medals": "array of medal ids"
+  },
+  "faces": ["neutral", "talk", "smirk", "angry", "shock", "worried", "sad", "laugh", "cry", "wink", "closed", "cold", "deadpan", "smug", "terror", "disgust", "relieved"],
+  "faces_npc": ["neutral", "angry", "shock", "smirk", "talk", "laugh", "cry", "cold", "deadpan", "smug", "terror", "disgust", "relieved"],
+  "arms": ["down", "relax", "hips", "point", "up", "cheer", "headgrab", "wheel", "cross", "shrug"]
+}

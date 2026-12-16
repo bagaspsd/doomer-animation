@@ -1,0 +1,1 @@
+NPC v2 done. See /home/user/ws/handoff/r9_extract_npc/HANDOFF.md. Naming now: <part>_<view>_<side>, same as wojak (arm_front_L, hand_34_R, leg_back_L, foot_front_R, torso_front, arm_upper_*, arm_lower_*, forearm_hand_*, thigh_*, shin_*).

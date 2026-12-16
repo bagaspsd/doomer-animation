@@ -1,0 +1,341 @@
+{
+ "id": "owner",
+ "name": "Ship owner (tailcoat)",
+ "desc": "black tailcoat with swallow tails, ivory waistcoat, white shirt + bow tie, grey striped trousers, black shoes, silk top hat",
+ "palette": {
+  "coat": "#1a1a20",
+  "coat2": "#26262f",
+  "shirt": "#f8f6f0",
+  "vest": "#e9e2cf",
+  "bow": "#f8f6f0",
+  "trousers": "#6d6f78",
+  "shoe": "#14141a",
+  "gold": "#d9b23c",
+  "tie": "#f8f6f0"
+ },
+ "layers": [
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "shirt",
+   "pts": [
+    [
+     "colL",
+     -2,
+     -4
+    ],
+    [
+     "colR",
+     2,
+     -4
+    ],
+    [
+     "chestC",
+     4,
+     104
+    ],
+    [
+     "chestC",
+     -4,
+     104
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "vest",
+   "pts": [
+    [
+     "chestC",
+     0,
+     70
+    ],
+    [
+     "chestC",
+     44,
+     70
+    ],
+    [
+     "waistC",
+     36,
+     40
+    ],
+    [
+     "waistC",
+     0,
+     50
+    ],
+    [
+     "waistC",
+     -36,
+     40
+    ],
+    [
+     "chestC",
+     -44,
+     70
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "bow",
+   "curve": "sharp",
+   "pts": [
+    [
+     "neck",
+     -26,
+     20
+    ],
+    [
+     "neck",
+     0,
+     28
+    ],
+    [
+     "neck",
+     26,
+     20
+    ],
+    [
+     "neck",
+     26,
+     46
+    ],
+    [
+     "neck",
+     0,
+     34
+    ],
+    [
+     "neck",
+     -26,
+     46
+    ]
+   ]
+  },
+  {
+   "shape": "ellipse",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "c": [
+    "neck",
+    0,
+    31
+   ],
+   "rx": 7,
+   "ry": 8,
+   "fill": "bow"
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "coat2",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "pts": [
+    [
+     "col{S}",
+     -12,
+     -6
+    ],
+    [
+     "col{S}",
+     30,
+     -4
+    ],
+    [
+     "chestC",
+     4,
+     100
+    ],
+    [
+     "chestC",
+     -30,
+     104
+    ],
+    [
+     "chest{S}",
+     30,
+     22
+    ],
+    [
+     "col{S}",
+     -18,
+     42
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "back"
+   ],
+   "fill": "coat2",
+   "pts": [
+    [
+     "colL",
+     -6,
+     -6
+    ],
+    [
+     "colR",
+     6,
+     -6
+    ],
+    [
+     "neck",
+     20,
+     34
+    ],
+    [
+     "neck",
+     -20,
+     34
+    ]
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "back"
+   ],
+   "pts": [
+    [
+     "neck",
+     0,
+     34
+    ],
+    [
+     "waistC",
+     0,
+     40
+    ]
+   ]
+  },
+  {
+   "shape": "dots",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "fill": "gold",
+   "r": 6,
+   "n": 3,
+   "from": [
+    "chestC",
+    14,
+    100
+   ],
+   "to": [
+    "waistC",
+    14,
+    34
+   ]
+  },
+  {
+   "shape": "dots",
+   "part": "torso",
+   "views": [
+    "34"
+   ],
+   "fill": "gold",
+   "r": 6,
+   "n": 3,
+   "from": [
+    "chestC",
+    40,
+    100
+   ],
+   "to": [
+    "waistC",
+    40,
+    34
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "color": "#d9b23c",
+   "lw": 4,
+   "curve": "smooth",
+   "pts": [
+    [
+     "chestC",
+     50,
+     96
+    ],
+    [
+     "chestC",
+     30,
+     124
+    ],
+    [
+     "waistC",
+     36,
+     20
+    ]
+   ]
+  }
+ ],
+ "hat": {
+  "id": "tophat",
+  "depth": 0
+ },
+ "uniform": {
+  "torso": {
+   "fill": "coat"
+  },
+  "upperArm": {
+   "fill": "coat"
+  },
+  "foreArm": {
+   "fill": "coat",
+   "bands": [
+    {
+     "t": 0.97,
+     "w": 9,
+     "color": "shirt"
+    }
+   ]
+  },
+  "leg": {
+   "fill": "trousers"
+  },
+  "foot": {
+   "fill": "shoe"
+  },
+  "period": 22,
+  "thick": 9,
+  "hemDrop": 44
+ }
+}

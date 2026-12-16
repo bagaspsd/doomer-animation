@@ -1,0 +1,3 @@
+{ "version": 2,
+  "characters": [ { "id": "host", "kind": "wojak", "role": "host", "costume": "passenger_suit" } ],
+  "groups": { "crowd": { "kind": "npc", "count": 8, "costumes": ["gentleman", "clerk", "lady", "steward"], "seed": 11 } } }

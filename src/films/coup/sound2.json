@@ -1,0 +1,231 @@
+{
+ "end": "last+0.45",
+ "music": "music.mp3",
+ "music_start": 0,
+ "bed_under": 25,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "lufs": -14,
+ "ceiling_db": -1.0,
+ "tracks": {
+  "N": 0.0,
+  "C": 1.5,
+  "G": 0.0
+ },
+ "radio_G": {
+  "hiss_db": -30,
+  "crackle_db": -24,
+  "crackles_per_s": 12
+ },
+ "duck_default_db": 8,
+ "events": [
+  {
+   "id": "phone ring",
+   "file": "phone_ring.wav",
+   "at": "home-0.02",
+   "until": "Colonel-0.45",
+   "gain": -17,
+   "fade": 0.04,
+   "duck": 8,
+   "note": "red phone rings before the General speaks; cut as he picks up"
+  },
+  {
+   "id": "phone pickup",
+   "file": "phone_pickup.wav",
+   "at": "Colonel-0.42",
+   "gain": -17,
+   "duck": 4
+  },
+  {
+   "id": "tick bed",
+   "file": "tick.wav",
+   "at": "Sir-0.18",
+   "until": "No-0.24",
+   "loop": true,
+   "gain": -22,
+   "ramp_to": -11,
+   "fadein": 0.3,
+   "fade": 0.2,
+   "duck": 4,
+   "note": "nervous clock, quiet and building 19.0-30.3"
+  },
+  {
+   "id": "tick bed, double time",
+   "file": "tick.wav",
+   "at": "The#1+0.25",
+   "until": "No-0.24",
+   "loop": true,
+   "gain": -28,
+   "ramp_to": -13,
+   "fadein": 0.6,
+   "fade": 0.2,
+   "duck": 4,
+   "note": "offset half a beat: tempo seems to double from 26.4"
+  },
+  {
+   "id": "cold stinger on No",
+   "file": "impact_cold.wav",
+   "at": "No",
+   "gain": -17,
+   "duck": 3
+  },
+  {
+   "id": "padlock clang",
+   "file": "padlock.wav",
+   "at": "Three+0.1",
+   "gain": -5,
+   "duck": 6,
+   "note": "holiday house drops with the golden padlock ~33.2"
+  },
+  {
+   "id": "flags light-up chime",
+   "file": "chime_flags.wav",
+   "at": "shatters",
+   "gain": -13,
+   "duck": 7
+  },
+  {
+   "id": "VHS rewind",
+   "file": "vhs_rewind.wav",
+   "at": "now",
+   "gain": -11,
+   "duck": 5,
+   "note": "the flip 41.1-42.9"
+  },
+  {
+   "id": "siren pulse loop",
+   "file": "siren_pulse.wav",
+   "at": "now+0.5",
+   "until": "last+0.45",
+   "loop": true,
+   "gain": -27,
+   "fadein": 0.5,
+   "fade": 0.9,
+   "duck": 6,
+   "wide": true,
+   "note": "timeline B emergency siren, 41.6 to end, 1 pulse/s, under speech"
+  },
+  {
+   "id": "cold stinger on Yes",
+   "file": "impact_cold.wav",
+   "at": "Yes",
+   "gain": -17,
+   "duck": 2
+  },
+  {
+   "id": "tank rumble",
+   "file": "tank_rumble.wav",
+   "at": "now#1.e-0.04",
+   "until": "those.e-0.06",
+   "loop": true,
+   "gain": -22,
+   "ramp_to": -14,
+   "fadein": 0.25,
+   "fade": 0.35,
+   "duck": 6,
+   "wide": true,
+   "note": "47.1-49.0 parliament surrounded"
+  },
+  {
+   "id": "tank gun 1",
+   "file": "tank_gun1.wav",
+   "at": "now#1.e+0.2",
+   "gain": -9,
+   "duck": 6,
+   "wide": true
+  },
+  {
+   "id": "tank gun 2",
+   "file": "tank_gun2.wav",
+   "at": "holds",
+   "gain": -9,
+   "duck": 6,
+   "wide": true
+  },
+  {
+   "id": "tank gun 3",
+   "file": "tank_gun3.wav",
+   "at": "holds+0.45",
+   "gain": -10,
+   "duck": 6,
+   "wide": true
+  },
+  {
+   "id": "tank gun 4",
+   "file": "tank_gun1.wav",
+   "at": "those+0.28",
+   "gain": -11,
+   "duck": 6,
+   "wide": true
+  },
+  {
+   "id": "shell whistle",
+   "file": "shell_whistle.wav",
+   "at": "those-0.02",
+   "peak": 0.95,
+   "gain": -20,
+   "duck": 4
+  },
+  {
+   "id": "flag shutters",
+   "file": "shutter.wav",
+   "at": "Never+0.5",
+   "peak": 1.55,
+   "gain": -5,
+   "duck": 6,
+   "note": "rattle starts ~49.13, clank at 50.68"
+  },
+  {
+   "id": "wall thud + rumble",
+   "file": "wall_thud.wav",
+   "at": "1995",
+   "gain": -11,
+   "duck": 5,
+   "wide": true,
+   "note": "dividing wall rises at 54.4"
+  },
+  {
+   "id": "year ticks 1995",
+   "file": "year_ticks.wav",
+   "at": "1995",
+   "gain": -16,
+   "duck": 4
+  },
+  {
+   "id": "year ticks 2005",
+   "file": "year_ticks.wav",
+   "at": "2005",
+   "gain": -16,
+   "duck": 4
+  },
+  {
+   "id": "wifi break glitch",
+   "file": "glitch_zap.wav",
+   "at": "Internet",
+   "gain": -10,
+   "duck": 6
+  },
+  {
+   "id": "year ticks 2026",
+   "file": "year_ticks.wav",
+   "at": "2026",
+   "gain": -16,
+   "duck": 4
+  },
+  {
+   "id": "rocket launch",
+   "file": "rocket_launch.wav",
+   "at": "superpowers-0.04",
+   "gain": -9,
+   "duck": 7,
+   "wide": true,
+   "note": "67.4-72.4"
+  },
+  {
+   "id": "end card stinger",
+   "file": "impact_cold.wav",
+   "at": "Which-0.05",
+   "gain": -18,
+   "duck": 3
+  }
+ ]
+}

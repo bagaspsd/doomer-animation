@@ -1,0 +1,2 @@
+{ "id": "nap", "name": "Napoleon", "kind": "npc", "role": "support", "height": 1.7,
+  "historical": { "preset": "napoleon", "who": "Napoleon Bonaparte" } }

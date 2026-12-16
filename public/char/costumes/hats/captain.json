@@ -1,0 +1,202 @@
+{
+ "id": "captain",
+ "depth": 46,
+ "palette": {
+  "capTop": "#f5f3ec",
+  "capBand": "#17214d",
+  "visor": "#17171c",
+  "gold": "#d9b23c"
+ },
+ "layers": [
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "capTop",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     -16,
+     4
+    ],
+    [
+     "bandL",
+     -26,
+     -18
+    ],
+    [
+     "top",
+     -64,
+     -26
+    ],
+    [
+     "top",
+     0,
+     -36
+    ],
+    [
+     "top",
+     64,
+     -26
+    ],
+    [
+     "bandR",
+     26,
+     -18
+    ],
+    [
+     "bandR",
+     16,
+     4
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "capBand",
+   "pts": [
+    [
+     "bandL",
+     -18,
+     -8
+    ],
+    [
+     "bandR",
+     18,
+     -8
+    ],
+    [
+     "bandR",
+     18,
+     28
+    ],
+    [
+     "bandL",
+     -18,
+     28
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "line",
+   "color": "#d9b23c",
+   "lw": 4,
+   "pts": [
+    [
+     "bandL",
+     -18,
+     24
+    ],
+    [
+     "bandR",
+     18,
+     24
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "views": [
+    "front"
+   ],
+   "fill": "visor",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     -14,
+     26
+    ],
+    [
+     "bandL",
+     6,
+     38
+    ],
+    [
+     "cx",
+     0,
+     44
+    ],
+    [
+     "bandR",
+     -6,
+     38
+    ],
+    [
+     "bandR",
+     14,
+     26
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "views": [
+    "34"
+   ],
+   "fill": "visor",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandR",
+     -70,
+     24
+    ],
+    [
+     "bandR",
+     -6,
+     23
+    ],
+    [
+     "bandR",
+     42,
+     31
+    ],
+    [
+     "bandR",
+     34,
+     41
+    ],
+    [
+     "bandR",
+     -66,
+     38
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "ellipse",
+   "views": [
+    "front"
+   ],
+   "c": [
+    "cx",
+    0,
+    10
+   ],
+   "rx": 17,
+   "ry": 14,
+   "fill": "gold"
+  },
+  {
+   "part": "hat",
+   "shape": "ellipse",
+   "views": [
+    "34"
+   ],
+   "c": [
+    "bandR",
+    -36,
+    10
+   ],
+   "rx": 13,
+   "ry": 13,
+   "fill": "gold"
+  }
+ ]
+}

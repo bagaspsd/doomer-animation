@@ -1,0 +1,470 @@
+{
+ "scale": 2.05,
+ "frames": {
+  "34": {
+   "headTop": [
+    -28.1,
+    0
+   ],
+   "chin": [
+    -28.1,
+    222
+   ],
+   "eyeL": [
+    0,
+    127.1
+   ],
+   "eyeR": [
+    78.9,
+    127.1
+   ],
+   "mouth": [
+    41,
+    215
+   ]
+  },
+  "front": {
+   "headTop": [
+    0,
+    0
+   ],
+   "chin": [
+    0,
+    254.2
+   ],
+   "eyeL": [
+    -41,
+    127.1
+   ],
+   "eyeR": [
+    42,
+    127.1
+   ],
+   "mouth": [
+    1.4,
+    213.2
+   ]
+  },
+  "back": {
+   "headTop": [
+    0,
+    0
+   ],
+   "chin": [
+    0,
+    246
+   ]
+  },
+  "armU": {
+   "shoulder": [
+    0,
+    0
+   ],
+   "elbow": [
+    0,
+    114.8
+   ]
+  },
+  "armF": {
+   "elbow": [
+    0,
+    0
+   ],
+   "wrist": [
+    0,
+    98.4
+   ]
+  },
+  "leg": {
+   "hip": [
+    0,
+    0
+   ],
+   "ankle": [
+    0,
+    200.9
+   ]
+  },
+  "body": {
+   "neck": [
+    0,
+    254.2
+   ],
+   "shoulderL": [
+    -118.9,
+    291.1
+   ],
+   "shoulderR": [
+    118.9,
+    291.1
+   ],
+   "hipL": [
+    -49.2,
+    469.4
+   ],
+   "hipR": [
+    49.2,
+    469.4
+   ],
+   "crotch": [
+    0,
+    555.6
+   ],
+   "ankleL": [
+    -41,
+    676.5
+   ],
+   "ankleR": [
+    41,
+    676.5
+   ]
+  }
+ },
+ "palette": {
+  "$hair": "#3a2f28",
+  "$hair2": "#6b5a4b",
+  "$cloth": "#2b3a55",
+  "$cloth2": "#3f5278",
+  "$trim": "#d4a437",
+  "$metal": "#b8bcc4",
+  "$leather": "#5a3a22",
+  "$white": "#f4f1ea",
+  "$red": "#b3262d",
+  "$leaf": "#4d7a3a",
+  "$sash": "#b3262d",
+  "$cloth3": "#d9d6cf",
+  "$skin": "#a9a9a9"
+ },
+ "elements": {
+  "beard_full": {
+   "cat": "beard",
+   "name": "Full beard",
+   "file": "beard_full.json"
+  },
+  "beard_bushy": {
+   "cat": "beard",
+   "name": "Bushy beard (wide, wild)",
+   "file": "beard_bushy.json"
+  },
+  "beard_goatee": {
+   "cat": "beard",
+   "name": "Goatee",
+   "file": "beard_goatee.json"
+  },
+  "beard_pointed": {
+   "cat": "beard",
+   "name": "Pointed Van Dyke",
+   "file": "beard_pointed.json"
+  },
+  "beard_chinstrap": {
+   "cat": "beard",
+   "name": "Chin curtain (Lincoln)",
+   "file": "beard_chinstrap.json"
+  },
+  "beard_muttonchops": {
+   "cat": "beard",
+   "name": "Mutton chops",
+   "file": "beard_muttonchops.json"
+  },
+  "beard_pharaoh": {
+   "cat": "beard",
+   "name": "Ceremonial pharaoh beard (plaited, curved tip)",
+   "file": "beard_pharaoh.json"
+  },
+  "beard_stubble": {
+   "cat": "beard",
+   "name": "Five-o-clock stubble",
+   "file": "beard_stubble.json"
+  },
+  "mou_handlebar": {
+   "cat": "moustache",
+   "name": "Handlebar",
+   "file": "mou_handlebar.json"
+  },
+  "mou_walrus": {
+   "cat": "moustache",
+   "name": "Walrus",
+   "file": "mou_walrus.json"
+  },
+  "mou_pencil": {
+   "cat": "moustache",
+   "name": "Pencil line",
+   "file": "mou_pencil.json"
+  },
+  "mou_toothbrush": {
+   "cat": "moustache",
+   "name": "Toothbrush",
+   "file": "mou_toothbrush.json"
+  },
+  "mou_chevron": {
+   "cat": "moustache",
+   "name": "Chevron",
+   "file": "mou_chevron.json"
+  },
+  "mou_fumanchu": {
+   "cat": "moustache",
+   "name": "Fu Manchu (long drooping)",
+   "file": "mou_fumanchu.json"
+  },
+  "mou_imperial": {
+   "cat": "moustache",
+   "name": "Waxed imperial (upswept points)",
+   "file": "mou_imperial.json"
+  },
+  "mou_bushy": {
+   "cat": "moustache",
+   "name": "Heavy bushy",
+   "file": "mou_bushy.json"
+  },
+  "hair_baldsides": {
+   "cat": "hair",
+   "name": "Balding, hair at the sides",
+   "file": "hair_baldsides.json"
+  },
+  "hair_combed": {
+   "cat": "hair",
+   "name": "Short combed side parting",
+   "file": "hair_combed.json"
+  },
+  "hair_forelock": {
+   "cat": "hair",
+   "name": "Swept forelock with comma curl (Napoleonic)",
+   "file": "hair_forelock.json"
+  },
+  "hair_curls": {
+   "cat": "hair",
+   "name": "Wild curly mop (Beethoven / Newton)",
+   "file": "hair_curls.json"
+  },
+  "hair_wig": {
+   "cat": "hair",
+   "name": "Powdered wig with side curls (18th c.)",
+   "file": "hair_wig.json"
+  },
+  "hair_long": {
+   "cat": "hair",
+   "name": "Long hair past the shoulders",
+   "file": "hair_long.json"
+  },
+  "hair_bun": {
+   "cat": "hair",
+   "name": "Hair swept back into a bun",
+   "file": "hair_bun.json"
+  },
+  "hair_topknot": {
+   "cat": "hair",
+   "name": "Shaved pate with a topknot (chonmage)",
+   "file": "hair_topknot.json"
+  },
+  "hair_crew": {
+   "cat": "hair",
+   "name": "Cropped hair",
+   "file": "hair_crew.json"
+  },
+  "hair_bowl": {
+   "cat": "hair",
+   "name": "Bowl cut with fringe",
+   "file": "hair_bowl.json"
+  },
+  "hat_tophat": {
+   "cat": "hat",
+   "name": "Top hat",
+   "file": "hat_tophat.json"
+  },
+  "hat_bicorn": {
+   "cat": "hat",
+   "name": "Bicorn (worn side-on)",
+   "file": "hat_bicorn.json"
+  },
+  "hat_tricorn": {
+   "cat": "hat",
+   "name": "Tricorn",
+   "file": "hat_tricorn.json"
+  },
+  "hat_helmet": {
+   "cat": "hat",
+   "name": "Steel helmet (WWI/WWII)",
+   "file": "hat_helmet.json"
+  },
+  "hat_pickelhaube": {
+   "cat": "hat",
+   "name": "Spiked Prussian helmet (Pickelhaube)",
+   "file": "hat_pickelhaube.json"
+  },
+  "hat_roman": {
+   "cat": "hat",
+   "name": "Roman centurion helmet with crest",
+   "file": "hat_roman.json"
+  },
+  "hat_crown": {
+   "cat": "hat",
+   "name": "Gold crown",
+   "file": "hat_crown.json"
+  },
+  "hat_turban": {
+   "cat": "hat",
+   "name": "Turban",
+   "file": "hat_turban.json"
+  },
+  "hat_fez": {
+   "cat": "hat",
+   "name": "Fez with tassel",
+   "file": "hat_fez.json"
+  },
+  "hat_kepi": {
+   "cat": "hat",
+   "name": "Kepi (French/US officer cap)",
+   "file": "hat_kepi.json"
+  },
+  "hat_ushanka": {
+   "cat": "hat",
+   "name": "Fur ushanka with star",
+   "file": "hat_ushanka.json"
+  },
+  "hat_laurel": {
+   "cat": "hat",
+   "name": "Laurel wreath",
+   "file": "hat_laurel.json"
+  },
+  "hat_peaked": {
+   "cat": "hat",
+   "name": "Officer peaked cap",
+   "file": "hat_peaked.json"
+  },
+  "hat_nemes": {
+   "cat": "hat",
+   "name": "Pharaoh nemes headcloth with cobra",
+   "file": "hat_nemes.json"
+  },
+  "hat_khan": {
+   "cat": "hat",
+   "name": "Fur-trimmed conical steppe hat with flaps",
+   "file": "hat_khan.json"
+  },
+  "hat_kabuto": {
+   "cat": "hat",
+   "name": "Samurai kabuto helmet with crest",
+   "file": "hat_kabuto.json"
+  },
+  "hat_bearskin": {
+   "cat": "hat",
+   "name": "Tall bearskin cap",
+   "file": "hat_bearskin.json"
+  },
+  "hat_mitre": {
+   "cat": "hat",
+   "name": "Bishop's mitre",
+   "file": "hat_mitre.json"
+  },
+  "gl_round": {
+   "cat": "eyewear",
+   "name": "Round wire spectacles",
+   "file": "gl_round.json"
+  },
+  "gl_rect": {
+   "cat": "eyewear",
+   "name": "Rectangular spectacles",
+   "file": "gl_rect.json"
+  },
+  "gl_pincenez": {
+   "cat": "eyewear",
+   "name": "Pince-nez on a cord",
+   "file": "gl_pincenez.json"
+  },
+  "gl_monocle": {
+   "cat": "eyewear",
+   "name": "Monocle with chain",
+   "file": "gl_monocle.json"
+  },
+  "gl_dark": {
+   "cat": "eyewear",
+   "name": "Dark round glasses",
+   "file": "gl_dark.json"
+  },
+  "eyepatch": {
+   "cat": "eyewear",
+   "name": "Eyepatch",
+   "file": "eyepatch.json"
+  },
+  "scar_cheek": {
+   "cat": "mark",
+   "name": "Scar across the cheek",
+   "file": "scar_cheek.json"
+  },
+  "scar_brow": {
+   "cat": "mark",
+   "name": "Scar through the brow",
+   "file": "scar_brow.json"
+  },
+  "scar_slash": {
+   "cat": "mark",
+   "name": "Duelling scar (Schmiss)",
+   "file": "scar_slash.json"
+  },
+  "coat_military": {
+   "cat": "garment",
+   "name": "Military coat with epaulettes (Napoleonic / general)",
+   "file": "coat_military.json"
+  },
+  "coat_frock": {
+   "cat": "garment",
+   "name": "Black frock coat with white shirt and bow tie (Victorian)",
+   "file": "coat_frock.json"
+  },
+  "coat_suit": {
+   "cat": "garment",
+   "name": "Three-piece suit, waistcoat and polka-dot bow tie (WWII statesman)",
+   "file": "coat_suit.json"
+  },
+  "coat_admiral": {
+   "cat": "garment",
+   "name": "Naval admiral coat: gold sleeve braid, epaulettes, buttons",
+   "file": "coat_admiral.json"
+  },
+  "coat_greatcoat": {
+   "cat": "garment",
+   "name": "Long greatcoat, red collar tabs, boots (Soviet / marshal)",
+   "file": "coat_greatcoat.json"
+  },
+  "toga": {
+   "cat": "garment",
+   "name": "Roman toga (white wrap with purple border)",
+   "file": "toga.json"
+  },
+  "kimono": {
+   "cat": "garment",
+   "name": "Kimono with kataginu shoulders, obi and hakama",
+   "file": "kimono.json"
+  },
+  "armour_roman": {
+   "cat": "garment",
+   "name": "Segmented Roman cuirass with leather pteruges",
+   "file": "armour_roman.json"
+  },
+  "pharaoh": {
+   "cat": "garment",
+   "name": "Pharaoh: shendyt kilt, usekh collar, arm bands",
+   "file": "pharaoh.json"
+  },
+  "deel": {
+   "cat": "garment",
+   "name": "Belted steppe robe (deel) with fur collar and cuffs",
+   "file": "deel.json"
+  },
+  "medals_row": {
+   "cat": "medal",
+   "name": "Row of four medals on the left breast",
+   "file": "medals_row.json"
+  },
+  "medal_star": {
+   "cat": "medal",
+   "name": "Large order star on the chest",
+   "file": "medal_star.json"
+  },
+  "sash_diagonal": {
+   "cat": "medal",
+   "name": "Ceremonial sash across the chest with order star",
+   "file": "sash_diagonal.json"
+  }
+ }
+}

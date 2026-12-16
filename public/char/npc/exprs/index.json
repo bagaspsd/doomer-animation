@@ -1,0 +1,284 @@
+{
+ "scale": 2.05,
+ "note": "composed expressions: head layers = base head outline + traced/derived parts; mouth patches carry skin backing; origin/anchors same as base head (head_front/head_34 -> neck anchor)",
+ "elements": {
+  "x_neutral_front": {
+   "file": "x_neutral_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "neutral"
+  },
+  "x_deadpan_front": {
+   "file": "x_deadpan_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "deadpan"
+  },
+  "x_cold_front": {
+   "file": "x_cold_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "cold"
+  },
+  "x_smug_front": {
+   "file": "x_smug_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "smug"
+  },
+  "x_blink_front": {
+   "file": "x_blink_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "blink"
+  },
+  "x_closed_front": {
+   "file": "x_closed_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "closed"
+  },
+  "x_relieved_front": {
+   "file": "x_relieved_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "relieved"
+  },
+  "x_laugh_front": {
+   "file": "x_laugh_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "laugh"
+  },
+  "x_cry_front": {
+   "file": "x_cry_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "cry"
+  },
+  "x_wink_front": {
+   "file": "x_wink_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "wink"
+  },
+  "x_terror_front": {
+   "file": "x_terror_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "terror"
+  },
+  "x_disgust_front": {
+   "file": "x_disgust_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "disgust"
+  },
+  "x_angry_front": {
+   "file": "x_angry_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "angry"
+  },
+  "x_shock_front": {
+   "file": "x_shock_front.json",
+   "type": "head",
+   "view": "front",
+   "expr": "shock"
+  },
+  "xmouth_mm_f": {
+   "file": "xmouth_mm_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_smile_f": {
+   "file": "xmouth_smile_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_frown_f": {
+   "file": "xmouth_frown_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_smirk_f": {
+   "file": "xmouth_smirk_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_wobble_f": {
+   "file": "xmouth_wobble_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_ah_f": {
+   "file": "xmouth_ah_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_ee_f": {
+   "file": "xmouth_ee_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_oh_f": {
+   "file": "xmouth_oh_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_oo_f": {
+   "file": "xmouth_oo_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_laugh_f": {
+   "file": "xmouth_laugh_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "xmouth_scream_f": {
+   "file": "xmouth_scream_f.json",
+   "type": "mouth_patch",
+   "view": "front"
+  },
+  "x_neutral_34": {
+   "file": "x_neutral_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "neutral"
+  },
+  "x_deadpan_34": {
+   "file": "x_deadpan_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "deadpan"
+  },
+  "x_cold_34": {
+   "file": "x_cold_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "cold"
+  },
+  "x_smug_34": {
+   "file": "x_smug_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "smug"
+  },
+  "x_blink_34": {
+   "file": "x_blink_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "blink"
+  },
+  "x_closed_34": {
+   "file": "x_closed_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "closed"
+  },
+  "x_relieved_34": {
+   "file": "x_relieved_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "relieved"
+  },
+  "x_laugh_34": {
+   "file": "x_laugh_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "laugh"
+  },
+  "x_cry_34": {
+   "file": "x_cry_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "cry"
+  },
+  "x_wink_34": {
+   "file": "x_wink_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "wink"
+  },
+  "x_terror_34": {
+   "file": "x_terror_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "terror"
+  },
+  "x_disgust_34": {
+   "file": "x_disgust_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "disgust"
+  },
+  "x_angry_34": {
+   "file": "x_angry_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "angry"
+  },
+  "x_shock_34": {
+   "file": "x_shock_34.json",
+   "type": "head",
+   "view": "34",
+   "expr": "shock"
+  },
+  "xmouth_mm_34": {
+   "file": "xmouth_mm_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_smile_34": {
+   "file": "xmouth_smile_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_frown_34": {
+   "file": "xmouth_frown_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_smirk_34": {
+   "file": "xmouth_smirk_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_wobble_34": {
+   "file": "xmouth_wobble_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_ah_34": {
+   "file": "xmouth_ah_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_ee_34": {
+   "file": "xmouth_ee_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_oh_34": {
+   "file": "xmouth_oh_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_oo_34": {
+   "file": "xmouth_oo_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_laugh_34": {
+   "file": "xmouth_laugh_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  },
+  "xmouth_scream_34": {
+   "file": "xmouth_scream_34.json",
+   "type": "mouth_patch",
+   "view": "34"
+  }
+ }
+}

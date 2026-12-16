@@ -1,0 +1,25 @@
+{
+  "characters": [
+    {
+      "id": "hero",
+      "name": "hero",
+      "outfit": "fabio",
+      "height": 2,
+      "role": "hero"
+    },
+    {
+      "id": "pal",
+      "name": "pal",
+      "outfit": "lookout",
+      "height": 1.8,
+      "role": "support"
+    },
+    {
+      "id": "boss",
+      "name": "boss",
+      "outfit": "boss",
+      "height": 2,
+      "role": "support"
+    }
+  ]
+}

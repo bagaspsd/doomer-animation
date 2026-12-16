@@ -1,0 +1,4 @@
+NPC v1 (extract_npc): traced from gray_npc_sheet.png. Contains head_front/34/back (+_base without eyes/nose/mouth), body_front/34/back (neck-down incl. arms+shorts), exp_angry/shock/smirk (+_base), nose_L, eye_dot_L/R, eye_smirk_L/R (with white sclera accent layer), mouth_flat/o/smirk, brows, wrinkles, bags, marks.
+Layers carry a "part" tag (skin, outline, eyes, nose, mouth, brows, wrinkles, bags, marks, shorts, eye_white) so you can drop/replace parts.
+Units = sheet px * 2.05. exp_* are LITERAL sheet scale (head ~2.09x bigger than head_34): multiply by "normScale" (0.478) to match the turnaround head. Part elements (nose_L, mouth_*, brows...) are already normalised to turnaround scale.
+Arm/leg/hand/foot rig parts + anchors + PROPORTIONS coming in v2. See /home/user/ws/handoff/r9_extract_npc/HANDOFF.md

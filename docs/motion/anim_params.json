@@ -1,0 +1,539 @@
+{
+ "_meta": {
+  "sources": [
+   "japan.mp4",
+   "lottery.mp4",
+   "memory.mp4 (30 fps, 1080x1920)"
+  ],
+  "units": "Hw = head widths (head box width at the seed frame); frames are 30 fps reference frames; angles in degrees",
+  "method": "CSRT + Lucas-Kanade tracking (scripts/motion/char_metrics.py), frame-by-frame energy, hand frame reading of 30 fps strips",
+  "confidence": "H = 2+ independent methods or clips; M = one clip, tracker verified on overlay; L = by eye / single noisy sample"
+ },
+ "frame_rate": {
+  "animation_fps": 30,
+  "poses_on_ones": true,
+  "confidence": "H",
+  "evidence": "global frame diff < 0.3 on only 0.2%/1.0%/2.4% of frames; leg-region energy never below 1.76x the static-floor noise during a walk; hat-man/Japan walks have no zero-motion frames",
+  "holds": "stillness is a held pose (head-vs-torso speed < 0.25 Hw/s for 74-95% of frames in idle shots), not a 2s cadence"
+ },
+ "walk": {
+  "steps_per_s": {
+   "value": 2.9,
+   "range": [
+    2.6,
+    3.3
+   ],
+   "confidence": "M",
+   "clips": "lottery 1140-1182 (bob FFT 3.0, ACF 3.0, leg-energy peaks every ~10 frames), japan boss 150-182 (2.7-3.0), control 2.6-3.3; japan worker noisy 1.6-2.3"
+  },
+  "bob_per_step": 1,
+  "bob_p2p_Hw": {
+   "value": 0.066,
+   "range": [
+    0.02,
+    0.08
+   ],
+   "confidence": "M"
+  },
+  "sway_rms_Hw": 0.009,
+  "legs_always_moving_no_holds": true,
+  "stride_length_bodyheights": {
+   "per_step": 0.38,
+   "range": [
+    0.27,
+    0.43
+   ],
+   "travel_speed_BH_s": 1.15,
+   "speed_ramp": "0.4 -> 1.3 BH/s over ~30 frames (1 s, ~0.9 BH/s^2) then stop within <=3 frames",
+   "confidence": "M",
+   "method": "lottery hat-man approach f1140-1182, static camera: (a) depth from head-scale, z = f/(c*w); (b) foot-row stair steps (13-19 px per step) with horizon fit h=1.22*(y_foot-372); f from vfov 40-60 deg => +-25%; both give 0.34-0.38 BH/step",
+   "camera_subtraction": "not needed (static camera); following-camera clips: attempt 1 bg-ring LK similarity (failed: parallax + foreground in ring), attempt 2 head-vs-torso relative measures (works for bob/lean, not for travel)"
+  }
+ },
+ "skip_hop": {
+  "hz": 1.8,
+  "head_p2p_Hw": 0.77,
+  "peak_speed_Hw_s": [
+   4,
+   6
+  ],
+  "confidence": "M",
+  "clip": "memory 1008-1042 (kid toward camera)"
+ },
+ "lean": {
+  "walking_deg": [
+   0,
+   8
+  ],
+  "slope_deg_per_Hw_s": null,
+  "confidence": "L",
+  "note": "no run cycle exists in the three references; walking lean is small and uncorrelated with speed (corr -0.36..0.29). Peek lean-in (not gait) reaches 40-60 deg torso tilt, head dips 0.55 Hw in 8 frames"
+ },
+ "transitions": {
+  "pose_to_pose_frames": {
+   "min": 4,
+   "median": 6,
+   "max": 10
+  },
+  "peak_over_mean_speed": [
+   1.4,
+   2.2
+  ],
+  "peak_speed_Hw_s": {
+   "large_moves_0.4_0.9Hw": [
+    4.8,
+    6.5
+   ],
+   "small_moves_0.2_0.3Hw": [
+    1.6,
+    2.1
+   ]
+  },
+  "ease": {
+   "lean_in": "inOutCubic (rms 0.10)",
+   "return": "outCubic (rms 0.10)",
+   "confidence": "M"
+  },
+  "pattern": "kick 3-6 frames -> optional 2-3 frame hold -> secondary settle 6-12 frames -> fully still (<0.2 Hw/s)",
+  "hold_after_s": [
+   0.5,
+   2.0
+  ]
+ },
+ "spring_settle": {
+  "after_kick": {
+   "f_hz": [
+    1.3,
+    2.7
+   ],
+   "zeta": [
+    0.4,
+    0.6
+   ],
+   "overshoot_pct": [
+    10,
+    37
+   ],
+   "fits": {
+    "worker_return_x": [
+     1.5,
+     0.4
+    ],
+    "worker_return_y": [
+     1.5,
+     0.58
+    ],
+    "situp_scale": [
+     1.32,
+     0.53
+    ],
+    "cheer_head_y": [
+     2.34,
+     0.5
+    ],
+    "cheer_head_x": [
+     2.65,
+     0.57
+    ]
+   },
+   "confidence": "M"
+  },
+  "landing_after_fall": {
+   "f_hz": [
+    4.2,
+    6.9
+   ],
+   "zeta": [
+    0.68,
+    0.83
+   ],
+   "overshoot_pct": [
+    1,
+    6
+   ],
+   "confidence": "L"
+  }
+ },
+ "take_reaction": {
+  "mechanism": "1-frame expression swap (ring eyes, open mouth, sweat) + camera move; body not deformed",
+  "head_torso_scale_ratio_range": [
+   0.971,
+   1.014
+  ],
+  "squash_stretch": 0.0,
+  "confidence": "H (3 clips + 1 audit)",
+  "state_hold_frames": [
+   10,
+   20
+  ]
+ },
+ "blink": {
+  "closed_frames": 2,
+  "partial_frames": 0,
+  "total_frames": [
+   2,
+   3
+  ],
+  "duration_s": [
+   0.067,
+   0.1
+  ],
+  "inbetween_lids": false,
+  "intervals_frames_observed": [
+   19,
+   21
+  ],
+  "used_as_expression_change_mask": true,
+  "confidence": "M",
+  "n_verified": 49,
+  "closed_frames_mean": 1.86,
+  "closed_frames_median": 2,
+  "share_1_2_3_frames": [
+   0.27,
+   0.61,
+   0.12
+  ],
+  "double_blinks": "about 30% of events are followed by another within 3-7 frames (tickets 266/271, 702/708, 748/751)",
+  "interval_frames_within_shot": [
+   3,
+   7,
+   10,
+   10,
+   18,
+   19,
+   21,
+   36
+  ],
+  "events_file": "blink_events.json",
+  "sources": "japan, lottery, memory, rail, tickets, jar (6 videos)"
+ },
+ "head_turn": {
+  "clip": "lottery 250-272",
+  "face_white_fraction": {
+   "f256-259": 0.54,
+   "f260": 0.49,
+   "f261": 0.39,
+   "f262": 0.34,
+   "f263": 0.046
+  },
+  "visible_turn_frames": 4,
+  "lead_in_expression_frames": 3,
+  "note": "face disappears in 4 frames (f259-263) after 3 frames of expression lead-in; torso zipper analysis failed so head-lead over torso not measured numerically",
+  "confidence": "L (1 turn; second method failed)"
+ },
+ "fall": {
+  "lean_anticipation_frames": 12,
+  "throw_frames": 4,
+  "land_bounce": false,
+  "post_land_settle_pct": 6,
+  "hold_frames_after": 16,
+  "confidence": "M"
+ },
+ "launch_landing": {
+  "arms_decay_frames": 4,
+  "clip": "japan 36-54",
+  "confidence": "L"
+ },
+ "talk_beats": {
+  "head_vs_torso_Hw": 0.03,
+  "attack_frames": [
+   1,
+   2
+  ],
+  "decay_frames": [
+   3,
+   5
+  ],
+  "per": "syllable of stressed word",
+  "confidence": "L"
+ },
+ "idle_micro_motion_Hw_rms": [
+  0.004,
+  0.011
+ ],
+ "ours_vs_ref": {
+  "blink": {
+   "ref": "2 hard frames closed, instant, ~0.1 s total, seen every ~0.65 s in 2 clips",
+   "ours": "smooth lid 0.14 s (0.056 close/0.084 open), mean every 2.6-4.6 s, 18% doubles"
+  },
+  "squash": {
+   "ref": "0 (+-1.4%)",
+   "ours": "take 0.25-0.32, headSquash 1.4, walk 0.03, run 0.05, talk 0.012/syl"
+  },
+  "springs": {
+   "ref": "f 1.3-2.7 Hz zeta 0.4-0.6 (landing 4-7 Hz)",
+   "ours": "f 6-12 Hz zeta 0.32-0.5 on takes/squash/arm kicks (4-5x too snappy, ~10x more ring cycles)"
+  },
+  "walk_cadence": {
+   "ref": "2.9 steps/s",
+   "ours": "clip walk 3.4 steps/s, run 5.4, film_motion lookout run 3.07 (matches), captain walk 2.1"
+  },
+  "hold": {
+   "ref": "74-95% still in holds",
+   "ours": "continuous drift (control idle still share 13%, run 3%)"
+  },
+  "bob": {
+   "ref": "p2p 0.066 Hw per step",
+   "ours": "5 px p2p 10 / head ~150-260 px = 0.04-0.07 Hw (ok); control run 0.041 Hw"
+  }
+ },
+ "eye_darts": {
+  "observed": 0,
+  "note": "hat-man idle 62 frames: pupil ink centroid drifts 0.1 px/frame (head motion), 0 discrete jumps >2.5 px except at the blink f258; memory f1508-1541 pupils constant by eye. n=2 clips (L)",
+  "confidence": "L"
+ },
+ "breathing": {
+  "resolvable": false,
+  "note": "holds of 2 s show 0.03 Hw p2p at 0.7-0.9 Hz, equal to tracker noise (0.01-0.03 Hw); no periodic breathing found"
+ },
+ "arm_raise": {
+  "clip": "lottery f1040-1046 (manual keypoints on gridded crops, every frame)",
+  "left_arm_deg_from_down": {
+   "f1041": 96,
+   "f1042": 145,
+   "f1043": 159,
+   "f1044": 162,
+   "hold": 162
+  },
+  "increments_deg_per_frame": [
+   76,
+   49,
+   14,
+   3
+  ],
+  "ease": "outCubic-like, no overshoot (<2%)",
+  "duration_frames": 4,
+  "confidence": "L (1 clip)"
+ },
+ "run_cycle": {
+  "present_in_references": false,
+  "evidence": "contact sheets at 2.5-3 fps of all of japan, lottery, memory, rail (4 of 5 sheets), tickets (4 of 4) show walks, hops/skips, bike, no running",
+  "fastest_locomotion": "memory kid skip 1.8 Hz"
+ },
+ "arm_swing_walk": {
+  "measured": false,
+  "attempts": [
+   "black-blob hand detector (hands are grey 72, merged with arm strokes)",
+   "ink-tip farthest-pixel from shoulder (contaminated by chair/desk ink)"
+  ],
+  "observation_by_eye": "arms hang or hold props during walks (lottery hat-man 1140-1182, japan 150-182); no visible swing"
+ },
+ "landing": {
+  "fall_ground_no_bounce": true,
+  "settle_pct": 6,
+  "arm_follow_through_frames": 4,
+  "hop_landing": "not isolated"
+ },
+ "rules_for_compare": [
+  {
+   "id": "R1",
+   "rule": "cadence steps/s",
+   "target": 2.9,
+   "tol": [
+    2.5,
+    3.4
+   ],
+   "why": "ref spread 2.6-3.3 (n=3 clean clips)"
+  },
+  {
+   "id": "R2",
+   "rule": "step length BH",
+   "target": 0.38,
+   "tol": [
+    0.27,
+    0.45
+   ],
+   "why": "fov-dependent range"
+  },
+  {
+   "id": "R3",
+   "rule": "bob p2p Hw per step",
+   "target": 0.066,
+   "tol": [
+    0.02,
+    0.1
+   ],
+   "why": "ref 0.02-0.08"
+  },
+  {
+   "id": "R4",
+   "rule": "pose-to-pose move frames @30fps",
+   "target": 6,
+   "tol": [
+    4,
+    10
+   ],
+   "why": "ref 4-10"
+  },
+  {
+   "id": "R5",
+   "rule": "settle spring f Hz",
+   "target": 1.8,
+   "tol": [
+    1.0,
+    3.5
+   ],
+   "why": "ref fits 1.3-2.7"
+  },
+  {
+   "id": "R6",
+   "rule": "settle zeta",
+   "target": 0.5,
+   "tol": [
+    0.35,
+    0.7
+   ],
+   "why": "ref 0.4-0.58"
+  },
+  {
+   "id": "R7",
+   "rule": "squash/stretch on take or brake",
+   "target": 0.0,
+   "tol": [
+    -0.02,
+    0.02
+   ],
+   "why": "ref head/torso ratio +-1.4%"
+  },
+  {
+   "id": "R8",
+   "rule": "blink closed frames @30fps (0.067 s hard)",
+   "target": 2,
+   "tol": [
+    1,
+    3
+   ],
+   "why": "ref 1-3, median 2"
+  },
+  {
+   "id": "R9",
+   "rule": "blink interval within a talking shot s",
+   "target": 0.6,
+   "tol": [
+    0.1,
+    1.3
+   ],
+   "why": "ref 3-36 frames, doubles common"
+  },
+  {
+   "id": "R10",
+   "rule": "hold: still share in idle",
+   "target": 0.85,
+   "tol": [
+    0.7,
+    1.0
+   ],
+   "why": "ref 0.74-0.95"
+  },
+  {
+   "id": "R11",
+   "rule": "walking lean deg",
+   "target": 4,
+   "tol": [
+    0,
+    8
+   ],
+   "why": "ref 0-8"
+  },
+  {
+   "id": "R12",
+   "rule": "travel speed BH/s (walk)",
+   "target": 1.15,
+   "tol": [
+    0.8,
+    1.5
+   ],
+   "why": "ref ramp 0.4-1.3"
+  },
+  {
+   "id": "R13",
+   "rule": "arm/gesture raise duration s",
+   "target": 0.133,
+   "tol": [
+    0.1,
+    0.25
+   ],
+   "why": "ref cheer raise 4 frames @30 (n=1), doff raise 8 frames"
+  },
+  {
+   "id": "R14",
+   "rule": "gesture hold/drop s",
+   "target": 0.3,
+   "tol": [
+    0.2,
+    2.0
+   ],
+   "why": "ref holds 0.5-2 s, drops 4-6 frames"
+  }
+ ],
+ "gestures_extra": {
+  "phone_pickup": {
+   "frames": 4,
+   "prop_lag_frames": [
+    1,
+    2
+   ]
+  },
+  "shrug": {
+   "out": 1,
+   "back": 2
+  },
+  "paper_lower": {
+   "frames": 8,
+   "ease": "inCubic"
+  }
+ },
+ "turns_numeric": {
+  "n": 6,
+  "head_frames": [
+   4,
+   5
+  ],
+  "torso_lag_frames": [
+   5,
+   8
+  ],
+  "torso_frames": [
+   10,
+   15
+  ],
+  "roll_15frames_ease": "inOutSine",
+  "file": "turns2.json",
+  "confidence": "M"
+ },
+ "stride_clips": {
+  "n": 5,
+  "step_BH": [
+   0.3,
+   0.55
+  ],
+  "median": 0.4,
+  "skip_step_BH": 0.8,
+  "speed_BH_s": [
+   0.9,
+   2.0
+  ],
+  "ramp_up_frames": [
+   5,
+   40
+  ],
+  "stop_frames": [
+   3,
+   17
+  ],
+  "file": "stride2.json",
+  "confidence": "L-M"
+ },
+ "idle_headtorso": {
+  "n": 15,
+  "still_share_median": 0.89,
+  "p10_p90": [
+   0.5,
+   0.99
+  ],
+  "drift_rms_Hw_median": 0.027,
+  "file": "idle_headtorso.json",
+  "confidence": "M"
+ },
+ "recipe": "see CHARACTER_MOTION.md section 13"
+}

@@ -1,0 +1,184 @@
+{
+ "about": "Manual ground truth, built by eye from 6 fps contact sheets of the WHOLE video plus 30 fps strips of every ambiguous candidate (frames are approximate starts, tolerance 15 f). D=dissolve L=camera-move link C=hard cut. In-world camera moves with no picture discontinuity are NOT edits (e.g. japan F221 door push, F1621 cabinet; railroads F1005/F1034 pull-backs; memory F237 bulb flare, F497 pool tilt).",
+ "ground_truth": {
+  "japan": {
+   "1091": "D",
+   "1184": "D",
+   "1278": "D",
+   "1356": "D",
+   "136": "D",
+   "1425": "D",
+   "1483": "D",
+   "234": "D",
+   "281": "D",
+   "36": "C",
+   "411": "D",
+   "482": "D",
+   "522": "D",
+   "575": "D",
+   "601": "D",
+   "64": "L",
+   "640": "D",
+   "73": "D",
+   "750": "L",
+   "769": "D",
+   "858": "D",
+   "881": "L",
+   "890": "C",
+   "999": "D"
+  },
+  "lottery": {
+   "1308": "L",
+   "1538": "D",
+   "1627": "L",
+   "1671": "D",
+   "177": "D",
+   "316": "D",
+   "367": "D",
+   "425": "D",
+   "510": "D",
+   "649": "L",
+   "688": "D",
+   "708": "L",
+   "765": "D",
+   "978": "D"
+  },
+  "memory": {
+   "1062": "D",
+   "1167": "L",
+   "1179": "D",
+   "1267": "D",
+   "1328": "D",
+   "1412": "D",
+   "1439": "L",
+   "1495": "D",
+   "150": "D",
+   "1634": "D",
+   "1678": "D",
+   "1738": "D",
+   "1921": "L",
+   "195": "D",
+   "1953": "D",
+   "1974": "D",
+   "2135": "D",
+   "24": "L",
+   "261": "D",
+   "47": "D",
+   "471": "L",
+   "556": "D",
+   "686": "D",
+   "715": "L",
+   "825": "D",
+   "945": "D"
+  },
+  "railroads": {
+   "1078": "D",
+   "1090": "L",
+   "1436": "D",
+   "1632": "D",
+   "1780": "D",
+   "1885": "D",
+   "1925": "L",
+   "300": "L",
+   "345": "D",
+   "405": "D",
+   "60": "L",
+   "640": "L",
+   "783": "D",
+   "790": "L",
+   "853": "D",
+   "935": "D"
+  },
+  "tickets": {
+   "1190": "D",
+   "1238": "L",
+   "1278": "D",
+   "1348": "D",
+   "1450": "D",
+   "1500": "D",
+   "155": "D",
+   "1800": "D",
+   "195": "D",
+   "258": "D",
+   "330": "D",
+   "413": "D",
+   "512": "L",
+   "545": "L",
+   "676": "D",
+   "838": "D",
+   "891": "D",
+   "951": "D"
+  }
+ },
+ "notes": {
+  "japan": "F36 hammer-hit hard cut; F64 fast tilt link; F750 phone->mailbox->picture push-through (zoom white-out) and F890 jump; F881 calendar page-flip wipe",
+  "lottery": "F649 and F708 rectangle/frame-wipe links; F1308 poster zoom link; F1627 hat over lens then dissolve",
+  "memory": "F24, F471, F715 tilt/whip links through blur/white; F1062 is a 24-frame slow dissolve; F1167 photo push link; F1921 fade-through-black link",
+  "railroads": "F60 orange wall wipe link; F300 blurred dash into station link; F640 tilt link; F790 pole pass; F1090 calendar push; F1925 explosion flash",
+  "tickets": "F155 ticket-front to macro dissolve; F512, F545, F1238 push/zoom links; F1190 dissolve between near-identical number grids (the one the detector misses)"
+ },
+ "recall_precision_strict": {
+  "japan": [
+   1.0,
+   1.0
+  ],
+  "lottery": [
+   1.0,
+   0.93
+  ],
+  "memory": [
+   1.0,
+   1.0
+  ],
+  "railroads": [
+   1.0,
+   0.75
+  ],
+  "tickets": [
+   0.89,
+   1.0
+  ]
+ },
+ "recall_precision_sensitive": {
+  "japan": [
+   1.0,
+   1.0
+  ],
+  "lottery": [
+   1.0,
+   0.74
+  ],
+  "memory": [
+   1.0,
+   1.0
+  ],
+  "railroads": [
+   1.0,
+   0.67
+  ],
+  "tickets": [
+   0.94,
+   1.0
+  ]
+ },
+ "known_miss": "tickets F1190 (dissolve between two near-identical number grids, hist distance 0.21) and, in strict mode only, tickets F1238 (link with colour change 0.40)",
+ "low_motion_stretches_gt3s_all_checked_by_eye": {
+  "lottery": [
+   "28.4-32.5 s",
+   "34.8-43.6 s"
+  ],
+  "memory": [
+   "28.3-31.6 s",
+   "43.9-47.1 s",
+   "50.1-54.0 s",
+   "67.3-71.2 s"
+  ],
+  "tickets": [
+   "12.3-16.7 s",
+   "33.3-39.4 s"
+  ],
+  "japan": [],
+  "railroads": []
+ },
+ "independent_audit_windows": "japan 287, lottery 1160, memory 56/1205, tickets 859, railroads 898/1681 (6 s each): 0 missed edits in the windows viewed; 3 sensitive-mode false links (railroads 1733/1002, lottery none in strict)"
+}

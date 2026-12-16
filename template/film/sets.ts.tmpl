@@ -1,0 +1,12 @@
+// Set registry of story/{{id}}: story.json sets[].kit -> builder.
+// Created ONCE by scripts/pipeline/film.mjs. To add a set: write a builder (see template/sets/builtin.ts, or any buildX() of a kit
+// module: adaptKitSets wraps those automatically), register it here under a name, and use that name as "kit" in story.json.
+import type { SetBuilder } from '../../../template/runtime/types';
+import { BUILTIN_SETS } from '../../../template/sets/builtin';
+import { kitSets } from './adapters';
+
+export const SETS: Record<string, SetBuilder> = {
+  ...BUILTIN_SETS, // stage.room stage.sea stage.water stage.void
+  ...kitSets, // interiors.*, exteriors.* (whatever src/engine/kit/{interiors,exteriors}.ts exports as buildX)
+  // 'mystory.lighthouse': (o) => ({ group, bounds, slots, focus }),
+};

@@ -1,0 +1,14 @@
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PW || 'playwright');
+const rows = JSON.parse(process.argv[2]);
+const out = process.argv[3] || 'out/titanic/dev/wojak.png';
+const b = await chromium.launch();
+const pg = await b.newPage();
+await pg.setContent('<canvas id="c"></canvas>');
+await pg.addScriptTag({ path: 'out/titanic/dev/wojak.js' });
+await pg.evaluate((r) => window.drawW(r), rows);
+const d = await pg.evaluate(() => document.getElementById('c').toDataURL('image/png'));
+fs.writeFileSync(out, Buffer.from(d.split(',')[1], 'base64'));
+await b.close();

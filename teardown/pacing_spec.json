@@ -1,0 +1,390 @@
+{
+ "schema": "pacing_spec v1 (round 8, agent pacing)",
+ "sources": {
+  "videos": [
+   "jar",
+   "japan",
+   "cashier",
+   "tickets",
+   "memory"
+  ],
+  "method": "own cut detector (colour-histogram L1 over +-4 frames, grey pixel diff, per-frame diff; candidates S>=0.25 or 0.30, NMS 10 frames) verified by eye on 4 contact sheets of 3 frames per candidate; whisper words from ref5/*/work/cache/transcript.json; captions by white-with-black-outline pixel masks in the band y 0.55-0.85",
+  "why_not_measure.py_cuts": "measure.py reports 15.7 cuts/min for jar (18 shots). It misses almost every dissolve and every jump cut; a 13 s 'shot' contains 5+ real cuts. Use the numbers here."
+ },
+ "shot_length": {
+  "loose_S>=0.25": {
+   "pooled": {
+    "cuts_per_min": 32.9,
+    "mean": 1.77,
+    "median": 1.33,
+    "p10": 0.5,
+    "p90": 3.48,
+    "min": 0.13,
+    "max": 11.07,
+    "under1": 0.393,
+    "over3": 0.153,
+    "cv": 0.89
+   },
+   "per_video": {
+    "jar": {
+     "cuts_per_min": 30.5,
+     "mean": 1.91,
+     "median": 1.58,
+     "p10": 0.55,
+     "p90": 3.21,
+     "min": 0.4,
+     "max": 6.07,
+     "under1": 0.265,
+     "over3": 0.147,
+     "cv": 0.64
+    },
+    "japan": {
+     "cuts_per_min": 41.7,
+     "mean": 1.41,
+     "median": 1.07,
+     "p10": 0.41,
+     "p90": 2.78,
+     "min": 0.13,
+     "max": 5.4,
+     "under1": 0.488,
+     "over3": 0.093,
+     "cv": 0.78
+    },
+    "cashier": {
+     "cuts_per_min": 31.2,
+     "mean": 1.86,
+     "median": 1.3,
+     "p10": 0.57,
+     "p90": 3.57,
+     "min": 0.33,
+     "max": 11.07,
+     "under1": 0.387,
+     "over3": 0.161,
+     "cv": 1.07
+    },
+    "tickets": {
+     "cuts_per_min": 31.3,
+     "mean": 1.86,
+     "median": 1.3,
+     "p10": 0.42,
+     "p90": 4.08,
+     "min": 0.37,
+     "max": 7.3,
+     "under1": 0.412,
+     "over3": 0.235,
+     "cv": 0.9
+    },
+    "memory": {
+     "cuts_per_min": 30.8,
+     "mean": 1.9,
+     "median": 1.33,
+     "p10": 0.5,
+     "p90": 4.33,
+     "min": 0.37,
+     "max": 7.17,
+     "under1": 0.39,
+     "over3": 0.146,
+     "cv": 0.92
+    }
+   }
+  },
+  "strict_S>=0.30": {
+   "pooled": {
+    "cuts_per_min": 29.4,
+    "mean": 1.98,
+    "median": 1.45,
+    "p10": 0.5,
+    "p90": 4.01,
+    "min": 0.13,
+    "max": 11.07,
+    "under1": 0.323,
+    "over3": 0.195,
+    "cv": 0.85
+   },
+   "per_video": {
+    "jar": {
+     "cuts_per_min": 27.8,
+     "mean": 2.09,
+     "median": 1.53,
+     "p10": 0.67,
+     "p90": 4.13,
+     "min": 0.4,
+     "max": 6.17,
+     "under1": 0.226,
+     "over3": 0.194,
+     "cv": 0.7
+    },
+    "japan": {
+     "cuts_per_min": 34.7,
+     "mean": 1.68,
+     "median": 1.33,
+     "p10": 0.48,
+     "p90": 3.13,
+     "min": 0.13,
+     "max": 5.4,
+     "under1": 0.333,
+     "over3": 0.167,
+     "cv": 0.68
+    },
+    "cashier": {
+     "cuts_per_min": 29.1,
+     "mean": 1.99,
+     "median": 1.33,
+     "p10": 0.62,
+     "p90": 3.77,
+     "min": 0.33,
+     "max": 11.07,
+     "under1": 0.31,
+     "over3": 0.172,
+     "cv": 1.02
+    },
+    "tickets": {
+     "cuts_per_min": 25.6,
+     "mean": 2.26,
+     "median": 1.68,
+     "p10": 0.49,
+     "p90": 4.65,
+     "min": 0.4,
+     "max": 9.0,
+     "under1": 0.357,
+     "over3": 0.321,
+     "cv": 0.87
+    },
+    "memory": {
+     "cuts_per_min": 30.1,
+     "mean": 1.94,
+     "median": 1.33,
+     "p10": 0.5,
+     "p90": 4.45,
+     "min": 0.37,
+     "max": 7.17,
+     "under1": 0.375,
+     "over3": 0.15,
+     "cv": 0.9
+    }
+   }
+  },
+  "adopted_target": {
+   "cuts_per_min": "27-45 (centre 33)",
+   "median_s": "1.0-1.7 (centre 1.33)",
+   "mean_s": "1.4-2.3 (centre 1.8)",
+   "p10_s": "0.35-0.7",
+   "p90_s": "2.9-4.6",
+   "share_under_1s": "0.28-0.45",
+   "share_over_3s": "0.10-0.22",
+   "cv": "0.7-1.05",
+   "model": "lognormal median 1.33 s sigma 0.78, stratified draws"
+  },
+  "uncertainty": "detector precision ~80-85 % (false positives on fast push-ins), recall maybe 85-90 % (some jump cuts and dissolve chains merged); true rate is somewhere between the strict and loose numbers, +-15 %"
+ },
+ "transitions": {
+  "dissolve_share": "~78 % (est: detector kind 'dissolve' on S-peak plateau, checked by eye)",
+  "jump_share": "~12-20 % (same set, camera re-framed/zoomed, ORB inliers >= 25 between the frames either side)",
+  "hard_cut_share": "<= 5 % (detector: 1-3 hard cuts per video)",
+  "dissolve_length_frames": "median 4 (0.13 s), range 1-11 (measure.py 'frames' over 5 videos); visually 0.1-0.35 s; centred on the word start",
+  "audio": "voice is one continuous track; no J/L cuts exist because picture cuts never leave the voice (narration runs under every cut)"
+ },
+ "cut_vs_words": {
+  "cut_within_0.12s_of_a_word_start": {
+   "jar": 0.76,
+   "japan": 0.79,
+   "cashier": 0.83,
+   "tickets": 0.76,
+   "memory": 0.7,
+   "random_cut_times": {
+    "jar": 0.71,
+    "japan": 0.72,
+    "cashier": 0.69,
+    "tickets": 0.75,
+    "memory": 0.76
+   }
+  },
+  "reading": "at ~220 wpm there is a word start every 0.27 s so 'snapped to a word' is NOT a distinguishing property (random times score 69-76 %). Snap to words anyway (a cut inside a word looks wrong), but do not claim it as a measured grammar.",
+  "cut_within_0.25s_of_a_sentence_start": {
+   "jar": 0.42,
+   "japan": 0.26,
+   "cashier": 0.13,
+   "tickets": 0.24,
+   "memory": 0.12,
+   "random": {
+    "jar": 0.17,
+    "japan": 0.13,
+    "cashier": 0.08,
+    "tickets": 0.12,
+    "memory": 0.09
+   },
+   "ratio_to_chance": "2.4x, 2.0x, 1.6x, 2.0x, 1.3x (mean 1.9x)"
+  },
+  "cut_lands_before_function_word": {
+   "jar": 0.3,
+   "japan": 0.24,
+   "cashier": 0.37,
+   "tickets": 0.24,
+   "memory": 0.22,
+   "all_words": {
+    "jar": 0.34,
+    "japan": 0.32,
+    "cashier": 0.34,
+    "tickets": 0.31,
+    "memory": 0.38
+   },
+   "reading": "mild avoidance (22-37 % vs 31-38 %), weak"
+  },
+  "cuts_inside_pauses": "pauses >0.25 s per video: 13,17,16,7,6; a cut inside: 2,5,3,2,0 (no preference for pauses; a pause is covered by the current shot)",
+  "pacing_of_speech": {
+   "wpm": [
+    218,
+    223,
+    209,
+    222,
+    228
+   ],
+   "first_word_at_s": 0.0,
+   "tail_after_last_word_s": [
+    0.11,
+    0.37,
+    0.37,
+    0.45,
+    0.25
+   ],
+   "note": "VO starts on frame 0 and the picture ends within half a second of the last word: no intro, no outro, no end card"
+  }
+ },
+ "intensity_curve": {
+  "cut_density_by_tenth_pooled_mean_1": [
+   1.34,
+   0.85,
+   1.14,
+   0.97,
+   1.05,
+   0.65,
+   1.06,
+   1.08,
+   1.05,
+   0.8
+  ],
+  "reading": "hook (first 10 %) is the densest; a lull at 50-60 %; otherwise flat within noise (n=5, +-0.3). First cut at 0.13-1.5 s; 3-5 cuts in the first 5 s.",
+  "motion_energy_by_tenth_pooled": [
+   0.99,
+   1.31,
+   1.28,
+   1.2,
+   1.17,
+   0.63,
+   0.66,
+   0.75,
+   1.01,
+   1.0
+  ],
+  "motion_note": "per-video curves are noisy and disagree; only the 50-80 % lull repeats. No ramp towards the end."
+ },
+ "captions": {
+  "on_screen_share": 0.999,
+  "switch_time_vs_word_start_median_s": [
+   0.0,
+   -0.007,
+   0.0,
+   0.007,
+   0.013
+  ],
+  "lead": "none (the pre-round-8 default lead 0.13 s was wrong)",
+  "gaps": "none: a caption is always up until the next replaces it",
+  "words_per_caption": "1-3 words; pixel segmentation over all five (segments with >=1 word start): one word 55-71 % (pooled ~60 %), two 25-38 % (~33 %), three 1-9 % (~6 %); median hold 0.27-0.37 s. Planner output: one 0.55-0.69, two 0.31-0.44, three 0.00-0.01",
+  "grouping_rule": "fast function words ride with their neighbour: 'put a', 'ball in', 'a dragon's', 'the emperor,', 'this ever'; never across , . ! ?",
+  "case": "as transcribed, sentence case with punctuation kept, no all-caps",
+  "colour": "white #FFFFFF in all five; NO emphasis colour, no per-speaker colour",
+  "animation": "none: hard swap, no pop/scale, no fade (checked frame by frame, jar 0-1.3 s)",
+  "font": "rounded heavy geometric grotesque (Montserrat ExtraBold/Black-like; could not fetch it: github fonts repo not reachable in this session); closest installed open face: Inter Black",
+  "size": "text bbox height 50-52 px (incl. outline) at 1080x1920; 'bronze' 248 px wide (fill only); Inter Black matches width at ~72-78 px",
+  "outline": "near-black, ~4-5 px outside, round joins; soft drop shadow",
+  "centre_y": [
+   0.703,
+   0.705,
+   0.705,
+   0.703,
+   0.703
+  ],
+  "x": "centred",
+  "max_width": "<= 452 px for 3 words"
+ },
+ "beats": {
+  "structure": "HOOK (first sentence, 3-5 s: the surprising claim, shown with the most striking object as a macro/medium shot) -> SETUP (to ~25-30 %: the world / the character / the rule, wide establishing shots, one location) -> ESCALATION (to ~80 %: 3-5 steps, each ~6-12 s, each a NEW location or prop, each opens on a wide + dissolve) -> TWIST (~75-85 %: 'In walks the guy from the store', 'and he's gone', 'The next morning the palace was a pile of rubble', 'he sells it anyway') -> PAYOFF / explanation (last 15-20 %, often introduced by 'You see,') -> hard stop on the last word.",
+  "per_video": {
+   "jar": {
+    "hook": "0-5 s bronze ball in a dragon's mouth, 'run!'",
+    "setup": "5-17 s court laughs, the jar",
+    "escalation": "17-45 s nothing happens, banished, balls drop at night, nobody listens",
+    "twist": "45.8 s palace is rubble",
+    "payoff": "48.5-64.8 pendulum explanation (earthquake detector)"
+   },
+   "japan": {
+    "hook": "0-4.4 s impossible to get fired in Japan, 'but companies found something way worse'",
+    "setup": "4.4-16 s the room with no work",
+    "escalation": "16-45 s paradise -> staring -> emails stop -> Friday boss -> 3 years",
+    "twist": "43-49 s 'one Monday he's gone'",
+    "payoff": "49.2-60 s 'You see, Japanese law...'"
+   },
+   "cashier": {
+    "hook": "0-4.4 s scans ticket, lies 'not a winner'",
+    "setup": "4.4-17 s steals the ticket",
+    "escalation": "17-37 s daydream, drives to lottery office, waits",
+    "twist": "37.6 s 'In walks the guy from the store'",
+    "payoff": "43.7-57.7 s 'You see, in real life...'"
+   },
+   "tickets": {
+    "hook": "0-4 s two cards, one wins, 'a way to tell without scratching'",
+    "setup": "4-19 s the guy is fired, buys two cards",
+    "escalation": "19-31 s buys a huge stack, stares",
+    "twist": "31.6-42 s the loners-in-a-row rule",
+    "payoff": "44.8-63 s calls the lottery, 90 % right, game gone"
+   },
+   "memory": {
+    "hook": "0-3.3 s sold his happiest memory",
+    "setup": "3.3-31 s the memory economy, the wall",
+    "escalation": "31-62 s Jerry sells summers/years for his brother",
+    "twist": "66 s brother cured, doesn't know Jerry",
+    "payoff": "72.9-77.8 s one line"
+   }
+  },
+  "estimate_flag": "beat boundaries are read by me from transcripts and contact sheets (est.), not measured"
+ },
+ "shot_grammar": {
+  "size_mix_est": {
+   "wide": 0.3,
+   "medium": 0.3,
+   "close": 0.2,
+   "macro": 0.2
+  },
+  "basis": "hand tally of ~80 shots in jar (0-65 s), memory (0-43 s), japan (0-36 s), tickets (0-37 s) contact sheets; expect +-8 points",
+  "rules": [
+   "each shot illustrates a LITERAL noun/image of the phrase being spoken (memory -> glowing ticket macro; 'rich' -> pool; 'Bahamas 300 times' -> a counter prop; 'the whole court' -> the throne row)",
+   "a new location starts with a wide establishing shot, usually pushing in or pulling out",
+   "hook starts on a macro/medium of the hero object, not a wide",
+   "long shots (4-13 s) are wide/medium with character action in them; macro inserts and reaction close-ups are 0.4-1.9 s",
+   "same size never twice in a row except across a jump cut",
+   "every shot has continuous camera motion; a static frame never lasts"
+  ],
+  "jump_cuts": "same set, same background, camera re-framed or snap-zoomed; used to change a character expression or to punch a word; 12-20 % of edits",
+  "diegetic_inserts": "all text/graphics are objects in the 3D world (calendar flipping FRI 11 -> 18 -> 25, phone 'Inbox (0)', Vault Buster ticket, WINNERS 400,000 counter, HAPPINESS gauge, shop sign). No overlay HUD, lower thirds, progress bar or logo seen in ~120 reviewed frames."
+ },
+ "visual_comedy": {
+  "face_swaps": "characters change expression on word beats, every ~0.25-0.5 s inside a shot (jar 3.2-4.5 s: smirk -> worried -> panic with sweat drops + speed lines, each held 0.2-0.3 s) (est from frame strips)",
+  "reaction_hold": "punchline then a reaction shot of 0.9-1.5 s on the listener's face or crowd (jar: 'run!' -> emperor frown 0.3 s -> court laughing 1.5 s) (est)",
+  "gag_shot_length": "1.2-2.0 s (est)",
+  "smash_cuts": "not seen; hard cuts <= 5 % and not used for punchlines",
+  "holds_on_silence": "none: there is almost no silence (talking 98 % of the time, 6-17 pauses over 0.25 s per minute) so comedy timing is done by the picture changing under continuous speech"
+ },
+ "unit_check": "node teardown/check_planner.mjs (needs esbuild; plans Titanic + each reference transcript over 40 seeds)",
+ "titanic_final_today": {
+  "dur": 63.6,
+  "cuts": 24,
+  "cuts_per_min": 22.641509433962263,
+  "mean": 2.5439999999999996,
+  "median": 2.0330000000000013,
+  "p10": 0.7132000000000005,
+  "p90": 5.032799999999998,
+  "max": 7.765999999999998,
+  "under1": 0.24,
+  "hard": 23
+ }
+}

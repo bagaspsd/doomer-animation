@@ -1,0 +1,11 @@
+== control  10.0s  300 frames @30 (source 60 fps)
+boundaries 4 = {'dissolve': 1, 'cut': 2, 'whiplink': 1}  cuts/10s 4.0  per-10s-window [4]
+shot length s {'mean': 2.0, 'median': 1.3, 'p10': 0.97, 'p90': 3.59, 'min': 0.93, 'max': 4.5}
+dissolve len frames {'median': 3.0, 'mean': 3.0, 'p10': 3.0, 'p90': 3.0, 'hist': {'3': 1}}  ms median 100  sharpness-dip 0.51
+direction continuity {'n_with_motion_both_sides': 2, 'frac_within_45deg': 0.5, 'median_angle_deg': 60.0}  moving frames 0.87  median speed px/f 6.1
+{'n': 4, 'median_off_ms': -3, 'mean_abs_off_ms': 10, 'within_40ms': 1.0, 'within_80ms': 1.0, 'within_120ms': 1.0, 'inside_word_pct': 0.0, 'random_within_40ms': 0.22, 'random_within_80ms': 0.44, 'random_within_120ms': 0.6, 'random_inside_word_pct': 0.38}
+in word gap 0.5 wpm 174
+boundary vs caption {'median_ms': -50, 'within_1f': 0.5, 'within_3f': 1.0, 'random_within_1f': 0.19, 'random_within_3f': 0.42}
+beats 4 fast moves {'n': 0, 'max_speed_px_f': 63.0, 'median_sharp_min': 1.0}
+captions {'n': 18, 'coverage': 1.0, 'dur_s_median': 0.35, 'dur_s_p10_p90': [0.22, 0.94], 'centre_x_median': 540, 'centre_y_frac_median': 0.704, 'text_h_px_median': 56, 'width_px_p10_median_p90': [69, 244, 370], 'pop_width_change_median': 0.0, 'onset_minus_word_onset_ms': {'median': 37, 'p10': -22, 'p90': 60}, 'words_per_caption_mean': 1.61, 'words_per_caption_hist': {'1': 11, '2': 4, '3': 2, '4': 1}}
+audio {'integrated_lufs': -13.5, 'peak_dbfs': -2.5, 'mid_side_db': -30.4, 'short_term_lufs_range': 1.9, 'band_db_rel_total': {'20-120': -9.8, '120-500': -1.7, '500-2k': -11.1, '2k-5k': -12.7, '5k-12k': -10.4}, 'voice_lufs': -13.5, 'bed_lufs': -31.0, 'voice_minus_bed_lu': 17.5, 'bed_source': 'demucs stems', 'hf_burst_db_at_boundaries': {'median': 6.2, 'p90': 11.1, 'frac_over_6db': 0.5}, 'hf_burst_db_random': {'median': 6.3, 'frac_over_6db': 0.51}, 'sfx_events': {'n': 7, 'per_min': 42.0, 'whoosh': 3, 'hit': 2, 'blip': 2, 'times': [2.153, 4.603, 5.823, 7.893, 9.493]}, 'sfx_at_edits': {'edits_with_whoosh_or_hit': 0.75, 'random_times': 0.31, 'window_s': [-0.25, 0.4], 'edits': 4}}

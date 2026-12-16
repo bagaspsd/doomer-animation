@@ -1,0 +1,6 @@
+READY v1 (extract_wojak). Elements in this dir, index.json lists them. Units: char units = sheet px * 2.05.
+Done: head_front, head_34, head_back (cut just under chin, flat bottom = neck stub, anchor "neck"), body_front/34/back (neck-down incl. shoulders, arms attached, grey shorts, bare feet; top cut overlaps head by a few px: draw body first, head on top),
+exp_smirk/angry/shock/worried/sad (head only, cut like head_*; geometry NORMALISED to the 3/4 turnaround head size, see nativeScale in json).
+Layers: skin (#ffffff silhouette), cloth (shorts), accent (colors, named), ink (#111). Draw in array order. Layer "name": skin/shorts/accentN/ink.
+Origin = "neck" anchor. Not yet: arm_L/R, hands, legs, feet, mouth patches, eye parts, PROPORTIONS.md (coming in v2+).
+Rebuild: /home/user/ws/handoff/r9_extract_wojak/files/build_elements.py

@@ -1,0 +1,27 @@
+// {{title}}: wires story/{{id}} (plan, sets, looks, camera, acting) into the template's StoryFilm.
+// Created ONCE by scripts/pipeline/film.mjs and then yours: change the shot staging, add per-frame hooks, swap acting.
+// (Delete this file and run the `film` step again to get a fresh copy.)
+import type { FilmEngine } from '../../types';
+import { StoryFilm } from '../../../template/runtime/story_film';
+import type { ResolvedStory, PlanShot } from '../../../template/runtime/types';
+import resolvedJson from './story.resolved.json';
+import planJson from './plan.json';
+import { LOOKS } from './looks';
+import { SETS } from './sets';
+import { makeRig, kitActing } from './adapters';
+import { acting } from './acting';
+
+const resolved = resolvedJson as unknown as ResolvedStory;
+const shots = (planJson as unknown as { shots: PlanShot[] }).shots;
+
+export const create = async (canvas: HTMLCanvasElement, o: { width: number; height: number; scale: number }): Promise<FilmEngine> =>
+  StoryFilm.create(canvas, o, {
+    resolved,
+    shots,
+    sets: SETS,
+    looks: LOOKS,
+    makeRig,
+    acting: acting ?? kitActing ?? undefined,
+    // onBuilt: (f) => { /* add extra objects to f.scene before the ink pass collects it */ },
+    // onFrame: (f, t, shot) => { /* per-frame hooks: vfx, props that react to the plan */ },
+  });

@@ -1,0 +1,149 @@
+{
+ "id": "tophat",
+ "depth": 52,
+ "palette": {
+  "silk": "#1a1a20",
+  "ribbon": "#3a3a46",
+  "shine": "#55556a"
+ },
+ "layers": [
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "silk",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     -30,
+     4
+    ],
+    [
+     "bandL",
+     0,
+     -10
+    ],
+    [
+     "cx",
+     0,
+     -14
+    ],
+    [
+     "bandR",
+     0,
+     -10
+    ],
+    [
+     "bandR",
+     30,
+     4
+    ],
+    [
+     "cx",
+     0,
+     18
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "silk",
+   "pts": [
+    [
+     "bandL",
+     10,
+     0
+    ],
+    [
+     "bandL",
+     6,
+     -150
+    ],
+    [
+     "bandR",
+     -6,
+     -150
+    ],
+    [
+     "bandR",
+     -10,
+     0
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "silk",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     6,
+     -150
+    ],
+    [
+     "cx",
+     0,
+     -162
+    ],
+    [
+     "bandR",
+     -6,
+     -150
+    ],
+    [
+     "cx",
+     0,
+     -138
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "ribbon",
+   "pts": [
+    [
+     "bandL",
+     10,
+     -4
+    ],
+    [
+     "bandR",
+     -10,
+     -4
+    ],
+    [
+     "bandR",
+     -9,
+     -34
+    ],
+    [
+     "bandL",
+     9,
+     -34
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "line",
+   "color": "#55556a",
+   "lw": 3,
+   "pts": [
+    [
+     "bandL",
+     26,
+     -50
+    ],
+    [
+     "bandL",
+     25,
+     -130
+    ]
+   ]
+  }
+ ]
+}

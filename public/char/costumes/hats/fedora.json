@@ -1,0 +1,118 @@
+{
+ "id": "fedora",
+ "depth": 50,
+ "palette": {
+  "felt": "#727a88",
+  "ribbon": "#8ea2c6"
+ },
+ "layers": [
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "felt",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     -34,
+     10
+    ],
+    [
+     "bandL",
+     0,
+     -4
+    ],
+    [
+     "cx",
+     0,
+     -10
+    ],
+    [
+     "bandR",
+     0,
+     -4
+    ],
+    [
+     "bandR",
+     34,
+     10
+    ],
+    [
+     "cx",
+     0,
+     22
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "felt",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     2,
+     0
+    ],
+    [
+     "bandL",
+     4,
+     -44
+    ],
+    [
+     "top",
+     -40,
+     -64
+    ],
+    [
+     "top",
+     0,
+     -52
+    ],
+    [
+     "top",
+     40,
+     -64
+    ],
+    [
+     "bandR",
+     -4,
+     -44
+    ],
+    [
+     "bandR",
+     -2,
+     0
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "ribbon",
+   "pts": [
+    [
+     "bandL",
+     3,
+     -2
+    ],
+    [
+     "bandR",
+     -3,
+     -2
+    ],
+    [
+     "bandR",
+     -3,
+     -20
+    ],
+    [
+     "bandL",
+     3,
+     -20
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "sailor",
+ "name": "Sailor (striped jersey)",
+ "desc": "striped jersey (breton), trousers, shoes, red neckerchief, wool watch cap",
+ "palette": {
+  "jersey": "#1f2f64",
+  "stripe": "#f2efe6",
+  "trousers": "#232a45",
+  "shoe": "#2a1d14",
+  "scarf": "#c8321f",
+  "wool": "#27355e",
+  "cuff": "#27355e",
+  "gold": "#d9b23c"
+ },
+ "layers": [
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "jersey",
+   "ink": true,
+   "pts": [
+    [
+     "colL",
+     -2,
+     -4
+    ],
+    [
+     "colR",
+     2,
+     -4
+    ],
+    [
+     "neck",
+     0,
+     44
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "z": 26,
+   "fill": "scarf",
+   "curve": "sharp",
+   "pts": [
+    [
+     "colL",
+     0,
+     2
+    ],
+    [
+     "neck",
+     0,
+     14
+    ],
+    [
+     "colR",
+     0,
+     2
+    ],
+    [
+     "colR",
+     -6,
+     30
+    ],
+    [
+     "neck",
+     0,
+     68
+    ],
+    [
+     "colL",
+     6,
+     30
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "z": 27,
+   "views": [
+    "back"
+   ],
+   "fill": "scarf",
+   "pts": [
+    [
+     "colL",
+     0,
+     2
+    ],
+    [
+     "colR",
+     0,
+     2
+    ],
+    [
+     "colR",
+     -8,
+     22
+    ],
+    [
+     "colL",
+     8,
+     22
+    ]
+   ]
+  }
+ ],
+ "hat": {
+  "id": "beanie",
+  "depth": 0
+ },
+ "uniform": {
+  "torso": {
+   "fill": "jersey",
+   "stripe": "stripe"
+  },
+  "upperArm": {
+   "fill": "jersey",
+   "stripe": "stripe"
+  },
+  "foreArm": {
+   "fill": "jersey",
+   "stripe": "stripe"
+  },
+  "leg": {
+   "fill": "trousers"
+  },
+  "foot": {
+   "fill": "shoe"
+  },
+  "period": 22,
+  "thick": 9
+ }
+}

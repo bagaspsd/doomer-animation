@@ -1,0 +1,241 @@
+{
+ "id": "stoker",
+ "name": "Stoker (overalls)",
+ "desc": "grimy long-sleeve undershirt, denim bib overalls with straps + pocket, heavy boots, soot smudges, flat cap",
+ "palette": {
+  "shirt": "#b9b3a6",
+  "denim": "#3f5f8f",
+  "denim2": "#35527e",
+  "trousers": "#3f5f8f",
+  "shoe": "#1a1410",
+  "soot": "#2a2724",
+  "gold": "#c9a74a",
+  "capMain": "#6b5d4e",
+  "capAlt": "#52463a"
+ },
+ "layers": [
+  {
+   "id": "bib",
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "fill": "denim",
+   "pts": [
+    [
+     "chestL",
+     36,
+     42
+    ],
+    [
+     "chestR",
+     -36,
+     42
+    ],
+    [
+     "waistR",
+     4,
+     20
+    ],
+    [
+     "hemR",
+     8,
+     24
+    ],
+    [
+     "crotch",
+     40,
+     40
+    ],
+    [
+     "crotch",
+     -40,
+     40
+    ],
+    [
+     "hemL",
+     -8,
+     24
+    ],
+    [
+     "waistL",
+     -4,
+     20
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "fill": "denim2",
+   "pts": [
+    [
+     "chest{S}",
+     40,
+     36
+    ],
+    [
+     "chest{S}",
+     62,
+     36
+    ],
+    [
+     "col{S}",
+     32,
+     6
+    ],
+    [
+     "col{S}",
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "back"
+   ],
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "fill": "denim2",
+   "pts": [
+    [
+     "waist{S}",
+     30,
+     -6
+    ],
+    [
+     "waist{S}",
+     52,
+     -6
+    ],
+    [
+     "col{S}",
+     32,
+     6
+    ],
+    [
+     "col{S}",
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "shape": "dots",
+   "part": "torso",
+   "views": [
+    "front",
+    "34"
+   ],
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sym": true,
+   "fill": "gold",
+   "r": 6,
+   "n": 1,
+   "from": [
+    "chest{S}",
+    50,
+    44
+   ],
+   "to": [
+    "chest{S}",
+    50,
+    44
+   ]
+  },
+  {
+   "shape": "poly",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "fill": "denim2",
+   "pts": [
+    [
+     "chestC",
+     -42,
+     70
+    ],
+    [
+     "chestC",
+     42,
+     70
+    ],
+    [
+     "chestC",
+     42,
+     120
+    ],
+    [
+     "chestC",
+     -42,
+     120
+    ]
+   ]
+  },
+  {
+   "shape": "line",
+   "part": "torso",
+   "views": [
+    "front"
+   ],
+   "pts": [
+    [
+     "chestC",
+     -36,
+     84
+    ],
+    [
+     "chestC",
+     36,
+     84
+    ]
+   ]
+  }
+ ],
+ "hat": {
+  "id": "flatcap",
+  "depth": 0
+ },
+ "uniform": {
+  "torso": {
+   "fill": "shirt"
+  },
+  "upperArm": {
+   "fill": "shirt"
+  },
+  "foreArm": {
+   "fill": "shirt"
+  },
+  "leg": {
+   "fill": "trousers"
+  },
+  "foot": {
+   "fill": "shoe"
+  },
+  "period": 22,
+  "thick": 9,
+  "hemDrop": 0,
+  "hem": "none"
+ }
+}

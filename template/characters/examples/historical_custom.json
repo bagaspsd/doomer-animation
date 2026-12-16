@@ -1,0 +1,3 @@
+{ "id": "admiral", "name": "A Victorian admiral, built from slots", "kind": "npc", "role": "support", "height": 1.8,
+  "costume": { "base": "officer", "topColor": "#1a2250" },
+  "historical": { "hat": "bicorn", "beard": "mutton_chops", "medals": ["star", "ribbon"], "colors": { "hat": "#15192e" } } }

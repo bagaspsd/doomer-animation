@@ -1,0 +1,80 @@
+{
+ "id": "beanie",
+ "depth": 58,
+ "palette": {
+  "wool": "#27355e",
+  "cuff": "#34457a"
+ },
+ "layers": [
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "wool",
+   "curve": "smooth",
+   "pts": [
+    [
+     "bandL",
+     -6,
+     8
+    ],
+    [
+     "bandL",
+     -12,
+     -26
+    ],
+    [
+     "top",
+     -48,
+     -42
+    ],
+    [
+     "top",
+     0,
+     -54
+    ],
+    [
+     "top",
+     48,
+     -42
+    ],
+    [
+     "bandR",
+     12,
+     -26
+    ],
+    [
+     "bandR",
+     6,
+     8
+    ]
+   ]
+  },
+  {
+   "part": "hat",
+   "shape": "poly",
+   "fill": "cuff",
+   "pts": [
+    [
+     "bandL",
+     -9,
+     -10
+    ],
+    [
+     "bandR",
+     9,
+     -10
+    ],
+    [
+     "bandR",
+     8,
+     26
+    ],
+    [
+     "bandL",
+     -8,
+     26
+    ]
+   ]
+  }
+ ]
+}
