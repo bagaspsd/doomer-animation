@@ -10,3 +10,5 @@ teardown/ref2/
 teardown/ref3/
 teardown/ref_thumbs/
 teardown/v1/
+node_modules
+public/ww1/voice.mp3
