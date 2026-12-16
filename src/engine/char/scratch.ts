@@ -5,8 +5,8 @@
 import type { Kind, Vec } from './char_types';
 import { FIGURE_UNITS } from './body';
 
-const INK = '#111';
-const PAD = 4.4; // outline thickness (units)
+export const INK = '#111';
+export const PAD = 4.4; // outline thickness (units)
 type V = [number, number];
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -45,6 +45,9 @@ interface Outfit {
   torso?: string; stripe?: string; sleeve?: string; sleeveStripe?: string; bands?: { t: number; w: number; color: string }[]; trousers?: string; shoe?: string; hemY?: number; hem?: 'jacket' | 'shirt' | 'tails' | 'long' | 'robe';
   hat?: string; hatColors?: Record<string, string>;
   detail?: string; palette?: Record<string, string>; pin?: string; epaulette?: string; under?: string; grime?: boolean;
+  ext?: string;   // key into EXT_RIGS (extension hooks, e.g. src/engine/char/ww1_ext.ts)
+  glove?: string; // hand colour override (white gloves, leather gauntlets)
+  build?: number; // torso width factor (thin build < 1)
 }
 export const OUTFITS: Record<string, Outfit> = {
   bare: {},
@@ -60,9 +63,35 @@ export const OUTFITS: Record<string, Outfit> = {
 export const NPC34 = { armK: [14, 31, 27, 22, 19] as number[], weld: 44, hipK: 0.9, shTop: 0.58, shSpan: 90, armKn: 0.92, armKf: 0.85, headDx: -6, footX: 1, footY: 1, footQ: 0.78, shift: 6, capX: 14, capY: 4, tw: 0.91 };
 const outfitOf = (id?: string): Outfit => OUTFITS[id ?? 'bare'] ?? OUTFITS.bare;
 
+// ------------------------------------------------------------------------------------------------ extension hooks (additive; used by src/engine/char/ww1_ext.ts, nothing else changes when EXT_RIGS is empty)
+export interface ExtRig {
+  /** garment detail inside the torso clip (replaces the built-in `details` for this outfit) */
+  detail?: (c: CanvasRenderingContext2D, x: { P: Prof; O: Outfit; tw: number; shift: number; hemY: number; view: number }) => void;
+  /** hat in the head frame (same frame as drawHat) */
+  hat?: (c: CanvasRenderingContext2D, x: { O: Outfit; st: HeadSt; kind: Kind; lift: number; rot: number }) => void;
+  /** face furniture after the head (moustache, goggles ...), head frame, before the hat */
+  face?: (c: CanvasRenderingContext2D, x: { st: HeadSt; kind: Kind; hv: number; O: Outfit }) => void;
+  /** drawn after the torso and before the arms (steering wheel) in the upper-body frame */
+  preArms?: (c: CanvasRenderingContext2D, x: { P: Prof; O: Outfit; view: number; pose: any }) => void;
+  /** drawn right after each hand+forearm (watch, gauntlet cuff, pistol); origin = wrist, rotated so the hand points along +y */
+  hand?: (c: CanvasRenderingContext2D, x: { side: -1 | 1; view: number; gest: string; O: Outfit; pose: any; kind: Kind }) => void;
+  /** neckwear drawn after the head in the upper-body frame (collars, hood rings), like captainCollar */
+  neckwear?: (c: CanvasRenderingContext2D, x: { P: Prof; O: Outfit; tw: number; shift: number; view: number; st: HeadSt; pose: any }) => void;
+}
+export const EXT_RIGS: Record<string, ExtRig> = {};
+/** the pose being drawn (hooks read pose.ww1 ...) and values the hooks report back (canvas px of anchors, 1024 frame, y down) */
+export const EXT_STATE: { pose: any; base: DOMMatrix | null; out: Record<string, [number, number]> } = { pose: null, base: null, out: {} };
+const extOf = (O: Outfit): ExtRig | undefined => (O.ext ? EXT_RIGS[O.ext] : undefined);
+/** canvas px (1024 frame, y down) of the current transform's origin + (x, y) */
+export function extCanvasPt(c: CanvasRenderingContext2D, x = 0, y = 0): [number, number] {
+  const m = c.getTransform(), b = EXT_STATE.base ?? new DOMMatrix();
+  const p = b.inverse().transformPoint(m.transformPoint(new DOMPoint(x, y)));
+  return [p.x + 512, p.y + 1000];
+}
+
 // ------------------------------------------------------------------------------------------------ primitives
 /** dense samples along a Catmull-Rom-ish polyline */
-function samples(pts: V[], n = 26): V[] {
+export function samples(pts: V[], n = 26): V[] {
   const out: V[] = [];
   const P = (i: number) => pts[clamp(i, 0, pts.length - 1)];
   const segs = pts.length - 1;
@@ -108,12 +137,12 @@ function bandsOn(c: CanvasRenderingContext2D, shape: Path2D, pts: V[], bands: { 
   c.restore();
 }
 /** filled shape with a crisp outline: ink drawn first, fill on top => visible weight = vis (default PAD, i.e. the same as limb()); explicit lw is kept as the visible weight */
-function blob(c: CanvasRenderingContext2D, path: Path2D, fill: string, lw = PAD * 2) {
+export function blob(c: CanvasRenderingContext2D, path: Path2D, fill: string, lw = PAD * 2) {
   const vis = lw === PAD * 2 ? PAD : lw;
   c.lineWidth = vis * 2; c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = INK; c.stroke(path); c.fillStyle = fill; c.fill(path);
 }
-const ptsPath = (pts: V[], close = true) => { const p = new Path2D(); pts.forEach((q, i) => (i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]))); if (close) p.closePath(); return p; };
-function stroke(c: CanvasRenderingContext2D, d: Path2D | string, lw = 3, col = INK, cap: CanvasLineCap = 'round') { c.lineWidth = lw; c.strokeStyle = col; c.lineCap = cap; c.lineJoin = 'round'; c.stroke(typeof d === 'string' ? new Path2D(d) : d); }
+export const ptsPath = (pts: V[], close = true) => { const p = new Path2D(); pts.forEach((q, i) => (i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]))); if (close) p.closePath(); return p; };
+export function stroke(c: CanvasRenderingContext2D, d: Path2D | string, lw = 3, col = INK, cap: CanvasLineCap = 'round') { c.lineWidth = lw; c.strokeStyle = col; c.lineCap = cap; c.lineJoin = 'round'; c.stroke(typeof d === 'string' ? new Path2D(d) : d); }
 
 // ---- union drawing: several parts share ONE outline (all ink first, then all fills) so overlapping parts never leave a seam line between them
 type Stamp = [number, number, number];
@@ -131,7 +160,7 @@ function drawParts(c: CanvasRenderingContext2D, parts: UPart[], pad = PAD) {
   }
 }
 /** closed (or open) Catmull-Rom spline through pts as a Path2D */
-function smoothPath(pts: V[], closed = true, tension = 1): Path2D {
+export function smoothPath(pts: V[], closed = true, tension = 1): Path2D {
   const p = new Path2D(), n = pts.length, P = (i: number) => (closed ? pts[((i % n) + n) % n] : pts[clamp(i, 0, n - 1)]);
   p.moveTo(pts[0][0], pts[0][1]);
   const segs = closed ? n : n - 1;
@@ -1348,6 +1377,7 @@ function captainCap(c: CanvasRenderingContext2D, yaw: number, hw: number, wj = f
 }
 
 function drawHat(c: CanvasRenderingContext2D, o: Outfit, st: HeadSt, kind: Kind, lift: number, rot: number) {
+  { const rg = extOf(o); if (rg?.hat) { rg.hat(c, { O: o, st, kind, lift, rot }); return; } }
   if (!o.hat) return;
   if ((HAT_IDS as readonly string[]).includes(o.hat)) { histHat(c, o.hat, o.hatColors ?? {}, kind, st.yaw === 1 ? 1 : 0, HAT_SEAT[o.hat] ?? -206, lift, rot, st.yaw === 2); return; }
   const yaw = st.yaw, top = kind === 'npc' ? -268 : -258, sh = yaw === 1 ? 20 : 0, hw = kind === 'npc' ? 95 : 83;
@@ -1399,14 +1429,14 @@ export const HAT_IDS = ['bicorn', 'top', 'bowler', 'fedora', 'flat', 'peaked', '
 export const GLASSES_IDS = ['round', 'square', 'monocle', 'pince'] as const;
 
 /** ink-first union: every ring first, then every fill => one seamless outlined silhouette */
-function union(c: CanvasRenderingContext2D, parts: { circles?: [number, number, number][]; path?: Path2D }[], fill: string, pad = PAD) {
+export function union(c: CanvasRenderingContext2D, parts: { circles?: [number, number, number][]; path?: Path2D }[], fill: string, pad = PAD) {
   c.fillStyle = INK; c.strokeStyle = INK; c.lineJoin = 'round'; c.lineWidth = pad * 2;
   for (const q of parts) { q.circles?.forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r + pad, 0, Math.PI * 2); c.fill(); }); if (q.path) { c.stroke(q.path); } }
   c.fillStyle = fill;
   for (const q of parts) { q.circles?.forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }); if (q.path) c.fill(q.path); }
 }
 /** several tapered capsules sharing one outline */
-function multiLimb(c: CanvasRenderingContext2D, ls: { pts: V[]; r: number[] }[], fill: string, pad = PAD * 0.8) {
+export function multiLimb(c: CanvasRenderingContext2D, ls: { pts: V[]; r: number[] }[], fill: string, pad = PAD * 0.8) {
   const cs: [number, number, number][] = [];
   for (const l of ls) { const sp = samples(l.pts, 22); sp.forEach((p, i) => { const t = i / (sp.length - 1), u = t * (l.r.length - 1), k = Math.min(Math.floor(u), l.r.length - 2); cs.push([p[0], p[1], lerp(l.r[k], l.r[k + 1], u - k)]); }); }
   union(c, [{ circles: cs }], fill, pad);
@@ -1573,7 +1603,7 @@ function brimmed(c: CanvasRenderingContext2D, o: { cx: number; hw: number; fwd: 
   c.save(); c.clip(o.crown); c.fillStyle = o.bandCol; c.fillRect(o.cx - 400, o.band[0], 800, o.band[1] - o.band[0]); stroke(c, `M${o.cx - 300} ${o.band[0]} H${o.cx + 300}`, 2.4, 'rgba(0,0,0,0.5)'); c.restore();
   stroke(c, o.crown, PAD * 2);
 }
-function histHat(c: CanvasRenderingContext2D, id: string, pal: Record<string, string>, kind: Kind, v: number, y0: number, lift: number, rot: number, back = false) {
+export function histHat(c: CanvasRenderingContext2D, id: string, pal: Record<string, string>, kind: Kind, v: number, y0: number, lift: number, rot: number, back = false) {
   const [l, r] = edgeAt(kind, v, y0), cx = (l + r) / 2 + (v ? 5 : 0), hw = (r - l) / 2, fwd = v ? 14 : 0;
   c.save(); c.translate(0, y0 - lift); c.rotate(rot);
   if (id === 'top') {
@@ -2030,8 +2060,9 @@ export function drawScratch(c: CanvasRenderingContext2D, kind: Kind, outfitId: s
   const HP = { ...(H?.palette ?? {}), ...(H?.colors ?? {}) };
     const O: Outfit = H ? { ...(H.garment || H.uniform || H.robe ? histOutfit(H) : outfitOf(outfitId === undefined || outfitId.startsWith('hist_') ? undefined : outfitId)), hat: H.hat, hatColors: HP } : outfitOf(outfitId);
   const Q = q34(kind, O);
-  const tw = body.view === 1 ? Q.tw : 1, shift = body.view === 1 ? Q.tsh : 0;
+  const tw = (body.view === 1 ? Q.tw : 1) * (O.build ?? 1), shift = body.view === 1 ? Q.tsh : 0;
   c.save(); c.clearRect(0, 0, 1024, 1024);
+  EXT_STATE.base = c.getTransform(); EXT_STATE.out = {};
   c.translate(512 + o2.dx, 1000 + o2.dy);
   { const k = (o2.figScale ?? 1) * FIGURE_UNITS[kind] / 900; if (k !== 1) c.scale(k, k); } // the engine's figure units (wojak 943, npc 703) x spec.figScale => the 900u figure drawn here
   if (body.rot) { c.translate(0, P.hipY); c.rotate(body.rot); c.translate(0, -P.hipY); }
@@ -2102,13 +2133,14 @@ export function drawScratch(c: CanvasRenderingContext2D, kind: Kind, outfitId: s
   };
   const drawArm = (A: Arm, side: -1 | 1, welded: boolean) => {
     const sp = armSpine(A, side);
+    const extHand = (wr: V, ang: number, sd: -1 | 1, gst: string) => { const hk = extOf(O)?.hand; if (!hk) return; c.save(); c.translate(wr[0], wr[1]); c.rotate(-ang); hk(c, { side: sd, view: body.view, gest: gst, O, pose: EXT_STATE.pose, kind }); c.restore(); };
     const raised = O.detail === 'captain' && A.wr[1] < A.sh[1] + 40, armRad = raised ? ((t: number) => rOf([10, 20.5, P.armR[1] + 0.5, P.armR[2] - 1])(t) + 1.8) : armRad0;
     const jersey = O.detail === 'jersey' || O.detail === 'peacoat';
     const ang = Math.atan2(A.wr[0] - A.el[0], A.wr[1] - A.el[1]), gs = side < 0 ? body.gestL : body.gestR, ho = { view: body.view, wr: P.armR[2] - 1, cuff: sleeve !== skin, npc: kind === 'npc' };
     if (bareArm && !jersey) { // bare arm + hand = one welded outline: all ink first, then all fills
       const lo = { inkClip: welded ? { out: T.path, n: kind === 'npc' ? NPC34.weld : O.torso ? 9 : 54 } : undefined };
-      limb(c, sp, armRad, sleeve, { ...lo, layers: 'ink' }); hand(c, A.wr, ang, side, gs, skin, 1, { ...ho, pass: 'ink' });
-      limb(c, sp, armRad, sleeve, { layers: 'fill' }); hand(c, A.wr, ang, side, gs, skin, 1, { ...ho, pass: 'fill' });
+      limb(c, sp, armRad, sleeve, { ...lo, layers: 'ink' }); hand(c, A.wr, ang, side, gs, O.glove ?? skin, 1, { ...ho, pass: 'ink' });
+      limb(c, sp, armRad, sleeve, { layers: 'fill' }); hand(c, A.wr, ang, side, gs, O.glove ?? skin, 1, { ...ho, pass: 'fill' }); extHand(A.wr, ang, side, gs);
       if (kind === 'npc' && A.wr[1] > A.sh[1] + 60) { penEdge(c, sp, armRad, shift, true, 0.34, 0.96, 1.5, 6.5, side); penEdge(c, sp, armRad, shift, false, 0.22, 0.97, 0.4, 3.6, side + 2); }
       return;
     }
@@ -2125,7 +2157,7 @@ export function drawScratch(c: CanvasRenderingContext2D, kind: Kind, outfitId: s
     if (kind === 'npc' && A.wr[1] > A.sh[1] + 60) { penEdge(c, sp, armRad, shift, true, 0.34, 0.96, 1.5, 6.5, side); penEdge(c, sp, armRad, shift, false, 0.22, 0.97, 0.4, 3.6, side + 2); }
     if (O.grime) grime(c, f, 3 + side, -300, 300);
     if (O.detail === 'captain') sleeveStripes(c, sp, armRad, f, (O.bands ?? []).length || 3); else if (!jersey) bandsOn(c, f, sp, armBands(A, side));
-    hand(c, A.wr, ang, side, gs, skin, 1, ho);
+    hand(c, A.wr, ang, side, gs, O.glove ?? skin, 1, ho); extHand(A.wr, ang, side, gs);
   };
   const upper = (stage: 'far' | 'torso' | 'arms' | 'head') => {
     c.save(); c.translate(0, P.hipY); c.rotate(body.lean + body.sway * 0.02); c.translate(0, -P.hipY);
@@ -2149,7 +2181,7 @@ export function drawScratch(c: CanvasRenderingContext2D, kind: Kind, outfitId: s
       if (O.detail === 'overalls') overallsLower(c, O, P, tw, shift, body.view);
       if (garmentWojak) { neckColumn(c, P, shift, body.view); if (O.detail === 'captain') { /* collar is drawn with the neckwear, after the head */ } else if (O.detail === 'jersey' || (O.detail === 'overalls' && body.view === 2)) captainCollarBand(c, P, shift, body.view, shadeHex(O.torso ?? '#6f8156', -0.12)); }
     }
-    if (stage === 'arms') { if (kind === 'npc' && body.view === 1) drawArm(AR, 1, true); drawArm(AL, -1, true); if (body.view !== 1) drawArm(AR, 1, true); if (O.detail === 'captain' || O.epaulette) { epaulette(c, AL.sh, -1, tw, O.epaulette); epaulette(c, AR.sh, 1, tw, O.epaulette); } }
+    if (stage === 'arms') { { const pa = extOf(O)?.preArms; if (pa) pa(c, { P, O, view: body.view, pose: EXT_STATE.pose }); } if (kind === 'npc' && body.view === 1) drawArm(AR, 1, true); drawArm(AL, -1, true); if (body.view !== 1) drawArm(AR, 1, true); if (O.detail === 'captain' || O.epaulette) { epaulette(c, AL.sh, -1, tw, O.epaulette); epaulette(c, AR.sh, 1, tw, O.epaulette); } }
     if (stage === 'head') {
       c.save(); c.translate(o2.headOff[0] + shift * 0.5 + (body.view === 1 ? Q.headdx : 0), P.neckY + o2.headOff[1]); c.rotate(o2.tilt);
       { const w3 = kind === 'wojak' ? (head.yaw === 1 ? 0.85 : head.yaw === 2 ? 0.93 : 1) : 1, h3 = kind === 'wojak' ? (head.yaw === 1 ? 0.96 : head.yaw === 2 ? 0.93 : 1) : 1; const nS = kind === 'npc' ? (head.yaw === 0 ? 0.94 : head.yaw === 1 ? 0.97 : 1) : 1; c.scale(P.headS * w3 * nS, P.headS * h3 * (kind === 'npc' && head.yaw !== 2 ? nS : 1)); } // 3/4 + back skulls are authored larger than the front one
@@ -2164,10 +2196,12 @@ export function drawScratch(c: CanvasRenderingContext2D, kind: Kind, outfitId: s
         if (H.hair) histHair(c, H.hair, HP, kind, hv, false);
         if (H.glasses) histGlasses(c, H.glasses, HP, kind, hv);
       } else if (H && kind === 'npc' && head.yaw === 2 && H.hair) histHairBack(c, H.hair, HP);
+      { const rg = extOf(O); if (rg?.face && head.yaw !== 2) rg.face(c, { st: head, kind, hv, O }); }
       drawHat(c, O, head, kind, o2.hatLift, o2.hatRot);
       c.restore();
       // neckwear goes over the head's lower edge so no head fill is ever left on the garment
       if (O.detail === 'captain') captainCollar(c, P, tw, shift, body.view);
+      { const nw = extOf(O)?.neckwear; if (nw) nw(c, { P, O, tw, shift, view: body.view, st: head, pose: EXT_STATE.pose }); }
       if (O.detail === 'jersey' || O.detail === 'peacoat') jerseyNeck(c, O, P, tw, shift, body.view, npcScoop);
       if (garmentWojak && O.detail === 'overalls') { c.save(); c.translate(0, P.shY - 32); c.scale(0.92, 0.55); c.translate(0, -(P.shY - 32)); jerseyNeck(c, { ...O, palette: { scarf: '#9c3a2b' } }, P, tw, shift, body.view, null); c.restore(); } // the stoker's red work kerchief: ties the shirt/neck join together (the head's neck bottom is flat, a kerchief wraps it)
     }
@@ -2345,6 +2379,7 @@ function overallsLower(c: CanvasRenderingContext2D, O: Outfit, P: Prof, tw: numb
 
 function details(c: CanvasRenderingContext2D, O: Outfit, P: Prof, tw: number, shift: number, hemY: number, view: number) {
   const nx = shift, sy = P.shY - 30, ct = P.neckY + 4;
+  { const rg = extOf(O); if (rg?.detail) { rg.detail(c, { P, O, tw, shift, hemY, view }); return; } }
   if (O.detail === 'captain') {
     const back = view === 2, f3 = view === 1;
     const cx = nx + (f3 ? 10 : 0), sw = f3 ? 0.8 : 1, hw = 118 * tw;
@@ -2425,7 +2460,7 @@ function details(c: CanvasRenderingContext2D, O: Outfit, P: Prof, tw: number, sh
 // ================================================================================================ outfit_lookout: jersey / neckerchief / watch cap / peacoat
 const hex2 = (h: string): [number, number, number] => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 /** k<0 darker, k>0 lighter */
-function shadeHex(h: string, k: number): string { const [r, g, b] = hex2(h); const f = (v: number) => Math.round(clamp(k < 0 ? v * (1 + k) : v + (255 - v) * k, 0, 255)); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+export function shadeHex(h: string, k: number): string { const [r, g, b] = hex2(h); const f = (v: number) => Math.round(clamp(k < 0 ? v * (1 + k) : v + (255 - v) * k, 0, 255)); return `rgb(${f(r)},${f(g)},${f(b)})`; }
 const quadAt = (a: number, b: number, c2: number, t: number) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * c2;
 
 interface Frames { p: V[]; T: V[]; s: number[]; L: number }
@@ -2622,6 +2657,7 @@ import type { StumblePose, StumbleSpec } from '../stumbledraw';
 export function drawChar(c: CanvasRenderingContext2D, sp: StumbleSpec, p: StumblePose) {
   const spec = sp as StumbleSpec & { kind?: Kind; costumeRef?: string | { id?: string } };
   const kind: Kind = spec.kind ?? 'wojak';
+  EXT_STATE.pose = p;
   const R = resolvePose(kind, p, {});
   const outfit = typeof spec.costumeRef === 'string' ? spec.costumeRef : spec.costumeRef?.id;
   const v = R.head.view === 'back' ? 2 : R.head.view === '34' ? 1 : 0;
