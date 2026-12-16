@@ -175,7 +175,7 @@ export function buildCut(): Cut {
   // the iceberg that does the damage
   const berg = new THREE.Group();
   // a lump of ice standing on its own flat melt-base (the film puts that base on the table): irregular facets, chipped corners, bevelled edges
-  const iceMat = localCelIceMaterial({ inkPx: 4.2, bevelPx: 7, snow: 0, height: 3, keyDir: new THREE.Vector3(-0.25, 1, -0.7), bounce: '#e9a86a', bias: -0.11, inkCol: '#1d1a42' });
+  const iceMat = localCelIceMaterial({ inkPx: 4.2, bevelPx: 7, snow: 0, height: 3, keyDir: new THREE.Vector3(-0.25, 1, -0.7), bounce: '#e9a86a', bias: -0.21, inkCol: '#1d1a42' });
   const bm = new THREE.Mesh(crystalCluster([
     { seed: 8, size: [2.3, 2.0, 2.4], cuts: 17, up: 0.45, chips: 7, bevels: 8, base: -0.66, sub: { area: 1.1, amp: 0.3 } },
     { seed: 17, size: [1.3, 1.2, 1.3], at: [-1.2, 0.45, 0.9], cuts: 11, up: 0.5, chips: 3, bevels: 3, base: -0.9 },
