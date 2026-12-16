@@ -29,7 +29,7 @@ import { bake, emissive, glow, noInk, picturePlane, rngf, wbox, wcyl, wlathe, ws
 import { makeRealLib, paintMat } from '../../engine/kit/interiors_tex';
 import type { MaterialLib } from '../../engine/kit/interiors_tex';
 import { easeInOutSine } from '../../engine/util';
-import { asMat, keyboardTex, monitorTex, phoneTex, plaqueTex, printTex, pulseTex, royalTex } from './room_art';
+import { asMat, crestTex, keyboardTex, monitorTex, phoneTex, plaqueTex, printTex, pulseTex, royalTex } from './room_art';
 import type { PhoneState, PrintKind, RoyalKind } from './room_art';
 import { buildPortal, portalOpen } from './room_portal';
 import type { Portal, PortalState } from './room_portal';
@@ -43,12 +43,13 @@ export type RoomVariant = 'normal' | 'altered';
 const W = 4.8, D = 4.4, H = 2.7; // x -2.4..2.4, z -2.2..2.2
 const DESK = { x: -0.7, z: -1.84, w: 1.4, d: 0.7, top: 0.75 };
 const GAL = { x: 1.3 }; // the wall of frames on the back wall, centre x
+const PH_LEAN = 0.42, PH = { x: DESK.x - 0.42, z: DESK.z + 0.2, y: DESK.top + 0.075 * Math.cos(PH_LEAN) + 0.012 }; // the phone on its stand
 export const ROOM_ANCHORS = {
   stand: V(0.45, 0, 0.35),
   standOut: V(1.0, 0, -0.1),
   watch: V(0.3, 1.02, 0.5),
   portal: V(1.15, 0.97, -0.85),
-  phone: V(0, 0, 0), // filled by buildRoom (depends on the desk)
+  phone: V(PH.x, PH.y + 0.005, PH.z),
   desk: V(DESK.x, DESK.top, DESK.z),
   chair: V(-0.55, 0, -1.0),
 };
@@ -56,10 +57,10 @@ export const ROOM_ANCHORS = {
 // ------------------------------------------------------------------ camera spots (recommended shots, room coordinates)
 export interface Spot { name: string; pos: [number, number, number]; tgt: [number, number, number]; fov: number; posEnd?: [number, number, number]; tgtEnd?: [number, number, number]; fovEnd?: number; roll?: number; rollEnd?: number; note: string }
 export const ROOM_SPOTS: Record<'wide' | 'desk' | 'watch' | 'phone' | 'portal' | 'wall', Spot> = {
-  wide: { name: 'wide push-in', pos: [0.3, 1.4, 4.7], tgt: [0.2, 1.0, -1.5], fov: 60, posEnd: [0.3, 1.35, 3.9], tgtEnd: [0.2, 1.0, -1.5], fovEnd: 58, note: 'whole room, window + desk + frames; slow push, ~3 s; the Time Traveler stands at anchors.stand' },
+  wide: { name: 'wide push-in', pos: [0.45, 1.85, 5.2], tgt: [0.4, 0.85, -1.5], fov: 62, posEnd: [0.45, 1.7, 4.4], tgtEnd: [0.4, 0.85, -1.5], fovEnd: 60, note: 'whole room, window + desk + frames; slow push, ~3 s; the Time Traveler stands at anchors.stand' },
   desk: { name: 'medium on the desk', pos: [-0.2, 1.3, 0.95], tgt: [-0.7, 0.98, -1.85], fov: 50, posEnd: [-0.35, 1.25, 0.55], tgtEnd: [-0.7, 0.98, -1.85], fovEnd: 48, note: 'monitor, keyboard, lamp, headphones, phone; drift in' },
   watch: { name: 'close on the watch tap', pos: [0.62, 1.18, 1.45], tgt: [0.3, 1.02, 0.5], fov: 40, posEnd: [0.55, 1.15, 1.25], tgtEnd: [0.3, 1.02, 0.5], fovEnd: 38, note: 'wrist at anchors.watch; the portal (anchors.portal) glows in the background and spills light on the wall' },
-  phone: { name: 'close on the phone', pos: [-0.64, 1.0, -1.22], tgt: [-0.99, 0.86, -1.74], fov: 34, posEnd: [-0.7, 0.99, -1.3], tgtEnd: [-0.99, 0.86, -1.74], fovEnd: 32, note: 'phone screen (No GPS signal) fills the frame; rack focus from the foreground edge to the screen' },
+  phone: { name: 'close on the phone', pos: [PH.x + 0.2, PH.y + 0.26, PH.z + 0.62], tgt: [PH.x, PH.y + 0.0, PH.z], fov: 28, posEnd: [PH.x + 0.1, PH.y + 0.22, PH.z + 0.5], tgtEnd: [PH.x, PH.y + 0.0, PH.z], fovEnd: 25, note: 'phone screen (No GPS signal) fills the frame; rack focus from the foreground edge to the screen' },
   portal: { name: 'portal wide', pos: [-0.2, 1.4, 3.3], tgt: [1.0, 1.0, -0.8], fov: 66, posEnd: [0.1, 1.35, 2.8], tgtEnd: [1.1, 1.0, -0.8], fovEnd: 62, note: 'the ring opens beside the Time Traveler; the light pulse washes the rug and the gallery wall' },
   wall: { name: 'crane to the wall of portraits', pos: [0.9, 1.1, 2.3], tgt: [1.4, 1.35, -2.0], fov: 56, posEnd: [1.15, 1.5, 1.8], tgtEnd: [1.4, 1.5, -2.0], fovEnd: 52, note: 'gilded royal portraits on the back wall (altered variant), a crane rise' },
 };
@@ -71,7 +72,7 @@ export function shotCamera(name: keyof typeof ROOM_SPOTS, u: number) {
 }
 
 // ------------------------------------------------------------------ mood (warm window key, cool violet fill)
-const MOOD_NORMAL: Mood = { name: 'room2026', hemiSky: '#98a6e0', hemiGround: '#6a4a64', hemi: 0.95, keyColor: '#ffb66e', key: 2.5, keyDir: V(0.28, 0.38, -1).normalize(), fog: '#6a6490', fogD: 0.003, clear: '#2a2450', ink: 0.78, bloom: 0.3, bloomThr: 1.05, grade: { exposure: 0.92, sat: 1.12, contrast: 1.1, lift: 0.05, liftTint: [0.85, 0.75, 1.2] }, tint: [1.0, 0.96, 0.98] };
+const MOOD_NORMAL: Mood = { name: 'room2026', hemiSky: '#98a6e0', hemiGround: '#9a8070', hemi: 0.95, keyColor: '#ffb66e', key: 2.5, keyDir: V(0.28, 0.38, -1).normalize(), fog: '#6a6490', fogD: 0.003, clear: '#2a2450', ink: 0.78, bloom: 0.3, bloomThr: 1.05, grade: { exposure: 0.92, sat: 1.12, contrast: 1.1, lift: 0.05, liftTint: [0.85, 0.75, 1.2] }, tint: [1.0, 0.96, 0.98] };
 const MOOD_ALTERED: Mood = { ...MOOD_NORMAL, name: 'room2026-altered', keyColor: '#ffc27a', hemiSky: '#9a90dc', grade: { ...MOOD_NORMAL.grade, sat: 1.15 }, tint: [1.03, 0.97, 0.95] };
 export function applyRoomLight(rig: InteriorRig, set: RoomSet, keyScale = 1) {
   rig.apply(set.mood, V(0, 1.0, 0), 5.2, keyScale);
@@ -103,11 +104,12 @@ function modernFrame(w: number, h: number, tex: THREE.Texture, color: string, ma
   g.userData.w = w + 2 * b; g.userData.h = h + 2 * b;
   return g;
 }
-const GILT = { hi: '#f2d27a', mid: '#d6aa48', lo: '#9a6f26' };
+const GILT = { hi: '#f7e6a4', mid: '#e6c36a', lo: '#b8903e' };
 const GBORDER = 0.04 + 0.022 + 0.014; // total moulding width of a gilded frame
 function giltFrame(w: number, h: number, tex: THREE.Texture, label: string, crest = false) {
   const g = new THREE.Group();
-  const hi = P(GILT.hi, 0.38, 0.18), mid = P(GILT.mid, 0.42, 0.18), lo = P(GILT.lo, 0.5, 0.12);
+  const gp = (c: string, e: string) => paintMat(c, { rough: 0.4, metal: 0.15, emissive: e, ei: 0.5 });
+  const hi = gp(GILT.hi, '#6a5018'), mid = gp(GILT.mid, '#5a4012'), lo = gp(GILT.lo, '#3a2808');
   const r1 = 0.04, r2 = 0.022, r3 = 0.014; // outer rail, step, inner lip
   const tw = w + 2 * (r2 + r3), th = h + 2 * (r2 + r3); // opening of the rail
   const strip = (ww: number, hh: number, bw: number, dp: number, mat: THREE.Material, z: number) => {
@@ -117,26 +119,24 @@ function giltFrame(w: number, h: number, tex: THREE.Texture, label: string, cres
     wbox(bw, hh - 2 * bw, dp, mat, -ww / 2 + bw / 2, cy, z, g); wbox(bw, hh - 2 * bw, dp, mat, ww / 2 - bw / 2, cy, z, g);
   };
   const OW = tw + 2 * r1, OH = th + 2 * r1;
-  strip(OW, OH, r1, 0.045, hi, 0.0225);
-  strip(OW - 2 * r1 + 0.01, OH - 2 * r1 + 0.01, r2, 0.034, mid, 0.017);
-  strip(OW - 2 * (r1 + r2) + 0.016, OH - 2 * (r1 + r2) + 0.016, r3, 0.024, lo, 0.012);
-  // beading along the rail's centre line + corner rosettes
-  const bead = P(GILT.hi, 0.4, 0.3);
-  const nb = (len: number) => Math.max(3, Math.floor(len / 0.034));
-  for (let i = 0; i < nb(OW - 2 * r1); i++) { const x = -(OW - 2 * r1) / 2 + ((i + 0.5) / nb(OW - 2 * r1)) * (OW - 2 * r1); wsph(0.0075, bead, x, r1 / 2, 0.046, g, noCast, 6, 4); wsph(0.0075, bead, x, OH - r1 / 2, 0.046, g, noCast, 6, 4); }
-  for (let i = 0; i < nb(OH - 2 * r1); i++) { const y = r1 + ((i + 0.5) / nb(OH - 2 * r1)) * (OH - 2 * r1); wsph(0.0075, bead, -OW / 2 + r1 / 2, y, 0.046, g, noCast, 6, 4); wsph(0.0075, bead, OW / 2 - r1 / 2, y, 0.046, g, noCast, 6, 4); }
-  for (const sx of [-1, 1]) for (const sy of [0, 1]) { wbox(r1 * 1.3, r1 * 1.3, 0.052, mid, sx * (OW / 2 - r1 * 0.65), sy ? OH - r1 * 0.65 : r1 * 0.65, 0.026, g); wsph(r1 * 0.34, hi, sx * (OW / 2 - r1 * 0.65), sy ? OH - r1 * 0.65 : r1 * 0.65, 0.054, g, noCast, 10, 8); }
+  strip(OW, OH, r1, 0.03, hi, 0.015);
+  strip(OW - 2 * r1 + 0.01, OH - 2 * r1 + 0.01, r2, 0.022, mid, 0.011);
+  strip(OW - 2 * (r1 + r2) + 0.016, OH - 2 * (r1 + r2) + 0.016, r3, 0.014, lo, 0.007);
+  // a raised ridge along the rail's centre line (one clean silhouette; tiny beads made the ink pass draw crosses)
+  wbox(OW - 2 * r1, 0.008, 0.036, mid, 0, r1 / 2, 0.018, g, noCast); wbox(OW - 2 * r1, 0.008, 0.036, mid, 0, OH - r1 / 2, 0.018, g, noCast);
+  wbox(0.008, OH - 2 * r1, 0.036, mid, -OW / 2 + r1 / 2, OH / 2, 0.018, g, noCast); wbox(0.008, OH - 2 * r1, 0.036, mid, OW / 2 - r1 / 2, OH / 2, 0.018, g, noCast);
+  for (const sx of [-1, 1]) for (const sy of [0, 1]) { wbox(r1 * 1.3, r1 * 1.3, 0.04, hi, sx * (OW / 2 - r1 * 0.65), sy ? OH - r1 * 0.65 : r1 * 0.65, 0.026, g); wsph(r1 * 0.3, mid, sx * (OW / 2 - r1 * 0.65), sy ? OH - r1 * 0.65 : r1 * 0.65, 0.042, g, noCast, 12, 8); }
   if (crest) { // a scallop crest on top
     const c = wcyl(OW * 0.16, OW * 0.16, 0.04, hi, 0, OH + 0.0, 0.025, 20, g); c.rotation.x = Math.PI / 2; c.scale.set(1, 1, 0.5);
     wsph(0.022, hi, 0, OH + 0.075, 0.03, g, noCast, 10, 8);
   }
   // the canvas, recessed
-  const cv = new THREE.Mesh(new THREE.PlaneGeometry(w, h), asMat(tex, { rough: 0.6 }));
-  cv.position.set(0, OH / 2, 0.01); cv.receiveShadow = true; g.add(cv);
+  const cv = new THREE.Mesh(new THREE.PlaneGeometry(w, h), asMat(tex, { rough: 0.6, emissive: 0.3 }));
+  cv.position.set(0, OH / 2, 0.0125); cv.receiveShadow = false; g.add(cv);
   wbox(OW, OH, 0.006, P('#1a1018', 0.9), 0, OH / 2, 0.003, g, noCast);
   // brass nameplate on the bottom rail
   const pl = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.03, 0.012), [P('#b4852c', 0.4, 0.4), P('#b4852c', 0.4, 0.4), P('#b4852c', 0.4, 0.4), P('#b4852c', 0.4, 0.4), asMat(plaqueTex(label), { rough: 0.4 }), P('#b4852c', 0.4, 0.4)]);
-  pl.position.set(0, r1 / 2, 0.05); pl.castShadow = true; g.add(pl);
+  pl.position.set(0, r1 / 2, 0.038); pl.castShadow = true; g.add(pl);
   g.userData.w = OW; g.userData.h = OH + (crest ? 0.09 : 0);
   return g;
 }
@@ -219,7 +219,7 @@ export function buildPhone(state: PhoneState = 'nogps'): Phone {
   const g = new THREE.Group();
   const PW = 0.0745, PH = 0.1535, PT = 0.0078, rr = 0.011;
   const rrect = (w: number, h: number, r: number) => { const s = new THREE.Shape(); const x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(PW, PH, rr), { depth: PT, bevelEnabled: true, bevelSize: 0.0012, bevelThickness: 0.0012, bevelSegments: 2, curveSegments: 10 }), P('#6f6c86', 0.42, 0.3));
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(PW, PH, rr), { depth: PT, bevelEnabled: true, bevelSize: 0.0012, bevelThickness: 0.0012, bevelSegments: 2, curveSegments: 10 }), P('#6f6c86', 0.6, 0.12));
   body.geometry.translate(0, 0, -PT / 2); body.castShadow = body.receiveShadow = true; g.add(body);
   const glassG = new THREE.ShapeGeometry(rrect(PW - 0.0034, PH - 0.0034, rr - 0.0015), 10);
   const glass = new THREE.Mesh(glassG, P('#07070c', 0.2)); glass.position.z = PT / 2 + 0.0014; g.add(glass);
@@ -229,7 +229,7 @@ export function buildPhone(state: PhoneState = 'nogps'): Phone {
   const sp = sg.attributes.position, su = sg.attributes.uv;
   for (let i = 0; i < sp.count; i++) su.setXY(i, sp.getX(i) / SW + 0.5, sp.getY(i) / SH + 0.5);
   const tex = phoneTex(state);
-  const smat = new THREE.MeshStandardMaterial({ map: tex, color: new THREE.Color(0.18, 0.18, 0.18), emissive: new THREE.Color(1, 1, 1), emissiveMap: tex, emissiveIntensity: state === 'nogps' ? 0.82 : 0.9, roughness: 0.3 });
+  const smat = new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color().setScalar(state === 'nogps' ? 0.8 : 0.72) }); // self-lit: a screen is not shaded by the room light
   const screen = new THREE.Mesh(sg, smat); screen.position.z = PT / 2 + 0.0017; noInk(screen); screen.receiveShadow = false; g.add(screen);
   // dynamic island + side buttons + a back lens bump
   const pill = new THREE.Mesh(new THREE.ShapeGeometry(rrect(0.0215, 0.0062, 0.0031), 8), new THREE.MeshBasicMaterial({ color: '#030306' })); pill.position.set(0, SH / 2 - 0.0085, PT / 2 + 0.0019); g.add(pill);
@@ -243,11 +243,11 @@ export function buildPhone(state: PhoneState = 'nogps'): Phone {
   ring.position.set(0, (0.5 - 0.46) * SH, PT / 2 + 0.0026); g.add(ring);
   // screen glow: a faint halo and a small point light that tints the desk
   const halo = glow(state === 'nogps' ? '#9fb4ff' : '#bcd0ff', 0.34, 0.16, 0, 0.01, PT / 2 + 0.01, g);
-  const light = new THREE.PointLight(state === 'nogps' ? '#9ab0ff' : '#cfe0ff', 0.5, 1.1, 2); light.position.set(0, 0.03, 0.09); g.add(light);
+  const light = new THREE.PointLight(state === 'nogps' ? '#9ab0ff' : '#cfe0ff', 0.25, 0.9, 2); light.position.set(0, 0.03, 0.12); g.add(light);
   const setPulse = (t: number) => {
     const k = 0.5 + 0.5 * Math.sin(t * 2.4);
     ring.scale.setScalar(0.04 + 0.014 * k); ringM.opacity = state === 'nogps' ? 0.55 * (1 - k * 0.6) : 0.35;
-    light.intensity = (state === 'nogps' ? 0.45 : 0.55) * (0.9 + 0.1 * Math.sin(t * 1.3));
+    light.intensity = (state === 'nogps' ? 0.25 : 0.3) * (0.9 + 0.1 * Math.sin(t * 1.3));
     (halo.material as THREE.SpriteMaterial).opacity = 0.9 + 0.1 * Math.sin(t * 1.3);
   };
   setPulse(0);
@@ -270,14 +270,16 @@ export interface RoomSet {
 export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: MaterialLib } = {}): RoomSet {
   const seed = o.seed ?? 17;
   const lib0 = o.lib ?? makeRealLib(7);
-  const lib: MaterialLib = { get: (name, opts) => lib0.get(name === 'plaster' || name === 'paint' ? 'plasterClean' : name, opts) }; // clean painted walls: no cracks (stray scribbles under the ink pass)
+  const flatCache = new Map<string, { material: THREE.Material; tile: number }>();
+  // walls / ceiling / trim are ONE flat painted tone (reference: walls = one tone + a soft light gradient); the kit's plaster blotches read as stains under the ink pass
+  const lib: MaterialLib = { get: (name, opts) => { if (name === 'plaster' || name === 'paint') { const k = opts?.tint ?? '#ffffff'; if (!flatCache.has(k)) flatCache.set(k, { material: paintMat(k, { rough: 0.92 }), tile: 1 }); return flatCache.get(k)!; } return lib0.get(name, opts); } };
   const altered = variant === 'altered';
   const room = new Room({
     w: W, d: D, h: H, seed, lightSlots: 5,
-    wall: { mat: 'paint', tint: altered ? '#6c9aa6' : '#6aa3ad', trim: { mat: 'paint', tint: '#f4efe6' }, base: 0.14, crown: 0.07 },
+    wall: { mat: 'paint', tint: altered ? '#7fb6b4' : '#82b8b8', trim: { mat: 'paint', tint: '#f4efe6' }, base: 0.14, crown: 0.07 },
     walls: { front: false },
     floor: { mat: 'pine', tint: '#c99a62' },
-    ceiling: { mat: 'plaster', tint: '#e6dfd2' },
+    ceiling: { mat: 'plaster', tint: '#cfc8dc' },
     openings: [{ wall: 'back', kind: 'window', x: DESK.x, y: 0.98, w: 1.25, h: 1.4, mullV: 1, mullH: 1, frame: { mat: 'paint', tint: '#f6f1e8' }, beyond: 'city', sill: true }],
   }, lib);
   const r = rngf(seed * 31 + 5);
@@ -286,7 +288,7 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
 
   // ---- desk (oak top on black steel legs, LED strip under the edge, felt desk mat)
   const desk = new THREE.Group();
-  const oak = lib.get('pine', { tint: '#e1b074' });
+  const oak = P('#e4b676', 0.7);
   const steel = P('#26232e', 0.5, 0.3);
   wbox(DESK.w, 0.04, DESK.d, oak, 0, DESK.top - 0.02, 0, desk);
   for (const sx of [-1, 1]) { wbox(0.04, 0.71, DESK.d - 0.06, steel, sx * (DESK.w / 2 - 0.06), 0.355, 0, desk); wbox(0.2, 0.025, DESK.d - 0.06, steel, sx * (DESK.w / 2 - 0.16), 0.0125, 0, desk); }
@@ -297,8 +299,7 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
   const mon = new THREE.Group();
   wbox(0.27, 0.012, 0.18, steel, 0, 0.006, 0, mon); wbox(0.045, 0.2, 0.02, steel, 0, 0.11, -0.03, mon);
   wbox(0.74, 0.43, 0.024, P('#17151f', 0.4), 0, 0.37, -0.02, mon);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7 * 600 / 1024), new THREE.MeshStandardMaterial({ map: monitorTex(), color: new THREE.Color(0.15, 0.15, 0.15), emissive: new THREE.Color(1, 1, 1), emissiveIntensity: 0.9, roughness: 0.3 }));
-  (scr.material as THREE.MeshStandardMaterial).emissiveMap = (scr.material as THREE.MeshStandardMaterial).map; noInk(scr);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7 * 600 / 1024), new THREE.MeshBasicMaterial({ map: monitorTex(), color: new THREE.Color().setScalar(0.85) })); noInk(scr);
   scr.position.set(0, 0.37, -0.0068); mon.add(scr);
   mon.position.set(0.0, DESK.top, -0.08); desk.add(mon);
   // keyboard, mouse
@@ -405,22 +406,22 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
     wlathe([[0, 0], [0.13, 0], [0.17, 0.26], [0.185, 0.28], [0.185, 0.31], [0.15, 0.31], [0.14, 0.28]], P('#f1ece0', 0.6), 0, 0, 0, pl, {}, 22);
     wcyl(0.14, 0.14, 0.02, P('#3a2412', 0.9), 0, 0.3, 0, 16, pl, noCast);
     const rg = rngf(41);
-    for (let i = 0; i < 11; i++) {
-      const a = (i / 11) * Math.PI * 2 + rg() * 0.4, tl = 0.25 + rg() * 0.5, lean = 0.18 + rg() * 0.5;
+    for (let i = 0; i < 15; i++) {
+      const a = (i / 15) * Math.PI * 2 + rg() * 0.4, tl = 0.25 + rg() * 0.5, lean = 0.18 + rg() * 0.5;
       const dir = V(Math.cos(a) * Math.sin(lean), Math.cos(lean), Math.sin(a) * Math.sin(lean));
       const base = V(0, 0.31, 0), tip = base.clone().addScaledVector(dir, tl);
       const st = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.008, tl, 6), P('#3f7a4a', 0.7)); st.position.copy(base).addScaledVector(dir, tl / 2); st.quaternion.setFromUnitVectors(V(0, 1, 0), dir); pl.add(st);
-      const lf = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), P(i % 2 ? '#3fae62' : '#58c77a', 0.55)); lf.scale.set(0.085, 0.16, 0.018); lf.position.copy(tip).addScaledVector(dir, 0.1);
+      const lf = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), P(i % 2 ? '#3fae62' : '#58c77a', 0.55)); lf.scale.set(0.06, 0.17, 0.012); lf.position.copy(tip).addScaledVector(dir, 0.1);
       lf.quaternion.setFromUnitVectors(V(0, 1, 0), dir); lf.rotateY(a); lf.rotateX(0.0); lf.castShadow = true; lf.receiveShadow = true; pl.add(lf);
     }
-    room.place(pl, 2.12, -1.7, 0.4, 0, true);
+    room.place(pl, 2.2, -1.6, 0.4, 0, true);
   }
   // ---- the wall of frames (same six slots in both variants)
   const slots: { x: number; y: number; w: number; h: number; big?: boolean }[] = [ // OUTER sizes (frame included), centres on the back wall
     { x: GAL.x, y: 1.45, w: 0.56, h: 0.72, big: true },
     { x: GAL.x - 0.64, y: 1.82, w: 0.32, h: 0.44 }, { x: GAL.x + 0.64, y: 1.82, w: 0.32, h: 0.44 },
     { x: GAL.x - 0.64, y: 1.27, w: 0.3, h: 0.38 }, { x: GAL.x + 0.64, y: 1.27, w: 0.3, h: 0.38 },
-    { x: GAL.x, y: 0.9, w: 0.4, h: 0.24 },
+    { x: GAL.x, y: 0.88, w: 0.46, h: 0.3 },
   ];
   const prints: PrintKind[] = ['arches', 'city', 'synth', 'mountain', 'space', 'beach'];
   const frameCol = ['#1d1a26', '#f3efe6', '#1d1a26', '#c99a62', '#f3efe6', '#1d1a26'];
@@ -430,8 +431,8 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
       const kk = kings[i];
       const pw = s.w - 2 * GBORDER, ph = s.h - 2 * GBORDER - (s.big ? 0.0 : 0); // canvas size
       const px = s.big ? 768 : 512;
-      const tex = royalTex(kk.k, px, Math.round(px * (ph / pw)), 3 + i * 2);
-      const fr = giltFrame(pw, ph, tex, kk.label, !!s.big);
+      const tex = i === 5 ? crestTex(512, Math.round(512 * (ph / pw))) : royalTex(kk.k, px, Math.round(px * (ph / pw)), 3 + i * 2);
+      const fr = giltFrame(pw, ph, tex, i === 5 ? 'ROYAL ARMS' : kk.label, !!s.big);
       room.onWall(fr, 'back', s.x, s.y - s.h / 2, 0);
     } else {
       const tex = printTex(prints[i], 512, Math.round(512 * ((s.h - 0.048) / (s.w - 0.048))), 2 + i);
@@ -460,7 +461,7 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
   // ---- lights (real point lights, 5 slots) and the lamp / window glow halos
   room.light(V(-1.27, 1.1, -1.55), '#ffb25a', 3.6, 3.0); // desk lamp
   room.light(V(-0.75, 1.0, -1.9), '#6fd8ff', 0.9, 2.2); // monitor spill
-  room.light(V(1.2, 1.9, -1.5), '#ffc27a', 1.6, 3.2); // string lights over the frames
+  room.light(V(1.2, 1.55, -1.3), '#ffc27a', 1.1, 2.6); // string lights over the frames
   room.light(V(0.0, 1.5, 1.2), '#aab4ff', 0.9, 5); // cool fill from the open front
   room.light(V(-1.8, 1.4, 0.4), '#ff9a70', 1.0, 3.5); // warm bounce at the bed
   glow('#ffd09a', 0.55, 0.9, -1.0, 1.28, -1.62, room.group); // lamp halo
@@ -468,19 +469,19 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
   // the glowing window: warm sunset spill
   room.animate((t) => { const k = 1 + 0.03 * Math.sin(t * 1.7); for (let i = 0; i < twinkle.length; i++) (twinkle[i].material as THREE.SpriteMaterial).opacity = 0.9 + 0.1 * Math.sin(t * 2.0 + i * 1.7) * k; });
 
+  wbox(W + 0.6, 0.3, 8, room.m(room.spec.floor), 0, -0.15, D / 2 + 0.3 + 4, room.group, noCast); // the floor runs on past the open front
+  { const cm = room.m(room.spec.ceiling as { mat: string; tint?: string }); wbox(W + 0.6, 0.25, 8, cm, 0, H + 0.125, D / 2 + 0.3 + 4, room.group, noCast); } // the open front: the ceiling runs on, so a high wide shot never sees the void
   room.finalize();
   const group = new THREE.Group();
   group.add(room.group);
   // ---- the phone (propped on a stand on the desk, left of the keyboard) and the portal: added after baking so they stay movable
   const phone = buildPhone('nogps');
-  const lean = 0.42;
-  const px = DESK.x - 0.42, pz = DESK.z + 0.2, py = DESK.top + 0.075 * Math.cos(lean) + 0.012;
+  const lean = PH_LEAN, px = PH.x, pz = PH.z, py = PH.y;
   const stand = new THREE.Group();
-  wbox(0.085, 0.012, 0.07, P('#26232e', 0.4, 0.3), 0, 0.006, 0, stand); wbox(0.085, 0.018, 0.012, P('#26232e', 0.4, 0.3), 0, 0.017, 0.032, stand);
+  wbox(0.085, 0.01, 0.07, P('#26232e', 0.6, 0.1), 0, 0.005, 0, stand); wbox(0.085, 0.014, 0.01, P('#26232e', 0.6, 0.1), 0, 0.015, 0.033, stand);
   const rod = wbox(0.06, 0.1, 0.01, P('#26232e', 0.4, 0.3), 0, 0.05, -0.04, stand); rod.rotation.x = -0.9;
   stand.position.set(px, DESK.top, pz + 0.01); group.add(stand);
   phone.group.position.set(px, py - 0.012 + 0.012, pz); phone.group.rotation.x = -lean; group.add(phone.group);
-  ROOM_ANCHORS.phone.set(px, py + 0.005, pz + 0.04);
   const portal = buildPortal({ radius: 0.82, centreY: ROOM_ANCHORS.portal.y });
   portal.group.position.copy(ROOM_ANCHORS.portal); portal.group.rotation.y = -0.4; group.add(portal.group);
   const mood = altered ? MOOD_ALTERED : MOOD_NORMAL;

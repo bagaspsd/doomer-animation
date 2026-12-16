@@ -18,9 +18,9 @@ export interface CarLook {
   brass: boolean;
 }
 export const CAR_LOOKS: Record<'archduke' | 'police' | 'rear', CarLook> = {
-  archduke: { body: '#7a1f2e', fender: '#17151b', seat: '#a8663a', top: '#6a5a46', plate: 'A III 118', brass: true },
-  police: { body: '#23252e', fender: '#121216', seat: '#8a4a2c', top: '#3a3a40', plate: 'A III 105', brass: true },
-  rear: { body: '#2c4469', fender: '#14161c', seat: '#9a5a34', top: '#58503e', plate: 'A III 131', brass: true },
+  archduke: { body: '#5a1624', fender: '#17151b', seat: '#6a3a22', top: '#6a5a46', plate: 'A III 118', brass: true },
+  police: { body: '#23252e', fender: '#121216', seat: '#4a2a1c', top: '#3a3a40', plate: 'A III 105', brass: true },
+  rear: { body: '#2c4469', fender: '#14161c', seat: '#5a3422', top: '#58503e', plate: 'A III 131', brass: true },
 };
 
 export interface CarPose {
@@ -91,7 +91,7 @@ export class Car {
   private wheel(r: number): THREE.Group {
     const P = new Parts();
     P.ao = null;
-    const wood = '#e0b878', tyre = '#1b1a1f';
+    const wood = '#cdb48a', tyre = '#1b1a1f';
     // hub barrel + brass cap + bolts, along x
     P.cyl(0.068, 0.068, 0.17, wood, 'oak', { r: [0, 0, HP] }, 18);
     P.lathe([[0, 0.092], [0.03, 0.092], [0.075, 0.07], [0.082, 0.05], [0.07, 0.0]], '#ffffff', 'brass', { p: [0.085, 0, 0], r: [0, 0, -HP] }, 18);
@@ -109,7 +109,7 @@ export class Car {
       P.rod([side, ca * rin, sa * rin], [side * 0.3, ca * rout, sa * rout], 0.021, wood, 'oak', 6, 0.0135);
     }
     // felloe (wooden rim), steel band and the tyre
-    P.tor(r - 0.092, 0.036, '#c89a5e', 'oak', { r: [0, HP, 0] }, 40, 8);
+    P.tor(r - 0.092, 0.036, '#b89a6e', 'oak', { r: [0, HP, 0] }, 40, 8);
     P.tor(r - 0.058, 0.014, '#ffffff', 'steel', { r: [0, HP, 0] }, 40, 6);
     P.tor(r - 0.05, 0.05, tyre, 'rubber', { r: [0, HP, 0] }, 44, 12);
     // tread ridges: thin rings on the tyre crown

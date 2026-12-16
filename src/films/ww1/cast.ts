@@ -95,7 +95,7 @@ export type Move = 'stand' | 'walk' | 'sit' | 'watch' | 'shot' | 'low';
 export type View = 'front' | 'q34' | 'back';
 export interface PoseOpts {
   t?: number; view?: View; facing?: 1 | -1; face?: string; k?: number; glow?: number; flash?: number; seed?: number; breathe?: boolean; blink?: boolean;
-  wheel?: { x: number; y: number; rx?: number; ry?: number; rot?: number };
+  wheel?: { x: number; y: number; rx?: number; ry?: number; rot?: number }; noWheel?: boolean;
   /** walk phase in cycles (default derived from t at 2.9 steps/s = 1.45 cycles/s) */
   walk?: number;
 }
@@ -119,8 +119,11 @@ export function pose(id: CastId, move: Move, o: PoseOpts = {}): StumblePose {
     case 'sit': {
       p.sit = 1;
       if (id === 'driver') {
-        p.handL = [60, -310]; p.handR = [150, -440]; p.stretch = 0.6; p.gestL = 'grip'; p.gestR = 'grip';
-        if (o.wheel) ww1.wheel = o.wheel;
+        // the wheel is part of the pose: both palms are placed ON the rim (10 and 2 o'clock of the drawn oval), so wheel and hands can never disagree
+        const wh = o.wheel ?? (view === 'front' ? { x: 0, y: -380, rx: 104, ry: 104, rot: 0 } : { x: 150 * facing, y: -395, rx: 38, ry: 98, rot: 0.32 * facing });
+        const rim = (th: number): [number, number] => { const lx = wh.rx! * Math.cos(th), ly = wh.ry! * Math.sin(th), r = wh.rot ?? 0; return [wh.x + lx * Math.cos(r) - ly * Math.sin(r), wh.y + lx * Math.sin(r) + ly * Math.cos(r)]; };
+        p.handL = rim(view === 'front' ? -2.7 : -2.5); p.handR = rim(view === 'front' ? -0.45 : -0.7); p.stretch = 0.6; p.gestL = 'grip'; p.gestR = 'grip';
+        if (o.noWheel) ww1.wheelHidden = true; else ww1.wheel = wh;
       } else p.arms = 'down';
       break;
     }
@@ -132,10 +135,10 @@ export function pose(id: CastId, move: Move, o: PoseOpts = {}): StumblePose {
       break;
     }
     case 'shot': {
+      // forward-extended right arm by plain fk (shoulder rotation 0.18 -> 1.5 rad, forearm straight): no IK elbow flips, pure function of k
       const e = k;
-      p.handR = [lerp(124, 345, e), lerp(-300, -505, e)]; p.stretch = 0.5; p.gestR = 'grip'; p.armL = [0.18, 0.05];
-      if (e > 0.02) ww1.pistol = { flash: o.flash ?? 0 };
-      if (e <= 0.02) { delete p.handR; delete p.gestR; p.armR = [0.18, 0.05]; }
+      p.armR = [lerp(0.18, 1.5, e), lerp(0.05, 0.02, e)]; p.armL = [0.18, 0.05];
+      if (e > 0.02) { ww1.pistol = { flash: o.flash ?? 0 }; p.gestR = 'grip'; }
       break;
     }
   }
@@ -155,3 +158,6 @@ export function watchLight(actor: StumbleActor, glow = 0.35) {
   }
   return { color: new THREE.Color(0x3ff1ff), intensity: 0.5 + 2.2 * clamp01(glow), world };
 }
+
+/** hip height above the sprite's feet origin (m) of the seated poses: place the seated actor at (seat surface height - SEAT_HIP[id]) so the pelvis sits ON the seat; the car door hides the legs */
+export const SEAT_HIP: Record<CastId, number> = { traveler: (330 / 900) * 1.8, franz: (255 / 900) * 1.8, driver: (255 / 900) * 1.8, princip: (255 / 900) * 1.8 };

@@ -65,8 +65,8 @@ export const SARAJEVO_SKY: AtmosphereSpec = {
   sun: { az: -22, el: 37, col: '#fff0c8', size: 0.04, glow: 1.0, rays: 0.5 },
   cloud: { cover: 0.34, scale: 2.1, lit: '#fff8ea', mid: '#ffe8d4', shade: '#a9bde0', high: 0.5, speed: 0.01 },
   haze: { density: 0.0021 },
-  light: { key: '#ffe2ae', keyI: 3.1, hemiSky: '#bcd6f6', hemiGround: '#d9b48a', hemiI: 1.25 },
-  grade: { exposure: 1.0, sat: 1.12, contrast: 1.06, lift: 0.045, warm: 0.012 },
+  light: { key: '#ffe6b8', keyI: 2.7, hemiSky: '#bcd6f6', hemiGround: '#d9b48a', hemiI: 1.3 },
+  grade: { exposure: 0.96, sat: 1.0, contrast: 1.05, lift: 0.05, warm: 0.008 },
 };
 
 // ------------------------------------------------------------------------------------------------ the car timelines
@@ -184,13 +184,13 @@ const cl = (x: number) => Math.max(0, Math.min(1, x));
 export const STREET_CAMS: Record<string, StreetCam> = {
   /** 1 wide establishing crane-rise: starts low on the south pavement, rises over the plane trees while pushing towards the cafe corner */
   establishing: {
-    name: 'establishing crane rise', dur: 5.5, note: 'from the river pavement, rises 1.7 m -> 7.5 m, slight push, sun behind the lens',
-    rig: (u) => { const k = easeInOutSine(cl(u / 5.5)); return lerpCS(cs(V(2.5, 1.7, 15.5), V(13.5, 3.2, -9), 68, 26, 0.18), cs(V(5.5, 7.6, 17.5), V(15.5, 2.6, -9), 54, 28, 0.18), k); },
+    name: 'establishing crane rise', dur: 5.5, note: 'starts over the river at (8, 2.8, 16), rises to y = 10.5 at z = 21, push-in (fov 72 -> 56); sun behind the lens',
+    rig: (u) => { const k = easeInOutSine(cl(u / 5.5)); return lerpCS(cs(V(8, 2.8, 16), V(14.5, 5.0, -10), 72, 28, 0.15), cs(V(8.5, 10.5, 21), V(14.5, 3.4, -12), 56, 34, 0.15), k); },
   },
-  /** 2 tracking pan with the car (stage 'real'): a camera on the south pavement slides east with the car and pans to keep it in frame */
+  /** 2 tracking pan with the car (stage 'real'): from over the parapet on the river side, slides east with the car and pans to hold it */
   trackCar: {
-    name: 'tracking pan with the car', dur: 4.2, note: 'camera on the south pavement at z = 6.8, slides with the car (lag), pans to hold it left of centre; call with the car x',
-    rig: (u, S) => { const c = S.carAt('real', S.trackT0 + u); const lead = c.x + 1.2; return cs(V(c.x - 4.6 - 0.4 * u, 1.35, 6.9), V(lead + 1.5, 1.05, c.z - 0.0), 52, 8.0 + 0.0, 0.3); },
+    name: 'tracking pan with the car', dur: 4.2, note: 'camera over the river parapet at z = 11.8, y = 1.9, slides with the car 3 m behind it (fov 42); the parapet is the foreground; set street.trackT0 = shot start',
+    rig: (u, S) => { const c = S.carAt('real', S.trackT0 + u); const e = S.carAt('real', S.trackT0 + Math.min(u + 0.45, 4.2)); return cs(V(c.x - 3.4 - 0.3 * u, 2.1, 11.8), V(e.x + 0.6, 0.95, c.z - 0.2), 42, 11.2, 0.3); },
   },
   /** 3 medium on the stall: from the west pavement of the side street, low, the stalled car with Princip behind it; slow push */
   stallMedium: {
@@ -302,10 +302,10 @@ export class Street {
     kerb(S.x0 - 0.28, S.x0, -70, -5.28); kerb(S.x1, S.x1 + 0.28, -70, -5.28);
 
     // ---- the houses
-    const WALLS = ['#e7bf78', '#efe0c0', '#e3a688', '#c9d3ae', '#d9b0a2', '#f0d89a', '#b9ccd8', '#e8cfa0'];
+    const WALLS = ['#e6cc98', '#efe3c8', '#e2b49a', '#d2dabd', '#dbbfb2', '#efdcaa', '#c3d2dc', '#e8d6b0'];
     const TRIMS = ['#f6efdd', '#efe6d0', '#e8dcc0', '#f2e9d6'];
     const SHUT = ['#3f6b52', '#7a3b2a', '#2f4f78', '#4d6a46', '#8a5a2e'];
-    const ROOFS = ['#b9572f', '#a24a2c', '#c8683c', '#8e452e'];
+    const ROOFS = ['#bf8465', '#b07656', '#c58f66', '#a16c52'];
     let bi = 0;
     const house = (x: number, z: number, rotY: number, w: number, d: number, floors: number, extra: Partial<BuildingOpts> = {}) => {
       const i = bi++;
@@ -352,9 +352,9 @@ export class Street {
     house(S.x0 - 2, -72, 0, 11, 12, 4, { ground: 'arch', lod: true, sign: undefined });
     const mn = minaret(32); mn.position.set(4, 0, -92); G.add(mn);
     // river side: parapet, trees, lamps, the river, the opposite bank
-    const parapetMat = materials.stone({ base: '#bcb4a4', scale: 0.5 });
-    const par = kitMesh(new THREE.BoxGeometry(180, 1.0, 0.5), parapetMat); par.position.set(0, 0.7, 8.5); par.castShadow = par.receiveShadow = true; G.add(par);
-    const cop = kitMesh(new THREE.BoxGeometry(180, 0.14, 0.7), kerbMat); cop.position.set(0, 1.27, 8.5); cop.castShadow = true; G.add(cop);
+    const parapetMat = materials.stone({ base: '#bcb4a4', scale: 0.2 });
+    const par = kitMesh(new THREE.BoxGeometry(180, 0.7, 0.5), parapetMat); par.position.set(0, 0.55, 8.5); par.castShadow = par.receiveShadow = true; G.add(par);
+    const cop = kitMesh(new THREE.BoxGeometry(180, 0.12, 0.7), kerbMat); cop.position.set(0, 0.96, 8.5); cop.castShadow = true; G.add(cop);
     const wall = kitMesh(new THREE.BoxGeometry(180, 3.7, 0.5), parapetMat); wall.position.set(0, -1.7, 8.6); G.add(wall);
     const river = new THREE.Mesh(new THREE.PlaneGeometry(500, 34), new THREE.MeshStandardMaterial({ color: '#5c8f88', roughness: 0.28, metalness: 0.0, envMapIntensity: 0.9 }));
     river.rotation.x = -HP; river.position.set(0, -3.0, 25.5); G.add(river);
@@ -377,7 +377,7 @@ export class Street {
       for (const sx of [-1, 1]) { const pr = kitMesh(new THREE.BoxGeometry(0.5, 1.0, z1 - z0), parapetMat); pr.position.set(-34 + sx * (bw / 2 - 0.25), 0.8, (z0 + z1) / 2); pr.castShadow = true; G.add(pr); }
     }
     // trees and lamps
-    for (let i = 0; i < 16; i++) { const px = -78 + i * 10.2; if (Math.abs(px + 34) < 5.5) continue; const t = planeTree(i + 3, 6.6 + r() * 1.6); t.position.set(px, 0.16, 6.7); t.rotation.y = r() * 6; G.add(t); }
+    for (let i = 0; i < 16; i++) { const px = -78 + i * 10.2; if (Math.abs(px + 34) < 5.5 || (px > -2 && px < 28)) continue; const t = planeTree(i + 3, 6.6 + r() * 1.6); t.position.set(px, 0.16, 6.7); t.rotation.y = r() * 6; G.add(t); }
     this.lampGlass = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffcf80', emissiveIntensity: 0.55, roughness: 0.3, vertexColors: true });
     const lampP = new Parts(); gasLampParts(lampP, this.lampGlass);
     const lampG = lampP.build();
@@ -539,7 +539,7 @@ export class Street {
     this.cobbles.cull(camera.position, 48);
     // cars: show the ones of the active plan
     for (const c of this.cars) c.group.visible = false;
-    const act = this.plans.filter((p) => (p.kind === 'real' ? t >= p.t0 - 0.05 && t < p.t0 + 40 : t >= p.t0 - 0.05 && t < p.t0 + 14)).sort((a, b) => b.t0 - a.t0)[0];
+    const act = this.plans.filter((p) => (p.kind === 'real' ? t >= p.t0 - 0.05 && t < p.t0 + 40 : t >= p.t0 - 0.05 && t < p.t0 + 8)).sort((a, b) => b.t0 - a.t0)[0];
     this.cur = act ? { kind: act.kind, t0: act.t0 } : null;
     if (act) {
       const slots: CarSlot[] = act.kind === 'real' ? [1] : [0, 1, 2];

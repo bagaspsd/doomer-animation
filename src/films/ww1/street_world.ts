@@ -17,9 +17,9 @@ export class Cobbles {
   readonly group = new THREE.Group();
   readonly chunks: { mesh: THREE.InstancedMesh; c: THREE.Vector3 }[] = [];
   constructor(regions: CobbleRegion[], seed = 5, cell = 0.2, step = 6) {
-    const geo = new THREE.CylinderGeometry(0.42, 0.5, 1, 5, 1, false);
+    const geo = new THREE.CylinderGeometry(0.43, 0.5, 1, 4, 1, false);
     const mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, metalness: 0 });
-    const pal = ['#8f8a86', '#7d7a7c', '#9a9088', '#85808a', '#a39b90', '#6f6b72', '#948d86', '#7b7f88', '#a7968a'].map((c) => new THREE.Color(c));
+    const pal = ['#948f8a', '#85827f', '#9d9690', '#8a8689', '#a39d94', '#77747a', '#979089', '#858a90', '#a59a90'].map((c) => new THREE.Color(c));
     const r = rng(seed * 101 + 9);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), e = new THREE.Euler();
     for (const rg of regions) {
@@ -33,8 +33,8 @@ export class Cobbles {
           for (let x = cx + wA / 2 + off; x < x1 + wA * 0.5; x += wA) {
             if (x - wA / 2 > x1 || z - wB / 2 > z1) continue;
             const c = pal[Math.floor(r() * pal.length)].clone();
-            c.offsetHSL(0, (r() - 0.5) * 0.05, (r() - 0.5) * 0.1);
-            items.push({ x: x + (r() - 0.5) * 0.02, z: z + (r() - 0.5) * 0.02, sx: wA * (0.9 + r() * 0.16), sz: wB * (0.9 + r() * 0.16), ry: (r() - 0.5) * 0.2, h: 0.06 + r() * 0.025, c });
+            c.offsetHSL(0, (r() - 0.5) * 0.03, (r() - 0.5) * 0.09);
+            items.push({ x: x + (r() - 0.5) * 0.02, z: z + (r() - 0.5) * 0.02, sx: wA * (0.9 + r() * 0.16), sz: wB * (0.9 + r() * 0.16), ry: Math.PI / 4 + (r() - 0.5) * 0.28, h: 0.06 + r() * 0.025, c });
           }
         }
         if (!items.length) continue;
@@ -84,23 +84,33 @@ export function gasLampParts(P: Parts, glass: THREE.Material) {
 }
 
 // ------------------------------------------------------------------------------------------------ plane tree
+let barkMat: THREE.MeshStandardMaterial | null = null;
+function bark() {
+  if (barkMat) return barkMat;
+  const tex = canvasTexture(256, 256, (c) => {
+    const rr = rng(5);
+    c.fillStyle = '#a79c86'; c.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 70; i++) { c.fillStyle = ['#d8d0bc', '#8c8068', '#bfb59c', '#6f6a58'][Math.floor(rr() * 4)]; c.beginPath(); c.ellipse(rr() * 256, rr() * 256, 8 + rr() * 26, 6 + rr() * 18, rr() * 3, 0, 7); c.fill(); }
+  }, [1, 3]);
+  barkMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 });
+  return barkMat;
+}
 export function planeTree(seed: number, H = 7.2): THREE.Group {
   const r = rng(seed * 31 + 7);
   const P = new Parts();
   P.ao = null;
-  const trunk = '#bcae96';
+  const trunk = '#ffffff';
   const pts: [number, number, number][] = [[0, 0, 0], [0.05, H * 0.25, 0.02], [-0.04, H * 0.5, 0.0], [0.0, H * 0.62, 0.03]];
-  P.tube(pts, 0.2, trunk, 'paint', { segs: 14, radial: 8 });
-  P.tube([[0, 0, 0], [0.0, 0.35, 0.0]], 0.3, trunk, 'paint', { segs: 3, radial: 8 });
+  P.tube(pts, 0.2, trunk, bark(), { segs: 14, radial: 8 });
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2 + r();
-    P.tube([[0, H * 0.56, 0], [Math.cos(a) * 0.9, H * 0.7, Math.sin(a) * 0.9], [Math.cos(a) * 1.7, H * 0.82 + r() * 0.4, Math.sin(a) * 1.7]], 0.07, trunk, 'paint', { segs: 8, radial: 5 });
+    P.tube([[0, H * 0.56, 0], [Math.cos(a) * 0.9, H * 0.7, Math.sin(a) * 0.9], [Math.cos(a) * 1.7, H * 0.82 + r() * 0.4, Math.sin(a) * 1.7]], 0.07, trunk, bark(), { segs: 8, radial: 5 });
   }
-  const greens = ['#4f8a3a', '#67a046', '#3d7432', '#7fb350'];
-  for (let i = 0; i < 16; i++) {
-    const a = r() * Math.PI * 2, d = 0.3 + r() * 1.7, y = H * 0.74 + r() * 2.2;
-    const rad = 0.85 + r() * 0.7;
-    P.add(new THREE.IcosahedronGeometry(rad, 1), greens[Math.floor(r() * greens.length)], 'paint', { p: [Math.cos(a) * d * 1.1, y, Math.sin(a) * d * 1.1], s: [1, 0.78, 1] });
+  const greens = ['#6f8f3a', '#8aa64a', '#4e6e32', '#9bb455', '#5b7d38', '#7d9a40'];
+  for (let i = 0; i < 56; i++) {
+    const a = r() * Math.PI * 2, d = 0.2 + Math.pow(r(), 0.8) * 2.2, y = H * 0.7 + r() * 2.6 + (1 - d / 2.4) * 0.6;
+    const rad = 0.38 + r() * 0.42;
+    P.add(new THREE.IcosahedronGeometry(rad, 0), greens[Math.floor(r() * greens.length)], 'paint', { p: [Math.cos(a) * d * 1.1, y, Math.sin(a) * d * 1.1], r: [r() * 3, r() * 3, r() * 3], s: [1, 0.8, 1] });
   }
   const g = P.build();
   const G = new THREE.Group();
@@ -209,8 +219,12 @@ const flagTex = (kind: 'habsburg' | 'austria' | 'hungary' | 'bosnia') => canvasT
 export class FlagCloth {
   readonly mesh: THREE.Mesh;
   private geo: THREE.PlaneGeometry;
+  private sv: Float32Array; // the grid coordinates (s along the fly, v down the hoist), kept: the position buffer is overwritten every frame
   constructor(private p0: THREE.Vector3, private hoist: THREE.Vector3, private fly: THREE.Vector3, private L: number, private Wd: number, kind: 'habsburg' | 'austria' | 'hungary' | 'bosnia', private seed: number, private amp = 0.14, private droop = 0.15) {
     this.geo = new THREE.PlaneGeometry(1, 1, 16, 7);
+    const p = this.geo.attributes.position as THREE.BufferAttribute;
+    this.sv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) { this.sv[i * 2] = p.getX(i) + 0.5; this.sv[i * 2 + 1] = 0.5 - p.getY(i); }
     const m = new THREE.MeshStandardMaterial({ map: flagTex(kind), side: THREE.DoubleSide, roughness: 0.9 });
     this.mesh = new THREE.Mesh(this.geo, m);
     this.mesh.userData.normalMaterial = new THREE.MeshNormalMaterial({ side: THREE.DoubleSide });
@@ -223,7 +237,7 @@ export class FlagCloth {
     const n = new THREE.Vector3(), q = new THREE.Vector3();
     const gust = 0.75 + 0.25 * Math.sin(t * 0.7 + this.seed) + 0.1 * Math.sin(t * 1.9 + this.seed * 2.3);
     for (let i = 0; i < pos.count; i++) {
-      const s = pos.getX(i) + 0.5, v = 0.5 - pos.getY(i); // s along the fly 0..1, v down the hoist 0..1
+      const s = this.sv[i * 2], v = this.sv[i * 2 + 1]; // s along the fly 0..1, v down the hoist 0..1
       const ph = s * 5.2 - t * 3.4 - this.seed + v * 0.9;
       const w = this.amp * gust * s * (Math.sin(ph) + 0.35 * Math.sin(ph * 2.1 + 1.0)) * (0.6 + 0.4 * v);
       const sag = this.droop * (1 - gust * 0.5) * s * s * v;
@@ -281,29 +295,33 @@ export class Bunting {
 export function hills(seed = 3): THREE.Group {
   const G = new THREE.Group();
   const r = rng(seed * 13 + 1);
-  const N = 120;
+  const N = 200;
   const pos: number[] = [], col: number[] = [], idx: number[] = [];
-  const rings = [170, 215, 280];
-  const hAt = (a: number, ring: number) => {
-    // a mountain bowl (Sarajevo): high to the north / south / east, a gap west
-    const base = 45 + 30 * Math.sin(a * 2 + 1.3) + 22 * Math.sin(a * 5 + 0.4) + 14 * Math.sin(a * 11);
-    return Math.max(20, base) * (1 + ring * 0.55);
-  };
-  const lower = new THREE.Color('#7e9460'), upper = new THREE.Color('#4b6a45'), top = new THREE.Color('#5d7f56');
+  const nz = (a: number, k: number) => Math.sin(a * 3 + k) * 0.5 + Math.sin(a * 7.3 + k * 2.1) * 0.3 + Math.sin(a * 17.1 + k * 3.7) * 0.2;
+  const hAt = (a: number, ring: number) => (38 + 20 * nz(a, 1.3) + 9 * nz(a * 2, 4)) * (1 + ring * 0.5);
+  // rows from the foot up: dark forest, forest, meadow, scrub, rock
+  const rowF = [-0.04, 0.16, 0.38, 0.62, 0.84, 1.0];
+  const rowC = ['#4f7a52', '#476e4c', '#5f8456', '#6f8f5c', '#7d8f78', '#8e9a8c'].map((c) => new THREE.Color(c));
+  const rings = [230, 300];
+  let vBase = 0;
   rings.forEach((R, ri) => {
-    for (let i = 0; i <= N; i++) {
+    const rows = rowF.length;
+    for (let j = 0; j < rows; j++) for (let i = 0; i <= N; i++) {
       const a = (i / N) * Math.PI * 2;
-      const rr = R * (1 + (r() - 0.5) * 0.06);
-      const h = hAt(a, ri) * (0.9 + 0.2 * r());
-      for (const [dy, f] of [[-6, 0], [h, 1]] as [number, number][]) {
-        pos.push(Math.cos(a) * rr, dy, Math.sin(a) * rr);
-        const c = new THREE.Color().copy(lower).lerp(f ? (ri ? top : upper) : lower, f).offsetHSL((r() - 0.5) * 0.02, 0, (r() - 0.5) * 0.04);
-        c.lerp(new THREE.Color('#b9c8d4'), ri * 0.18);
-        col.push(c.r, c.g, c.b);
-      }
+      const hh = hAt(a, ri) * (rowF[j] < 0 ? 1 : 1) * (0.92 + 0.12 * Math.sin(a * 31 + j * 2));
+      const f = rowF[j];
+      const rr = R * (1 - f * 0.28) * (1 + (r() - 0.5) * 0.03);
+      const y = f < 0 ? -6 : hh * f * (0.96 + r() * 0.08) + (r() - 0.5) * 2.2;
+      pos.push(Math.cos(a) * rr, y, Math.sin(a) * rr);
+      const c = rowC[j].clone().offsetHSL((r() - 0.5) * 0.03, 0, (r() - 0.5) * 0.07 + 0.03 * Math.sin(a * 23 + j));
+      c.lerp(new THREE.Color('#9fb9d0'), 0.16 + ri * 0.25);
+      col.push(c.r, c.g, c.b);
     }
-    const base = ri * (N + 1) * 2;
-    for (let i = 0; i < N; i++) { const a = base + i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    for (let j = 0; j < rows - 1; j++) for (let i = 0; i < N; i++) {
+      const a = vBase + j * (N + 1) + i, b = a + (N + 1);
+      idx.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+    vBase += rows * (N + 1);
   });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -315,20 +333,21 @@ export function hills(seed = 3): THREE.Group {
   G.add(m);
   // scattered white houses with red roofs on the lower slopes
   const hg = new THREE.BoxGeometry(1, 1, 1);
-  const hm = new THREE.MeshStandardMaterial({ color: '#f0e6d0', roughness: 0.9 });
+  const hm = new THREE.MeshStandardMaterial({ color: '#efe4cc', roughness: 0.9 });
   const rg = new THREE.ConeGeometry(0.85, 0.7, 4);
   rg.rotateY(Math.PI / 4);
-  const rm = new THREE.MeshStandardMaterial({ color: '#b5502f', roughness: 0.9 });
-  const nh = 220;
+  const rm = new THREE.MeshStandardMaterial({ color: '#a9553a', roughness: 0.9 });
+  const nh = 260;
   const hi = new THREE.InstancedMesh(hg, hm, nh), ri2 = new THREE.InstancedMesh(rg, rm, nh);
   const mm = new THREE.Matrix4();
   for (let i = 0; i < nh; i++) {
-    const a = r() * Math.PI * 2, rr = 150 + r() * 60;
-    const w = 5 + r() * 5, h = 4 + r() * 4;
-    const hy = hAt(a, 0) * ((rr - 130) / 80) * 0.18 + 2;
+    const a = r() * Math.PI * 2, f = 0.12 + r() * 0.3;
+    const rr = 230 * (1 - f * 0.28) - 1;
+    const w = 6 + r() * 6, h = 5 + r() * 4;
+    const hy = hAt(a, 0) * f * 0.97;
     mm.compose(V(Math.cos(a) * rr, hy + h / 2, Math.sin(a) * rr), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), r() * 3), V(w, h, w * 0.9));
     hi.setMatrixAt(i, mm);
-    mm.compose(V(Math.cos(a) * rr, hy + h + 1.5, Math.sin(a) * rr), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), r() * 3), V(w * 1.15, 3, w * 1.1));
+    mm.compose(V(Math.cos(a) * rr, hy + h + 1.7, Math.sin(a) * rr), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), r() * 3), V(w * 1.15, 3.4, w * 1.1));
     ri2.setMatrixAt(i, mm);
   }
   hi.userData.normalMaterial = noInkBasic(); ri2.userData.normalMaterial = noInkBasic();

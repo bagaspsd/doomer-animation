@@ -20,7 +20,7 @@ const outCubic = (x: number) => 1 - (1 - clamp01(x)) ** 3;
 const hash = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
 // ================================================================================================== DOMINOES
-export const DOM = { w: 0.062, h: 0.115, d: 0.022, sp: 0.074, plank: 0.007 };
+export const DOM = { w: 0.056, h: 0.115, d: 0.022, sp: 0.06, plank: 0.007 };
 export type DomMode = 'topple' | 'standing';
 
 interface Node { p: [number, number]; f: [number, number]; parent: number; s: number; y0: number; turn: number }
@@ -28,7 +28,7 @@ interface Node { p: [number, number]; f: [number, number]; parent: number; s: nu
 export interface DomRun { pts: [number, number][]; fromLL?: [number, number] }
 export const DOMINO_RUNS: DomRun[] = [
   { pts: [[18.41, 43.86], [17.7, 45.2], [16.37, 48.21], [14.42, 50.08], [13.4, 52.52]] }, // Sarajevo - Vienna - Prague - Berlin
-  { fromLL: [13.4, 52.52], pts: [[13.4, 52.52], [9.0, 51.6], [4.35, 50.85], [2.35, 48.86], [1.1, 49.4], [-0.14, 50.82], [-0.12, 51.5]] }, // Berlin - Brussels - Paris - Channel - London
+  { fromLL: [13.4, 52.52], pts: [[13.4, 52.52], [9.0, 51.6], [4.35, 50.85], [2.35, 48.86], [1.1, 49.4], [-0.14, 50.82], [-0.12, 51.5], [-2.24, 53.3], [-1.6, 54.9]] }, // Berlin - Brussels - Paris - Channel - London - Manchester - Newcastle
   { fromLL: [13.4, 52.52], pts: [[13.4, 52.52], [21.0, 52.23], [30.5, 50.45], [34.0, 53.4], [37.6, 55.75]] }, // Berlin - Warsaw - Kiev - Moscow
 ];
 
@@ -37,7 +37,6 @@ export class Dominoes {
   readonly group = new THREE.Group();
   readonly nodes: Node[] = [];
   private pivots: THREE.Group[] = [];
-  private sim: { dt: number; steps: number; th: Float32Array[]; fallT: number[] } | null = null;
   readonly children: number[][] = [];
   /** the index of the domino nearest to the lon/lat */
   nearest(lon: number, lat: number) { const [x, y] = lonlat(lon, lat); let b = 0, bd = 1e9; this.nodes.forEach((n, i) => { const d = Math.hypot(n.p[0] - x, n.p[1] - y); if (d < bd) { bd = d; b = i; } }); return b; }
@@ -83,7 +82,7 @@ export class Dominoes {
   private build() {
     const g = this.group;
     const ebony = mat('#241a22', { rough: 0.38, flat: true }), ivory = '#f0e6c8';
-    const wood = mat('#7a5230', { rough: 0.8 }), post = mat('#5b3b22', { rough: 0.8 }), brass = mat('#c9a24a', { rough: 0.35, metal: 0.5, flat: false });
+    const wood = mat('#5a3d28', { rough: 0.8 }), post = mat('#5b3b22', { rough: 0.8 }), brass = mat('#c9a24a', { rough: 0.35, metal: 0.5, flat: false });
     const pips: Record<number, [number, number][]> = { 0: [], 1: [[0.5, 0.5]], 2: [[0.25, 0.25], [0.75, 0.75]], 3: [[0.25, 0.25], [0.5, 0.5], [0.75, 0.75]], 4: [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]], 5: [[0.25, 0.25], [0.75, 0.25], [0.5, 0.5], [0.25, 0.75], [0.75, 0.75]], 6: [[0.25, 0.2], [0.75, 0.2], [0.25, 0.5], [0.75, 0.5], [0.25, 0.8], [0.75, 0.8]] };
     const faceTex = (a: number, b: number, col: string, pipCol: string) => {
       const cv = document.createElement('canvas'); cv.width = 124; cv.height = 232; const c = cv.getContext('2d')!;
@@ -113,7 +112,7 @@ export class Dominoes {
       g.add(p); this.pivots.push(p);
       // the plank under this domino (from the previous pivot to this one), slanted between the two heights, on stanchions
       const pr = n.parent >= 0 ? this.nodes[n.parent] : null;
-      const a = pr ? pr : { p: [n.p[0] - n.f[0] * DOM.sp, n.p[1] - n.f[1] * DOM.sp] as [number, number], y0: n.y0 };
+      const a = pr ? pr : { p: [n.p[0] - n.f[0] * DOM.sp * 0.35, n.p[1] - n.f[1] * DOM.sp * 0.35] as [number, number], y0: n.y0 };
       const [ax, az] = toScene(a.p[0], a.p[1]);
       const len = Math.hypot(sx - ax, sz - az), mx = (sx + ax) / 2, mz = (sz + az) / 2, my = (n.y0 + a.y0) / 2 - DOM.plank / 2 - 0.0005;
       const pl = box(DOM.w + 0.014, DOM.plank, len + 0.004, wood, mx, my, mz, g);
@@ -127,52 +126,53 @@ export class Dominoes {
     g.traverse((o) => { const q = o as THREE.Mesh; if (q.isMesh) { q.castShadow = true; q.receiveShadow = true; } });
   }
 
-  /** the angles of the whole chain over time: an inverted-pendulum sim (theta'' = k (sin th - (d/h) cos th)) with push and block contacts, 240 Hz */
-  private simulate() {
-    if (this.sim) return this.sim;
-    const N = this.nodes.length, dt = 1 / 240, T = 16, steps = Math.floor(T / dt), rec = 2; // record every 2 steps (120 Hz)
-    const { h, d } = DOM, k = (3 * 9.81) / (2 * h), tip = d / h, gnd = Math.PI / 2 - 0.035;
-    const th = new Float64Array(N), om = new Float64Array(N);
-    const out: Float32Array[] = this.nodes.map(() => new Float32Array(Math.ceil(steps / rec) + 1));
-    const push = (tp: number, s: number) => {
-      const g = (ph: number) => h * Math.sin(tp - ph) - s * Math.cos(ph) + d;
-      if (g(0) <= 0) return 0;
-      if (g(tp) > 0) return tp;
-      let lo = 0, hi = tp;
-      for (let i = 0; i < 22; i++) { const mid = (lo + hi) / 2; if (g(mid) > 0) lo = mid; else hi = mid; }
-      return hi;
-    };
-    const thmax = (ph: number, s: number) => ph + Math.asin(Math.max(-1, Math.min(1, (s * Math.cos(ph) - d) / h)));
-    th[0] = 0.03; om[0] = 1.4; // the tap
-    const fallT: number[] = this.nodes.map(() => -1);
-    for (let st = 0; st <= steps; st++) {
-      for (let i = 0; i < N; i++) {
-        if (th[i] <= 0 && om[i] <= 0) { th[i] = 0; om[i] = 0; continue; }
-        let acc = k * (Math.sin(th[i]) - tip * Math.cos(th[i]));
-        if (th[i] < 0.0005 && acc < 0) acc = 0;
-        om[i] += acc * dt; th[i] += om[i] * dt;
-        if (th[i] < 0) { th[i] = 0; om[i] = 0; }
-      }
-      for (let i = 0; i < N; i++) { const p = this.nodes[i].parent; if (p < 0) continue; const need = push(th[p], this.nodes[i].s); if (need > th[i]) { om[i] = Math.max(om[i], (need - th[i]) / dt * 0.98); th[i] = need; } }
-      for (let i = N - 1; i >= 0; i--) {
-        for (const c of this.children[i]) { const lim = thmax(th[c], this.nodes[c].s); if (th[i] > lim) { th[i] = lim; om[i] = Math.min(om[i], om[c]); } }
-        if (th[i] > gnd) { th[i] = gnd; om[i] = om[i] > 0.5 ? -om[i] * 0.2 : 0; }
-        if (fallT[i] < 0 && th[i] > 0.04) fallT[i] = st * dt;
-      }
-      if (st % rec === 0) for (let i = 0; i < N; i++) out[i][st / rec] = th[i];
+  /** The chain as a deterministic plan (no solver, so it is exact at any t). Each domino is an inverted pendulum, theta'' = k (sin th - (d/h) cos th),
+   *  k = 3g/2h. Pushed past its tipping angle tip = d/h with angular speed v it falls freely: theta = tip + (v/w) sinh(w tau), w = sqrt(k).
+   *  Before that its neighbour pushes it (the angle where the neighbour's top touches its back face, push()); when it crosses `tip` it takes
+   *  62 % of the lever-amplified speed. A fallen domino then RESTS ON its neighbour: theta = min(free fall, thmax(neighbour)), thmax = the angle
+   *  at which its top touches the neighbour's back face. The last dominoes land flat with one small bounce. */
+  private plan() {
+    if (this.pl) return this.pl;
+    const { h, d } = DOM, w = Math.sqrt((3 * 9.81) / (2 * h)), tip = d / h, N = this.nodes.length, ETA = 0.62, V0 = 2.2, T0 = 0.07;
+    const Tt = new Float64Array(N), v = new Float64Array(N), thI = new Float64Array(N); Tt[0] = T0; v[0] = V0;
+    for (let i = 0; i < N; i++) for (const c of this.children[i]) {
+      const s = this.nodes[c].s, dd = Math.asin(Math.max(-1, Math.min(1, (s * Math.cos(tip) - d) / h))); thI[c] = tip + dd; // parent angle when the child is at tip
+      const tau = Math.asinh((dd * w) / v[i]) / w;
+      const lever = (h * Math.cos(dd)) / (h * Math.cos(dd) - s * Math.sin(tip));
+      Tt[c] = Tt[i] + tau; v[c] = ETA * lever * v[i] * Math.cosh(w * tau);
     }
-    this.sim = { dt: dt * rec, steps: Math.ceil(steps / rec), th: out, fallT };
-    return this.sim;
+    this.pl = { w, tip, Tt, v, T0, thI };
+    return this.pl;
   }
+  private pl: { w: number; tip: number; Tt: Float64Array; v: Float64Array; T0: number; thI: Float64Array } | null = null;
   /** seconds from the tap until the last domino starts to fall, and until it has all settled */
-  duration() { const s = this.simulate(); return { start: Math.max(...s.fallT), end: s.steps * s.dt }; }
-  /** angle (rad) of domino i at u seconds after the tap */
-  angleAt(i: number, u: number) {
-    const s = this.simulate();
-    if (u <= 0) return 0;
-    const x = u / s.dt, a = Math.floor(x); if (a >= s.steps) return s.th[i][s.steps];
-    return lerp(s.th[i][a], s.th[i][a + 1], x - a);
+  duration() { const p = this.plan(); const start = Math.max(...p.Tt); return { start, end: start + 0.9 }; }
+  private push(tp: number, s: number) {
+    const { h, d } = DOM, g = (ph: number) => h * Math.sin(tp - ph) - s * Math.cos(ph) + d;
+    if (g(0) <= 0) return 0;
+    if (g(tp) > 0) return tp;
+    let lo = 0, hi = tp; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (g(m) > 0) lo = m; else hi = m; }
+    return hi;
   }
+  /** the free-fall angle of domino i: pushed by its parent's free angle, then its own fall (ignores its children) */
+  private freeAngle(i: number, u: number): number {
+    const p = this.plan(), tau = u - p.Tt[i], par = this.nodes[i].parent;
+    let a = 0;
+    if (tau >= 0) a = p.tip + (p.v[i] / p.w) * Math.sinh(Math.min(25, p.w * tau));
+    else if (par < 0) a = p.tip * Math.pow(Math.max(0, u) / p.T0, 2);
+    if (par >= 0) a = Math.max(a, this.push(Math.min(this.freeAngle(par, u), p.thI[i]), this.nodes[i].s));
+    return a;
+  }
+  /** angle (rad) of domino i at u seconds after the tap */
+  angleAt(i: number, u: number): number {
+    if (u <= 0) return 0;
+    const { h, d } = DOM, gnd = Math.PI / 2 - 0.035;
+    let a = this.freeAngle(i, u);
+    if (a >= gnd && this.children[i].length === 0) { const tl = this.landT(i); a = u > tl ? gnd - 0.05 * Math.exp(-(u - tl) * 9) * Math.abs(Math.sin((u - tl) * 17)) : gnd; }
+    for (const c of this.children[i]) { const phi = this.angleAt(c, u), s = this.nodes[c].s; a = Math.min(a, phi + Math.asin(Math.max(-1, Math.min(1, (s * Math.cos(phi) - d) / h)))); }
+    return Math.min(a, gnd);
+  }
+  private landT(i: number) { const p = this.plan(); return p.Tt[i] + Math.asinh(((Math.PI / 2 - 0.035 - p.tip) * p.w) / p.v[i]) / p.w; }
   /** the index of the domino at the front of the wave at u seconds (a fractional index along the main run) */
   frontIndex(u: number) { let f = 0; for (let i = 0; i < this.nodes.length; i++) if (this.angleAt(i, u) > 0.12) f = i; return f; }
   /** pose the chain: mode 'topple' (the tap is at t0; `tempo` stretches time, 0.5 = half speed) or 'standing' (a gentle idle) */
@@ -195,7 +195,7 @@ export const ROCKET_SITES: RocketSite[] = [
   { lon: 29.8, lat: 51.2, kind: 1, name: 'Kiev', dir: -0.8 },
   { lon: 40.0, lat: 56.8, kind: 2, name: 'Volga', dir: 0.3 },
   { lon: -1.2, lat: 44.0, kind: 1, name: 'Landes', dir: 2.4 },
-  { lon: -3.6, lat: 55.2, kind: 0, name: 'Scotland', dir: 1.2 },
+  { lon: -4.2, lat: 57.1, kind: 0, name: 'Scotland', dir: 1.2 },
   { lon: 9.3, lat: 40.0, kind: 2, name: 'Sardinia', dir: -2.2 },
 ];
 interface Puff { m: THREE.Mesh }

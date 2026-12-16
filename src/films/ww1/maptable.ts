@@ -30,7 +30,7 @@ export const tableCutaway = { off: MAP_OFF, floorY: -0.84, center: MAP_OFF.clone
 export const MAP_SHADOW = 2.5;
 /** the map table's light (for InteriorRig.apply): a warm key from the lamp side, a cool blue-violet fill, plum shadows, dark room */
 export const MAP_MOOD: Mood = {
-  name: 'maptable', hemiSky: '#5c70bc', hemiGround: '#5a3a34', hemi: 0.62, keyColor: '#ffd9a2', key: 2.3, keyDir: V(-0.5, 0.78, 0.38).normalize(),
+  name: 'maptable', hemiSky: '#5c70bc', hemiGround: '#5a3a34', hemi: 0.62, keyColor: '#ffd9a2', key: 2.0, keyDir: V(-0.5, 0.78, 0.38).normalize(),
   fog: '#1a1322', fogD: 0.007, clear: '#140e1a', ink: 0.82, bloom: 0.28, bloomThr: 1.05,
   grade: { exposure: 1.05, sat: 1.12, contrast: 1.08, lift: 0.05, liftTint: [0.95, 0.8, 1.15] }, tint: [1.02, 0.97, 0.93],
 };
@@ -87,14 +87,14 @@ function baizeTex() {
 }
 function rugTex() {
   return canvasTexture(1024, 768, (c) => {
-    c.fillStyle = '#5b1a24'; c.fillRect(0, 0, 1024, 768);
-    c.strokeStyle = '#c9a24a'; c.lineWidth = 10; c.strokeRect(26, 26, 972, 716);
-    c.strokeStyle = '#1d2c4d'; c.lineWidth = 34; c.strokeRect(70, 70, 884, 628);
-    c.strokeStyle = '#d8c18a'; c.lineWidth = 5; c.strokeRect(100, 100, 824, 568);
-    c.fillStyle = '#1d2c4d'; c.beginPath(); c.moveTo(512, 140); c.lineTo(840, 384); c.lineTo(512, 628); c.lineTo(184, 384); c.closePath(); c.fill();
-    c.strokeStyle = '#d8c18a'; c.lineWidth = 6; c.stroke();
-    c.fillStyle = '#8a2a36'; c.beginPath(); c.moveTo(512, 220); c.lineTo(740, 384); c.lineTo(512, 548); c.lineTo(284, 384); c.closePath(); c.fill();
-    c.fillStyle = '#d8c18a'; for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.283; c.beginPath(); c.ellipse(512 + Math.cos(a) * 96, 384 + Math.sin(a) * 96, 14, 7, a, 0, 7); c.fill(); }
+    c.fillStyle = '#3a1520'; c.fillRect(0, 0, 1024, 768);
+    c.strokeStyle = '#8a7340'; c.lineWidth = 10; c.strokeRect(26, 26, 972, 716);
+    c.strokeStyle = '#151f38'; c.lineWidth = 34; c.strokeRect(70, 70, 884, 628);
+    c.strokeStyle = '#9c8a5e'; c.lineWidth = 5; c.strokeRect(100, 100, 824, 568);
+    c.fillStyle = '#151f38'; c.beginPath(); c.moveTo(512, 140); c.lineTo(840, 384); c.lineTo(512, 628); c.lineTo(184, 384); c.closePath(); c.fill();
+    c.strokeStyle = '#9c8a5e'; c.lineWidth = 6; c.stroke();
+    c.fillStyle = '#5c1d2a'; c.beginPath(); c.moveTo(512, 220); c.lineTo(740, 384); c.lineTo(512, 548); c.lineTo(284, 384); c.closePath(); c.fill();
+    c.fillStyle = '#a58f5a'; for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.283; c.beginPath(); c.ellipse(512 + Math.cos(a) * 96, 384 + Math.sin(a) * 96, 14, 7, a, 0, 7); c.fill(); }
     c.beginPath(); c.arc(512, 384, 38, 0, 7); c.fill();
     for (let i = 0; i < 40; i++) { c.fillStyle = '#c9a24a'; c.fillRect(54 + i * 23.5, 36, 9, 9); c.fillRect(54 + i * 23.5, 722, 9, 9); }
     for (let i = 0; i < 9000; i++) { c.fillStyle = `rgba(0,0,0,${0.03 + 0.04 * ((i * 7.31) % 1)})`; c.fillRect(((i * 91.7) % 1024), ((i * 53.3) % 768), 2, 2); }
@@ -270,16 +270,23 @@ export function buildMapTable(): MapTable {
   const SH = 5, shelfY = (k: number) => FLOOR + 1.25 + k * 0.42;
   for (let k = 0; k < SH + 1; k++) pbox(bcW, 0.04, 0.34, walnut, 0, shelfY(k), bcZ, room, false);
   for (let k = 0; k <= 8; k++) pbox(0.05, 2.9 - 1.15, 0.34, walnut, -bcW / 2 + k * (bcW / 8), FLOOR + 1.15 + (2.9 - 1.15) / 2, bcZ, room, false);
-  const spine = ['#6a2a2a', '#2b3a5a', '#33503a', '#5a4a2a', '#4a2f45', '#7a5a32', '#3a2a22', '#8a3a30', '#274a52'];
-  for (let k = 0; k < SH; k++) {
-    let x = -bcW / 2 + 0.07;
-    while (x < bcW / 2 - 0.12) {
-      const bwid = 0.025 + 0.03 * ((Math.sin(x * 91 + k * 13) * 0.5 + 0.5)), bh2 = 0.26 + 0.1 * ((Math.sin(x * 57 + k * 7) * 0.5 + 0.5)), cell = ((x + bcW / 2) % (bcW / 8));
-      if (cell > bcW / 8 - 0.09 || cell < 0.06) { x += 0.03; continue; }
-      const bk = pbox(bwid, bh2, 0.24, mat(spine[Math.floor(((Math.sin(x * 37 + k * 5) * 0.5 + 0.5) * 9)) % 9], { rough: 0.6 }), x + bwid / 2, shelfY(k) + 0.02 + bh2 / 2, bcZ + 0.04, room, false); bk.rotation.z = (Math.sin(x * 77) > 0.9 ? 0.18 : 0);
-      if ((Math.floor(x * 100) % 7) === 0) pbox(bwid * 0.9, 0.012, 0.245, brass, x + bwid / 2, shelfY(k) + 0.02 + bh2 * 0.7, bcZ + 0.04, room, false);
-      x += bwid + 0.002;
+  { // one painted row of leather spines per shelf (a plane just in front of the back panel: clean at any distance), with a few real books leaning at the ends
+    const spine = ['#6a2a2a', '#2b3a5a', '#33503a', '#5a4a2a', '#4a2f45', '#7a5a32', '#3a2a22', '#8a3a30', '#274a52'];
+    for (let k = 0; k < SH; k++) {
+      const tex = canvasTexture(2048, 256, (c) => {
+        c.fillStyle = '#17100c'; c.fillRect(0, 0, 2048, 256);
+        let x = 6;
+        while (x < 2040) {
+          const r1 = Math.abs(Math.sin(x * 12.9 + k * 78.2) * 43758.5) % 1, r2 = Math.abs(Math.sin(x * 4.1 + k * 17.3) * 9731.3) % 1, w = 22 + r1 * 40, h = 150 + r2 * 90;
+          const col = spine[Math.floor(r1 * 97) % spine.length]; c.fillStyle = col; c.fillRect(x, 256 - h, w, h);
+          c.fillStyle = 'rgba(0,0,0,0.28)'; c.fillRect(x + w - 5, 256 - h, 5, h); c.fillStyle = 'rgba(255,230,180,0.12)'; c.fillRect(x, 256 - h, 4, h);
+          c.fillStyle = '#d2a743'; c.fillRect(x + 2, 256 - h + 14, w - 4, 5); c.fillRect(x + 2, 256 - h + 28, w - 4, 3); if (r1 > 0.45) { c.fillRect(x + 4, 256 - h * 0.45, w - 8, 18); c.fillStyle = col; c.fillRect(x + 7, 256 - h * 0.45 + 4, w - 14, 10); }
+          x += w + 1;
+        }
+      });
+      const row = new THREE.Mesh(new THREE.PlaneGeometry(bcW - 0.1, 0.4), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7 })); row.position.set(0, shelfY(k) + 0.22, bcZ + 0.1); room.add(row);
     }
+    for (let k = 0; k < 3; k++) { const bk = pbox(0.04, 0.3, 0.22, mat(['#6a2a2a', '#2b3a5a', '#33503a'][k], { rough: 0.6 }), -bcW / 2 + 0.18 + k * 0.045, shelfY(1) + 0.17, bcZ + 0.12, room, false); bk.rotation.z = k * 0.09 - 0.05; }
   }
   // the window on the left wall: cold moonlight panes in a white-painted frame, heavy curtains
   { const wx = -LW + 0.08, wz = -0.4;
@@ -311,7 +318,6 @@ export function buildMapTable(): MapTable {
     sph(0.025, brass, -0.3, 1.18, 0, cab, 10, 8);
     for (let k = 0; k < 3; k++) cyl(0.03, 0.022, 0.08, new THREE.MeshStandardMaterial({ color: '#cfe0e8', roughness: 0.1, transparent: true, opacity: 0.5 }), 0.05 + k * 0.1, 0.93, 0.05, 14, cab);
   }
-  { const bs = new THREE.Group(); bs.position.set(-3.6, FLOOR, -2.7); room.add(bs); cyl(0.2, 0.24, 1.0, mat('#bdb6a8', { rough: 0.8 }), 0, 0.5, 0, 10, bs); box(0.3, 0.05, 0.3, mat('#8f887c', { rough: 0.8 }), 0, 1.03, 0, bs); sph(0.13, mat('#d6cfc0', { rough: 0.7, flat: false }), 0, 1.28, 0, bs, 16, 12); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 0.3, 14), mat('#d6cfc0', { rough: 0.7, flat: false })); sh.position.y = 1.1; bs.add(sh); }
   // a coat stand and a stack of map chests by the front wall; a hat on the stand
   { const cs = new THREE.Group(); cs.position.set(-4.4, FLOOR, 2.7); room.add(cs); cyl(0.02, 0.03, 1.8, walnutD, 0, 0.9, 0, 8, cs); cyl(0.18, 0.22, 0.05, walnutD, 0, 0.025, 0, 10, cs); for (let k = 0; k < 4; k++) { const hk = cyl(0.01, 0.01, 0.2, brass, Math.cos(k * 1.57) * 0.1, 1.75, Math.sin(k * 1.57) * 0.1, 6, cs); hk.rotation.z = Math.cos(k * 1.57) * 0.9; hk.rotation.x = Math.sin(k * 1.57) * 0.9; } cyl(0.17, 0.17, 0.03, mat('#2a2530', { rough: 0.6 }), 0, 1.88, 0, 18, cs); cyl(0.1, 0.11, 0.11, mat('#2a2530', { rough: 0.6 }), 0, 1.95, 0, 18, cs); }
   { const ch = new THREE.Group(); ch.position.set(-1.0, FLOOR, 3.5); room.add(ch); for (let k = 0; k < 3; k++) { pbox(1.2, 0.2, 0.7, walnut, 0, 0.1 + k * 0.21, 0, ch); for (let j = -1; j <= 1; j += 2) pbox(0.14, 0.012, 0.02, brass, j * 0.33, 0.12 + k * 0.21, 0.36, ch, false); } }
@@ -345,12 +351,12 @@ export function buildMapTable(): MapTable {
       ], t0, t1, {});
     },
     closeDomino: (t0, t1, idx) => {
-      const k = idx ?? Math.min(doms.nodes.length - 1, doms.nearest(13.4, 52.52) + 4);
+      const k = idx ?? Math.min(doms.nodes.length - 1, doms.nearest(13.4, 52.52) + 3);
       const n = doms.nodes[k], [sx, sz] = toScene(n.p[0], n.p[1]);
       const fd = Math.atan2(n.f[0], -n.f[1]); // scene heading of the fall
       const side = (a: number, r: number, y: number): N3 => [Math.sin(fd + a) * r, y, Math.cos(fd + a) * r];
-      const o1 = side(Math.PI / 2 + 0.5, 0.3, 0.1), o2 = side(Math.PI / 2 + 0.3, 0.22, 0.075);
-      return rig([{ t0, t1, cls: 'decay', a: pp(A(sx, n.y0 + 0.045, sz), o1, 44, 1.5), b: pp(A(sx, n.y0 + 0.045, sz), o2, 38, 0) }], t0, t1, {});
+      const o1 = side(Math.PI / 2 + 0.55, 0.5, 0.17), o2 = side(Math.PI / 2 + 0.3, 0.36, 0.11);
+      return rig([{ t0, t1, cls: 'decay', a: pp(A(sx, n.y0 + 0.05, sz), o1, 46, 1.5), b: pp(A(sx, n.y0 + 0.05, sz), o2, 42, 0) }], t0, t1, {});
     },
     crowns: (t0, t1) => {
       const L = cr.pos, n = L.length, d = (t1 - t0) / (n - 0.0);

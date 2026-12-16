@@ -164,11 +164,11 @@ export function royalTex(kind: RoyalKind, w = 640, h = 832, seed = 1) {
   return canvasTex(w, h, (g, W, H) => {
     const r = rng(seed * 977 + kind.length * 13);
     const pal = {
-      king: { bg: ['#2a1224', '#5a1f34'], robe: ['#a31f34', '#6e1424', '#d84a58'], hair: '#8a8a94', face: ['#f0c8a6', '#d7a07e'] },
-      queen: { bg: ['#10243a', '#27506e'], robe: ['#2a5fa8', '#1a3c74', '#5a8ad8'], hair: '#5a3a28', face: ['#f6d3b8', '#dfa98a'] },
-      emperor: { bg: ['#14281c', '#2c5a3c'], robe: ['#1f4a9a', '#142e66', '#4a78c8'], hair: '#6a5a4a', face: ['#efc6a2', '#d29c78'] },
-      tsar: { bg: ['#241a3a', '#4a3470'], robe: ['#2f7a4a', '#1c5030', '#58a878'], hair: '#9a7a54', face: ['#f1cdb0', '#d6a384'] },
-      sultan: { bg: ['#3a2410', '#7a4a1a'], robe: ['#c8a02a', '#8a6a12', '#f0d060'], hair: '#2a2024', face: ['#e2b48a', '#c48a62'] },
+      king: { bg: ['#4a1c34', '#9a3a58'], robe: ['#a31f34', '#6e1424', '#d84a58'], hair: '#8a8a94', face: ['#f2cdac', '#e2b08e'] },
+      queen: { bg: ['#1c3c5e', '#4a86a8'], robe: ['#2a5fa8', '#1a3c74', '#5a8ad8'], hair: '#5a3a28', face: ['#f6d6bc', '#e8b898'] },
+      emperor: { bg: ['#1f4a30', '#4f9068'], robe: ['#1f4a9a', '#142e66', '#4a78c8'], hair: '#6a5a4a', face: ['#f0caa6', '#dba886'] },
+      tsar: { bg: ['#3a2a5c', '#7a5cb0'], robe: ['#2f7a4a', '#1c5030', '#58a878'], hair: '#9a7a54', face: ['#f2d0b4', '#e0ae90'] },
+      sultan: { bg: ['#5a3818', '#b07a38'], robe: ['#c8a02a', '#8a6a12', '#f0d060'], hair: '#2a2024', face: ['#e6b88e', '#cf9a72'] },
     }[kind];
     // the dark oil-painting ground with a warm glow behind the head and a drape on one side
     g.fillStyle = pal.bg[0]; g.fillRect(0, 0, W, H);
@@ -179,7 +179,7 @@ export function royalTex(kind: RoyalKind, w = 640, h = 832, seed = 1) {
     g.beginPath(); g.moveTo(0, 0); g.lineTo(W * 0.3, 0); g.quadraticCurveTo(W * 0.2, H * 0.4, W * 0.28, H); g.lineTo(0, H); g.fill();
     // a column / window frame on the right
     g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(W * 0.84, 0, W * 0.16, H);
-    const cx = W * 0.5, headY = H * 0.4, headW = W * 0.175, headH = W * 0.22;
+    const cx = W * 0.5, headY = H * 0.36, headW = W * 0.21, headH = W * 0.265;
     // robe + shoulders
     g.fillStyle = pal.robe[1];
     g.beginPath(); g.moveTo(cx - W * 0.5, H); g.quadraticCurveTo(cx - W * 0.46, H * 0.62, cx - W * 0.2, H * 0.58); g.lineTo(cx + W * 0.2, H * 0.58); g.quadraticCurveTo(cx + W * 0.46, H * 0.62, cx + W * 0.5, H); g.fill();
@@ -259,11 +259,31 @@ export function royalTex(kind: RoyalKind, w = 640, h = 832, seed = 1) {
       crown(g, cx, headY - headH * 0.62, headW * 1.7, kind);
     }
     if (kind === 'queen') { g.fillStyle = '#f4efe2'; for (let i = 0; i < 9; i++) { const a = Math.PI * 0.18 + i * 0.2; ell(g, cx + Math.cos(a) * headW * 0.7, H * 0.595 + Math.sin(a) * H * 0.07, 8, 8, '#f4efe2'); } }
+    // faint oil-paint brush strokes over the whole canvas (low alpha, so they do not shimmer)
+    { const rb = rng(seed * 7 + 5); g.lineCap = 'round'; for (let i = 0; i < 260; i++) { const x = rb() * W, y = rb() * H, l = 20 + rb() * 50, a = -0.7 + rb() * 0.5; g.strokeStyle = rb() < 0.5 ? 'rgba(255,240,220,0.05)' : 'rgba(20,0,30,0.06)'; g.lineWidth = 3 + rb() * 6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } }
     // gilded canvas vignette + a little craquelure-free paint grain (kept quiet: it must not shimmer)
     const vg = g.createRadialGradient(W / 2, H * 0.45, W * 0.3, W / 2, H * 0.5, W * 0.9);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(8,0,20,0.5)');
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(8,0,20,0.28)');
     g.fillStyle = vg; g.fillRect(0, 0, W, H);
     void r;
+  });
+}
+/** a royal coat of arms: quartered shield under a crown between laurel branches (for the small landscape slot) */
+export function crestTex(w = 512, h = 320) {
+  return canvasTex(w, h, (g, W, H) => {
+    g.fillStyle = lin(g, 0, 0, W, H, [[0, '#4a1c34'], [1, '#2a1228']]); g.fillRect(0, 0, W, H);
+    const rg = g.createRadialGradient(W / 2, H * 0.55, 10, W / 2, H * 0.55, W * 0.5); rg.addColorStop(0, 'rgba(255,200,120,0.28)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    // laurel branches
+    for (const sd of [-1, 1]) for (let i = 0; i < 9; i++) { const a = 0.25 + i * 0.2, x = W / 2 + sd * (Math.cos(a) * W * 0.27 + 10), y = H * 0.62 - Math.sin(a) * H * 0.42 + 38; g.save(); g.translate(x, y); g.rotate(sd * (-a + 1.2)); g.fillStyle = i % 2 ? '#4aa860' : '#6ac47e'; g.beginPath(); g.ellipse(0, 0, 8, 20, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
+    // shield
+    const sx = W / 2, sy = H * 0.56, sw = W * 0.19, sh = H * 0.36;
+    g.save(); g.beginPath(); g.moveTo(sx - sw, sy - sh); g.lineTo(sx + sw, sy - sh); g.lineTo(sx + sw, sy + sh * 0.1); g.quadraticCurveTo(sx + sw, sy + sh * 0.85, sx, sy + sh); g.quadraticCurveTo(sx - sw, sy + sh * 0.85, sx - sw, sy + sh * 0.1); g.closePath(); g.clip();
+    g.fillStyle = '#c02a3e'; g.fillRect(sx - sw, sy - sh, sw, sh); g.fillStyle = '#e8c452'; g.fillRect(sx, sy - sh, sw, sh); g.fillStyle = '#2a5fa8'; g.fillRect(sx - sw, sy, sw, sh * 1.1); g.fillStyle = '#f2ecdc'; g.fillRect(sx, sy, sw, sh * 1.1);
+    g.fillStyle = '#e8c452'; ell(g, sx - sw / 2, sy + sh * 0.45, sw * 0.28, sw * 0.28, '#e8c452'); g.fillStyle = '#c02a3e'; g.fillRect(sx + sw * 0.25, sy - sh * 0.8, sw * 0.5, sh * 0.5);
+    g.restore();
+    g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(sx - sw, sy - sh); g.lineTo(sx + sw, sy - sh); g.lineTo(sx + sw, sy + sh * 0.1); g.quadraticCurveTo(sx + sw, sy + sh * 0.85, sx, sy + sh); g.quadraticCurveTo(sx - sw, sy + sh * 0.85, sx - sw, sy + sh * 0.1); g.closePath(); g.stroke();
+    g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(sx, sy - sh); g.lineTo(sx, sy + sh); g.moveTo(sx - sw, sy); g.lineTo(sx + sw, sy); g.stroke();
+    crown(g, sx, sy - sh - 6, sw * 1.6, 'king');
   });
 }
 export function plaqueTex(text: string, w = 256, h = 64) {
@@ -338,50 +358,50 @@ export function phoneTex(state: PhoneState, w = 1024, h = 2128) {
     }
     // ---- the map: pale base, blocks, parks, roads
     const bad = state === 'nogps';
-    g.fillStyle = bad ? '#d9dade' : '#ece7da'; g.fillRect(0, 0, W, H);
+    g.fillStyle = bad ? '#171a26' : '#ece7da'; g.fillRect(0, 0, W, H);
     const r = rng(11);
     // street grid (grey when there is no data)
-    g.fillStyle = bad ? '#cfd0d6' : '#e3dccb';
+    g.fillStyle = bad ? '#222738' : '#e3dccb';
     for (let gx = 0; gx < 7; gx++) for (let gy = 0; gy < 13; gy++) {
       const bx = 40 + gx * 150 + (gy % 2) * 6, by = 160 + gy * 150;
       if (r() < 0.8) { roundRect(g, bx, by, 118, 118, 10); g.fill(); }
     }
     if (!bad) { g.fillStyle = '#bfe0b0'; roundRect(g, 560, 700, 330, 260, 18); g.fill(); g.fillStyle = '#a8d2e8'; g.beginPath(); g.moveTo(0, 1400); g.quadraticCurveTo(300, 1300, 560, 1500); g.quadraticCurveTo(800, 1640, W, 1560); g.lineTo(W, 1760); g.lineTo(0, 1760); g.fill(); }
     // main roads
-    g.strokeStyle = bad ? '#eeeef2' : '#ffffff'; g.lineWidth = 36; g.lineCap = 'round';
+    g.strokeStyle = bad ? '#33394e' : '#ffffff'; g.lineWidth = 36; g.lineCap = 'round';
     for (const [x0, y0, x1, y1] of [[-20, 640, W + 20, 560], [330, 120, 400, H], [-20, 1180, W + 20, 1240], [760, 150, 700, H]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
-    g.strokeStyle = bad ? '#c4c6cf' : '#f2c25e'; g.lineWidth = 6; g.setLineDash(bad ? [24, 20] : []);
+    g.strokeStyle = bad ? '#4a5170' : '#f2c25e'; g.lineWidth = 6; g.setLineDash(bad ? [24, 20] : []);
     g.beginPath(); g.moveTo(-20, 640); g.lineTo(W + 20, 560); g.stroke(); g.setLineDash([]);
     // ---- the location dot (normal: bright blue + accuracy disc; no GPS: dim, grey-blue, pin slashed)
     const dx = W * 0.5, dy = H * 0.46;
     if (bad) {
-      ell(g, dx, dy, 250, 250, 'rgba(90,110,170,0.10)');
-      g.strokeStyle = 'rgba(90,110,170,0.28)'; g.lineWidth = 5; g.setLineDash([16, 14]); g.beginPath(); g.arc(dx, dy, 250, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
-      ell(g, dx, dy, 56, 56, '#ffffff'); ell(g, dx, dy, 42, 42, '#7a8fc4'); // dim blue dot
-      g.strokeStyle = '#d23a4a'; g.lineWidth = 12; g.beginPath(); g.moveTo(dx - 96, dy - 96); g.lineTo(dx + 96, dy + 96); g.stroke(); // slash through the dot
+      ell(g, dx, dy, 250, 250, 'rgba(110,140,230,0.14)');
+      g.strokeStyle = 'rgba(130,160,240,0.4)'; g.lineWidth = 5; g.setLineDash([16, 14]); g.beginPath(); g.arc(dx, dy, 250, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+      ell(g, dx, dy, 56, 56, '#aab4d8'); ell(g, dx, dy, 42, 42, '#4a62b0'); // dim blue dot
+      g.strokeStyle = '#ff5a6a'; g.lineWidth = 12; g.beginPath(); g.moveTo(dx - 96, dy - 96); g.lineTo(dx + 96, dy + 96); g.stroke(); // slash through the dot
     } else {
       ell(g, dx, dy, 230, 230, 'rgba(40,120,255,0.16)'); ell(g, dx, dy, 56, 56, '#fff'); ell(g, dx, dy, 42, 42, '#2a78ff');
     }
     // ---- search bar
-    g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(30,30,60,0.25)'; g.shadowBlur = 24; g.shadowOffsetY = 6; roundRect(g, 54, 150, W - 108, 116, 58); g.fill(); g.shadowBlur = 0; g.shadowOffsetY = 0;
-    ell(g, 126, 208, 22, 22, 'rgba(0,0,0,0)'); g.strokeStyle = '#8a8a9a'; g.lineWidth = 8; g.beginPath(); g.arc(122, 204, 20, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.moveTo(138, 220); g.lineTo(158, 242); g.stroke();
-    g.fillStyle = '#7a7a8a'; g.font = '500 42px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Search here', 190, 210);
-    sb(false, bad ? 0 : 4, bad ? 'No service' : '5G');
+    g.fillStyle = bad ? '#262b3d' : '#ffffff'; g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 24; g.shadowOffsetY = 6; roundRect(g, 54, 150, W - 108, 116, 58); g.fill(); g.shadowBlur = 0; g.shadowOffsetY = 0;
+    ell(g, 126, 208, 22, 22, 'rgba(0,0,0,0)'); g.strokeStyle = bad ? '#8a92b0' : '#8a8a9a'; g.lineWidth = 8; g.beginPath(); g.arc(122, 204, 20, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.moveTo(138, 220); g.lineTo(158, 242); g.stroke();
+    g.fillStyle = bad ? '#8a92b0' : '#7a7a8a'; g.font = '500 42px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Search here', 190, 210);
+    sb(bad, bad ? 0 : 4, bad ? 'No service' : '5G');
     // ---- bottom card
     if (bad) {
-      g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(30,30,60,0.35)'; g.shadowBlur = 40; g.shadowOffsetY = -6; roundRect(g, 40, H - 640, W - 80, 560, 56); g.fill(); g.shadowBlur = 0; g.shadowOffsetY = 0;
+      g.fillStyle = '#2a3045'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 40; g.shadowOffsetY = -6; roundRect(g, 40, H - 640, W - 80, 560, 56); g.fill(); g.shadowBlur = 0; g.shadowOffsetY = 0;
       g.fillStyle = '#d23a4a'; ell(g, 150, H - 520, 52, 52, '#d23a4a'); g.strokeStyle = '#fff'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(150, H - 548); g.lineTo(150, H - 512); g.stroke(); g.beginPath(); g.moveTo(150, H - 494); g.lineTo(150, H - 492); g.stroke();
-      g.fillStyle = '#23232e'; g.font = '800 68px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.fillText('No GPS signal', 230, H - 520);
-      g.fillStyle = '#6a6a7c'; g.font = '500 42px Inter, Arial, sans-serif'; g.fillText('Location unavailable.', 112, H - 400); g.fillText('Searching for satellites...', 112, H - 340);
-      g.fillStyle = '#e8e8f0'; roundRect(g, 112, H - 270, W - 224, 118, 59); g.fill();
-      g.fillStyle = '#2a2f7a'; g.font = '700 46px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Retry', W / 2, H - 210);
+      g.fillStyle = '#f2f3fa'; g.font = '800 68px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.fillText('No GPS signal', 230, H - 520);
+      g.fillStyle = '#9aa2c0'; g.font = '500 42px Inter, Arial, sans-serif'; g.fillText('Location unavailable.', 112, H - 400); g.fillText('Searching for satellites...', 112, H - 340);
+      g.fillStyle = '#3a4260'; roundRect(g, 112, H - 270, W - 224, 118, 59); g.fill();
+      g.fillStyle = '#dfe4ff'; g.font = '700 46px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Retry', W / 2, H - 210);
     } else {
       g.fillStyle = '#ffffff'; g.shadowColor = 'rgba(30,30,60,0.35)'; g.shadowBlur = 40; g.shadowOffsetY = -6; roundRect(g, 40, H - 380, W - 80, 300, 56); g.fill(); g.shadowBlur = 0; g.shadowOffsetY = 0;
       g.fillStyle = '#23232e'; g.font = '800 62px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('Your location', 112, H - 290);
       g.fillStyle = '#2a78ff'; roundRect(g, 112, H - 220, 360, 100, 50); g.fill(); g.fillStyle = '#fff'; g.font = '700 44px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('Directions', 292, H - 168);
     }
     // home bar
-    g.fillStyle = '#23232e'; roundRect(g, W / 2 - 160, H - 36, 320, 12, 6); g.fill();
+    g.fillStyle = bad ? '#8a92b0' : '#23232e'; roundRect(g, W / 2 - 160, H - 36, 320, 12, 6); g.fill();
   });
 }
 export function pulseTex() {

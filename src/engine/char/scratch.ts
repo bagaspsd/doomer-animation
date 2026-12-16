@@ -74,7 +74,7 @@ export interface ExtRig {
   /** drawn after the torso and before the arms (steering wheel) in the upper-body frame */
   preArms?: (c: CanvasRenderingContext2D, x: { P: Prof; O: Outfit; view: number; pose: any }) => void;
   /** drawn right after each hand+forearm (watch, gauntlet cuff, pistol); origin = wrist, rotated so the hand points along +y */
-  hand?: (c: CanvasRenderingContext2D, x: { side: -1 | 1; view: number; gest: string; O: Outfit; pose: any; kind: Kind }) => void;
+  hand?: (c: CanvasRenderingContext2D, x: { side: -1 | 1; view: number; gest: string; O: Outfit; pose: any; kind: Kind; ang: number }) => void;
   /** neckwear drawn after the head in the upper-body frame (collars, hood rings), like captainCollar */
   neckwear?: (c: CanvasRenderingContext2D, x: { P: Prof; O: Outfit; tw: number; shift: number; view: number; st: HeadSt; pose: any }) => void;
 }
@@ -2133,7 +2133,7 @@ export function drawScratch(c: CanvasRenderingContext2D, kind: Kind, outfitId: s
   };
   const drawArm = (A: Arm, side: -1 | 1, welded: boolean) => {
     const sp = armSpine(A, side);
-    const extHand = (wr: V, ang: number, sd: -1 | 1, gst: string) => { const hk = extOf(O)?.hand; if (!hk) return; c.save(); c.translate(wr[0], wr[1]); c.rotate(-ang); hk(c, { side: sd, view: body.view, gest: gst, O, pose: EXT_STATE.pose, kind }); c.restore(); };
+    const extHand = (wr: V, ang: number, sd: -1 | 1, gst: string) => { const hk = extOf(O)?.hand; if (!hk) return; c.save(); c.translate(wr[0], wr[1]); c.rotate(-ang); hk(c, { side: sd, view: body.view, gest: gst, O, pose: EXT_STATE.pose, kind, ang }); c.restore(); };
     const raised = O.detail === 'captain' && A.wr[1] < A.sh[1] + 40, armRad = raised ? ((t: number) => rOf([10, 20.5, P.armR[1] + 0.5, P.armR[2] - 1])(t) + 1.8) : armRad0;
     const jersey = O.detail === 'jersey' || O.detail === 'peacoat';
     const ang = Math.atan2(A.wr[0] - A.el[0], A.wr[1] - A.el[1]), gs = side < 0 ? body.gestL : body.gestR, ho = { view: body.view, wr: P.armR[2] - 1, cuff: sleeve !== skin, npc: kind === 'npc' };

@@ -8,7 +8,7 @@ import { EUROPE } from './europe1914';
 export const POWERS = ['ru', 'de', 'ah', 'fr', 'gb', 'it', 'ot', 'sr'] as const;
 /** muted period colours (one hue family each, ~0.35-0.5 saturation) */
 export const POWER_COL: Record<string, string> = {
-  ru: '#98a861', de: '#8a8fa8', ah: '#dcb862', fr: '#6f9ccb', gb: '#d1766d', it: '#74b190', ot: '#cf9455', sr: '#b9608f',
+  ru: '#7d9a58', de: '#8d8aa8', ah: '#e2a85e', fr: '#6f9ccb', gb: '#d1766d', it: '#6fb59a', ot: '#c27a4a', sr: '#b9608f',
   es: '#dccb97', pt: '#c9bb8d', be: '#e1d5a6', nl: '#d6c391', ch: '#e8e0c4', dk: '#d8c9a0', se: '#cdd0a2', no: '#d6cfb4', ro: '#d9a98d', bg: '#cdb27c',
   gr: '#d5d9bd', al: '#d8c1a5', me: '#d9bf98', lu: '#e3d8b0', ma: '#d3be93', ad: '#e1d5a6', li: '#e1d5a6', sm: '#e1d5a6',
 };
@@ -151,12 +151,12 @@ export function paintSheet(Wpx = SHEET_PX): HTMLCanvasElement {
   for (let r = 0; r < MOUNTAINS.length; r++) {
     const line = MOUNTAINS[r].map(([lo, la]) => lonlat(lo, la));
     for (let i = 0; i + 1 < line.length; i++) {
-      const [a, b] = [line[i], line[i + 1]], len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.round(len / 0.014));
+      const [a, b] = [line[i], line[i + 1]], len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.round(len / 0.0105));
       for (let k = 0; k <= n; k++) {
         const t = k / n, j = hash(r * 100 + i * 10 + k);
-        const x = a[0] + (b[0] - a[0]) * t + (hash(j * 77) - 0.5) * 0.05, y = a[1] + (b[1] - a[1]) * t + (hash(j * 33) - 0.5) * 0.05, s = (0.011 + 0.01 * j) * K;
+        const x = a[0] + (b[0] - a[0]) * t + (hash(j * 77) - 0.5) * 0.04, y = a[1] + (b[1] - a[1]) * t + (hash(j * 33) - 0.5) * 0.04, s = (0.0042 + 0.0045 * j) * K;
         if (!powerAt(x, y)) continue;
-        c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.lineWidth = 2.6; c.lineCap = 'round'; c.lineJoin = 'round';
         c.strokeStyle = 'rgba(80,58,40,0.62)'; c.beginPath(); c.moveTo(px(x) - s, py(y) + s * 0.55); c.lineTo(px(x), py(y) - s * 0.75); c.lineTo(px(x) + s, py(y) + s * 0.55); c.stroke();
         c.strokeStyle = 'rgba(255,245,215,0.5)'; c.beginPath(); c.moveTo(px(x) - s * 0.6, py(y) + s * 0.15); c.lineTo(px(x) - s * 0.05, py(y) - s * 0.55); c.stroke();
       }

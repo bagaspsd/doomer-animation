@@ -27,9 +27,9 @@ class MapDemo {
     const S = this.table.shots, T = DEMO_T;
     this.cams = [
       { a: 0, b: 5, cam: S.wide(0, 5) },
-      { a: 5, b: 8.5, cam: S.track(5, 8.5, T.topple) },
-      { a: 8.5, b: 11, cam: S.closeDomino(8.5, 11) },
-      { a: 11, b: 14, cam: S.wide(11, 14) },
+      { a: 5, b: 6.4, cam: S.track(5, 6.4, T.topple, 0.5) },
+      { a: 6.4, b: 8.6, cam: S.closeDomino(6.4, 8.6) },
+      { a: 8.6, b: 14, cam: S.wide(8.6, 14) },
       { a: 14, b: 18, cam: S.closeDomino(14, 18) },
       { a: 18, b: 22.4, cam: S.rocket(18, 22.4, 0) },
       { a: 22.4, b: 27, cam: S.rocket(22.4, 27, 0, T.rocket) },
@@ -40,7 +40,7 @@ class MapDemo {
   }
   frame(t: number) {
     const c = this.core, T = DEMO_T, tb = this.table;
-    tb.dominoes(T.topple, t >= 5.4 && t < 14 ? 'topple' : 'standing');
+    tb.dominoes(T.topple, t >= 5.4 && t < 14 ? 'topple' : 'standing', 0.5);
     tb.rockets(T.rocket, t >= T.rocket && t < 27 ? 'launch' : 'standing');
     tb.crowns(T.crown, t >= T.crown ? 'fall' : 'on');
     tb.update(t);

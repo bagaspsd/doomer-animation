@@ -130,7 +130,7 @@ TOL = 0.0009
 def enc(pg):
     out = []
     for p in polys(pg):
-        if p.area < 3e-5: continue
+        if p.area < 0.0011: continue
         p = p.simplify(TOL, preserve_topology=True)
         if p.is_empty or not isinstance(p, Polygon): continue
         rings = [list(p.exterior.coords)[:-1]] + [list(h.coords)[:-1] for h in p.interiors if Polygon(h).area > 4e-5]

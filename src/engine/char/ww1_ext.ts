@@ -50,55 +50,62 @@ function feather(c: CanvasRenderingContext2D, bx: number, by: number, ang: numbe
 function skull(v: number, y: number) { const h = HA.hw(v, y); return { l: h.l, r: h.r, cx: (h.l + h.r) / 2 + (v ? 5 : 0), hw: (h.r - h.l) / 2 }; }
 
 // ================================================================================================ ARCHDUKE FRANZ FERDINAND
+/** one plume strand: a narrow curved quill-and-barb shape along a quadratic spine, soft pointed tip + wisps */
+function strand(c: CanvasRenderingContext2D, P0: V, P1: V, P2: V, w: number, fill: string, hi: string, seed: number) {
+  const S = (t: number): V => { const u = 1 - t; return [u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0], u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1]]; };
+  const N = 22, L: V[] = [], R: V[] = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, q = S(t), a = S(Math.min(1, t + 0.03)), b = S(Math.max(0, t - 0.03));
+    let tx = a[0] - b[0], ty = a[1] - b[1]; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+    const prof = Math.sin(Math.PI * Math.pow(t, 0.62)) * (1 - 0.35 * t) + 0.04;
+    const wob = 1 + 0.12 * Math.sin(t * 23 + seed) + 0.06 * (hash(seed * 3 + i) - 0.5);
+    L.push([q[0] - ty * w * prof * wob, q[1] + tx * w * prof * wob]); R.push([q[0] + ty * w * prof * (2 - wob), q[1] - tx * w * prof * (2 - wob)]);
+  }
+  const p = smoothPath([...L, ...R.reverse()], true, 1);
+  blob(c, p, fill, 2.6);
+  c.save(); c.clip(p);
+  c.strokeStyle = hi; c.lineWidth = 2; c.lineCap = 'round';
+  c.beginPath(); for (let i = 2; i <= N - 2; i++) { const q = S(i / N); if (i > 2) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); } c.stroke();
+  c.restore();
+  // wispy barbs at the tip end: tiny curved filaments
+  for (let k = 0; k < 1; k++) { const t = 0.78 + k * 0.1, q = S(t), r = S(Math.min(1, t + 0.1)); const dx = r[0] - q[0], dy = r[1] - q[1]; const sd = k % 2 ? 1 : -1; stroke(c, `M${q[0]} ${q[1]} q${dx * 0.5 + sd * -dy * 0.8} ${dy * 0.5 + sd * dx * 0.8} ${dx * 0.9 + sd * -dy * 1.2} ${dy * 0.9 + sd * dx * 1.2}`, 2.4, INK); }
+}
+/** the k.u.k. capercaillie plume: a dense bunch of long, dark-green cock feathers rising from the left cock of the hat and sweeping back and down (4 tone bands) */
+function plume(c: CanvasRenderingContext2D, bx: number, by: number, sweep: number) {
+  const tones = ['#10301d', '#18432a', '#235a36', '#2f7442'], hi = ['rgba(140,220,160,0.18)', 'rgba(150,230,170,0.22)', 'rgba(160,235,180,0.26)', 'rgba(180,245,195,0.3)'];
+  const n = 24;
+  for (let i = 0; i < n; i++) {
+    const f = i / (n - 1), tone = Math.min(3, Math.floor(f * 4)), j = hash(i * 5 + 2);
+    const up = 22 + 18 * hash(i + 9) + 13 * Math.sin(Math.PI * f);
+    const P0: V = [bx + (j - 0.5) * 30, by + 10 * f], P1: V = [bx + sweep * (30 + 40 * f) + 8 * j, by - up * (1.6 - 0.4 * f)], P2: V = [bx + sweep * (110 + 70 * f + 30 * j), by + 20 + 90 * f * f + 20 * j];
+    strand(c, P0, P1, P2, 16 + 6 * hash(i + 4), tones[tone], hi[tone], i * 4 + 1);
+  }
+}
 function franzHat(c: CanvasRenderingContext2D, x: { O: any; st: any; kind: any; lift: number; rot: number }) {
   const v = x.st.yaw === 1 ? 1 : 0, back = x.st.yaw === 2, y0 = -204;
   const { cx, hw } = skull(v, y0);
-  const felt = '#2c5a3a', feltD = '#1f4429', lace = GOLD;
+  const felt = '#1d3a2a', feltD = '#142a1e', lace = GOLD;
   c.save(); c.translate(0, y0 - x.lift); c.rotate(x.rot);
-  // plume (behind the hat's top edge, fountains up and back)
-  const plume = (px: number, py: number, mirror: number) => {
-    const spec: [number, number, number, number, string][] = [ // angle, length, width, droop, fill (kept short: the sprite canvas ends ~100 units above the hat)
-      [-1.3 * mirror, 64, 13, -1.6 * mirror, '#2a6b3a'], [1.25 * mirror, 66, 13, 1.55 * mirror, '#2a6b3a'],
-      [-0.95 * mirror, 82, 15, -1.5 * mirror, '#2f7a3d'], [0.9 * mirror, 84, 15, 1.45 * mirror, '#2f7a3d'],
-      [-0.55 * mirror, 94, 16, -1.35 * mirror, '#34853f'], [0.5 * mirror, 96, 16, 1.3 * mirror, '#34853f'],
-      [-0.2 * mirror, 100, 17, -1.1 * mirror, '#41985a'], [0.22 * mirror, 100, 17, 1.1 * mirror, '#4aa862'], [0 * mirror, 104, 17, 0.2 * mirror, '#58b86c'],
-    ];
-    spec.forEach((s, i) => feather(c, px, py, s[0], s[1], s[2], s[3], s[4], 'rgba(200,255,210,0.45)', i * 7 + 3));
-  };
-  if (v) { // three-quarter: long cocked hat, peaks front (+x) and back (-x), plume on the ridge leaning back
-    const L = hw * 1.62, F = hw * 1.32;
-    const body = new Path2D();
-    body.moveTo(cx - L, -6); body.bezierCurveTo(cx - L - 4, -38, cx - L * 0.55, -64, cx - 6, -66);
-    body.bezierCurveTo(cx + F * 0.55, -68, cx + F + 4, -40, cx + F + 8, -10);
-    body.bezierCurveTo(cx + F * 0.7, 10, cx + 10, 18, cx - L * 0.5, 12); body.bezierCurveTo(cx - L * 0.8, 10, cx - L, 4, cx - L, -6); body.closePath();
-    plume(cx - 6, -62, 1);
-    blob(c, body, felt);
-    c.save(); c.clip(body);
-    c.fillStyle = feltD; c.beginPath(); c.moveTo(cx - L - 10, -10); c.bezierCurveTo(cx - L * 0.4, -30, cx + F * 0.4, -30, cx + F + 20, -14); c.lineTo(cx + F + 20, 30); c.lineTo(cx - L - 10, 30); c.closePath(); c.fill();
-    c.restore();
-    stroke(c, `M${cx - L + 6} -8 C${cx - L * 0.55} -50 ${cx - 4} -74 ${cx + F * 0.5} -74 C${cx + F} -62 ${cx + F + 2} -34 ${cx + F} -14`, 4, lace);
-    stroke(c, `M${cx - L + 4} 0 C${cx - L * 0.5} -30 ${cx + F * 0.4} -30 ${cx + F} -8`, 3, lace);
-    // cockade on the near (left) cock: black/yellow rosette with a gold loop
-    button(c, cx + F * 0.38, -40, 13, '#1c1c20', false); blob(c, ell(cx + F * 0.38, -40, 7, 7), GOLD, 2.2);
-  } else {
-    const W = hw * 1.2, Hh = 62;
-    const body = new Path2D();
-    body.moveTo(cx - W, 4); body.bezierCurveTo(cx - W - 8, -30, cx - W * 0.62, -Hh + 4, cx, -Hh);
-    body.bezierCurveTo(cx + W * 0.62, -Hh + 4, cx + W + 8, -30, cx + W, 4);
-    body.bezierCurveTo(cx + W * 0.6, 22, cx - W * 0.6, 22, cx - W, 4); body.closePath();
-    plume(cx, -Hh + 6, 1);
-    blob(c, body, felt);
-    c.save(); c.clip(body);
-    c.fillStyle = feltD; c.beginPath(); c.moveTo(cx - W - 10, -4); c.bezierCurveTo(cx - W * 0.4, -18, cx + W * 0.4, -18, cx + W + 10, -4); c.lineTo(cx + W + 10, 40); c.lineTo(cx - W - 10, 40); c.closePath(); c.fill();
-    c.restore();
-    if (!back) {
-      stroke(c, `M${cx - W + 8} -2 C${cx - W * 0.6} -52 ${cx - 12} ${-Hh} ${cx} ${-(Hh - 6)}`, 4, lace);
-      stroke(c, `M${cx + W - 8} -2 C${cx + W * 0.6} -52 ${cx + 12} ${-Hh} ${cx} ${-(Hh - 6)}`, 4, lace);
-      stroke(c, `M${cx - W + 4} 2 C${cx - W * 0.5} -12 ${cx + W * 0.5} -12 ${cx + W - 4} 2`, 3.4, lace);
-      button(c, cx, -34, 14, '#1c1c20', false); blob(c, ell(cx, -34, 8, 8), GOLD, 2.4); c.fillStyle = '#c8321f'; c.beginPath(); c.arc(cx, -34, 3, 0, Math.PI * 2); c.fill();
-    } else {
-      stroke(c, `M${cx - W * 0.5} -4 C${cx - W * 0.2} -16 ${cx + W * 0.2} -16 ${cx + W * 0.5} -4`, 3, lace);
-    }
+  // cocked hat (bicorne worn athwart): two raised cocks with a dipped front line, gold braid along every edge, cockade + loop at the front
+  const Wl = hw * (v ? 1.5 : 1.34), Wr = hw * (v ? 1.15 : 1.34), pl = v ? -1 : -1; // pl: plume sweeps toward -x (back / screen left)
+  const top = (v ? -100 : -104);
+  const body = new Path2D();
+  body.moveTo(cx - Wl, -2); body.bezierCurveTo(cx - Wl - 8, -34, cx - Wl * 0.8, top, cx - Wl * 0.42, top + 8);
+  body.quadraticCurveTo(cx, top + 22, cx + Wr * 0.42, top + 8); body.bezierCurveTo(cx + Wr * 0.8, top, cx + Wr + 8, -34, cx + Wr, -2);
+  body.bezierCurveTo(cx + Wr * 0.6, 22, cx - Wl * 0.6, 22, cx - Wl, -2); body.closePath();
+  if (!back) plume(c, cx - Wl * 0.55, top + 4, pl); else plume(c, cx - Wl * 0.55, top + 4, pl);
+  blob(c, body, felt);
+  c.save(); c.clip(body);
+  c.fillStyle = feltD; c.beginPath(); c.moveTo(cx - Wl - 10, -8); c.bezierCurveTo(cx - Wl * 0.4, -22, cx + Wr * 0.4, -22, cx + Wr + 10, -8); c.lineTo(cx + Wr + 10, 40); c.lineTo(cx - Wl - 10, 40); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.07)'; c.beginPath(); c.ellipse(cx - Wl * 0.55, top + 22, 26, 8, -0.5, 0, Math.PI * 2); c.fill();
+  c.restore();
+  // gold braid: along the cock edges and the brim line
+  stroke(c, `M${cx - Wl + 4} -6 C${cx - Wl - 2} -34 ${cx - Wl * 0.78} ${top + 4} ${cx - Wl * 0.42} ${top + 12} Q${cx} ${top + 26} ${cx + Wr * 0.42} ${top + 12} C${cx + Wr * 0.78} ${top + 4} ${cx + Wr + 2} -34 ${cx + Wr - 4} -6`, 4.4, lace);
+  stroke(c, `M${cx - Wl + 6} 2 C${cx - Wl * 0.5} -20 ${cx + Wr * 0.5} -20 ${cx + Wr - 6} 2`, 3.4, lace);
+  if (!back) {
+    const kx = cx + Wr * 0.2, ky = top + 44;
+    stroke(c, `M${kx} ${ky} q-18 -22 -4 -30 q12 -4 10 12`, 3, lace); // braid loop
+    button(c, kx, ky, 13, '#141416', false); blob(c, ell(kx, ky, 8, 8), GOLD, 2.4); c.fillStyle = '#c8321f'; c.beginPath(); c.arc(kx, ky, 3, 0, Math.PI * 2); c.fill();
   }
   c.restore();
 }
@@ -309,33 +316,34 @@ function pistol(c: CanvasRenderingContext2D, flash: number) {
 
 // ================================================================================================ TIME TRAVELLER (White Wojak)
 const CYAN = '#3ff1ff', CYAN_D = '#18b7c9';
-function watch(c: CanvasRenderingContext2D, glow: number, side: -1 | 1) {
+function watch(c: CanvasRenderingContext2D, glow: number, side: -1 | 1, ang: number) {
   const g = clamp(glow, 0, 1), k = 0.55 + 0.45 * g;
+  // orientation: arm hanging (forearm vertical) -> the case sits on the OUTER side of the wrist seen edge-on; forearm raised across the body -> the dial faces the lens
+  const f0 = clamp((Math.abs(Math.sin(ang)) - 0.3) / 0.5, 0, 1), f = f0 * f0 * (3 - 2 * f0);
+  const R = 19, rx = R * lerp(0.34, 1, f), off = side * (1 - f) * 20, cy = -2;
   c.save();
-  // wrist strap (dark, cyan edge lines) wrapped over the cuff end
-  const strap = poly([[-24, -16], [24, -16], [24, 8], [-24, 8]]);
-  blob(c, strap, '#20242c', 3.4); c.save(); c.clip(strap); stroke(c, 'M-26 -12 H26', 2, CYAN_D); stroke(c, 'M-26 4 H26', 2, CYAN_D); c.restore();
-  // case: rounded square bezel, face-on (cartoon), then the emissive ring + dial
-  const cy = -4, R = 19;
-  blob(c, ell(0, cy, R + 5, R + 5), '#cfd6dc', 3.8);
-  c.fillStyle = '#0a1c30'; c.fill(ell(0, cy, R, R));
-  // glow spill on whatever is already painted (sleeve, strap, hand): additive-looking, only on opaque pixels
+  // strap: a dark band round the wrist with cyan piping
+  const strap = poly([[-24, -14], [24, -14], [24, 10], [-24, 10]]);
+  blob(c, strap, '#20242c', 3.4); c.save(); c.clip(strap); stroke(c, 'M-26 -10 H26', 2, CYAN_D); stroke(c, 'M-26 6 H26', 2, CYAN_D); c.restore();
+  // case (bezel) + dial, foreshortened by f
+  blob(c, ell(off, cy, rx + 5, R + 5), '#cfd6dc', 3.8);
+  c.fillStyle = '#0a1c30'; c.fill(ell(off, cy, rx, R));
+  // glow spill: a small radius, painted only over opaque pixels (strap, sleeve edge), never over the whole hand
   c.save(); c.globalCompositeOperation = 'source-atop';
-  const gr = c.createRadialGradient(0, cy, R * 0.4, 0, cy, 54 + 36 * g);
-  gr.addColorStop(0, `rgba(120,250,255,${0.42 * k})`); gr.addColorStop(0.5, `rgba(63,241,255,${0.18 * k})`); gr.addColorStop(1, 'rgba(63,241,255,0)');
-  c.fillStyle = gr; c.fillRect(-130, -130, 260, 260); c.restore();
-  // emissive ring: bright cyan rim + white-hot core when flashing
-  c.strokeStyle = CYAN; c.lineWidth = 5 + 2.5 * g; c.beginPath(); c.arc(0, cy, R - 2.6, 0, Math.PI * 2); c.stroke();
-  c.strokeStyle = g > 0.5 ? '#eaffff' : '#9ef7ff'; c.lineWidth = 1.8; c.beginPath(); c.arc(0, cy, R - 2.6, 0, Math.PI * 2); c.stroke();
-  // dial: ticks and two hands, a glowing centre
+  const gr = c.createRadialGradient(off, cy, 4, off, cy, 24 + 14 * g);
+  gr.addColorStop(0, `rgba(120,250,255,${0.5 * k})`); gr.addColorStop(1, 'rgba(63,241,255,0)');
+  c.fillStyle = gr; c.fillRect(-90, -90, 180, 180); c.restore();
+  // emissive ring + dial details, squeezed with the case
+  c.save(); c.translate(off, cy); c.scale(rx / R, 1);
+  c.strokeStyle = CYAN; c.lineWidth = 5 + 2.5 * g; c.beginPath(); c.arc(0, 0, R - 2.6, 0, Math.PI * 2); c.stroke();
+  c.strokeStyle = g > 0.5 ? '#eaffff' : '#9ef7ff'; c.lineWidth = 1.8; c.beginPath(); c.arc(0, 0, R - 2.6, 0, Math.PI * 2); c.stroke();
   c.strokeStyle = CYAN; c.lineWidth = 2; c.lineCap = 'round';
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; c.beginPath(); c.moveTo(Math.cos(a) * 9.5, cy + Math.sin(a) * 9.5); c.lineTo(Math.cos(a) * 12, cy + Math.sin(a) * 12); c.stroke(); }
-  c.lineWidth = 2.6; c.beginPath(); c.moveTo(0, cy); c.lineTo(0, cy - 9); c.moveTo(0, cy); c.lineTo(6.5, cy + 3); c.stroke();
-  c.fillStyle = '#eaffff'; c.beginPath(); c.arc(0, cy, 2.4 + 1.6 * g, 0, Math.PI * 2); c.fill();
-  // crown knob
-  blob(c, poly([[R + 4, cy - 5], [R + 11, cy - 5], [R + 11, cy + 5], [R + 4, cy + 5]]), '#cfd6dc', 2.6);
-  // report the dial centre (canvas px) so a scene can pin a real 3D light / glow to it
-  EXT_STATE.out[side < 0 ? 'watchL' : 'watchR'] = extCanvasPt(c, 0, cy);
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; c.beginPath(); c.moveTo(Math.cos(a) * 9.5, Math.sin(a) * 9.5); c.lineTo(Math.cos(a) * 12, Math.sin(a) * 12); c.stroke(); }
+  c.lineWidth = 2.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -9); c.moveTo(0, 0); c.lineTo(6.5, 3); c.stroke();
+  c.fillStyle = '#eaffff'; c.beginPath(); c.arc(0, 0, 2.4 + 1.6 * g, 0, Math.PI * 2); c.fill();
+  c.restore();
+  blob(c, poly([[off + rx + 4, cy - 5], [off + rx + 10, cy - 5], [off + rx + 10, cy + 5], [off + rx + 4, cy + 5]]), '#cfd6dc', 2.6);
+  EXT_STATE.out[side < 0 ? 'watchL' : 'watchR'] = extCanvasPt(c, off, cy);
   c.restore();
 }
 
@@ -405,6 +413,7 @@ function franzNeck(c: CanvasRenderingContext2D, x: { P: any; O: any; tw: number;
 function principNeck(c: CanvasRenderingContext2D, x: { P: any; O: any; tw: number; shift: number; view: number }) {
   const { P, shift, view } = x, y0 = P.neckY + 8, cx = shift * 0.5 + (view === 1 ? 4 : 0), W = 70;
   if (view === 2) return;
+  blob(c, new Path2D(`M${cx - 76} ${y0 - 14} Q${cx} ${y0 - 2} ${cx + 76} ${y0 - 14} L${cx + 84} ${y0 + 20} Q${cx} ${y0 + 40} ${cx - 84} ${y0 + 20}Z`), '#d9d6cc', 3.4);
   for (const s of [-1, 1]) {
     const k = view === 1 && s > 0 ? 0.8 : 1;
     blob(c, poly([[cx + s * 10, y0 + 10], [cx + s * W * k, y0 + 2], [cx + s * (W + 6) * k, y0 + 40], [cx + s * 14, y0 + 62]]), '#e4e1d6', 3.4);
@@ -416,6 +425,7 @@ function principNeck(c: CanvasRenderingContext2D, x: { P: any; O: any; tw: numbe
 const FRANZ: ExtRig = { detail: franzDetail, hat: franzHat, neckwear: franzNeck, face: (c, x) => handlebar(c, x.hv, '#2a1c14', '#7a6048') };
 const DRIVER: ExtRig = {
   detail: driverDetail, hat: driverHat,
+  neckwear: (c, x) => { const { P, shift, view } = x, y0 = P.neckY + 6, cx = shift * 0.5 + (view === 1 ? 4 : 0), lea = shadeHex(x.O.torso as string, 0.22); const W = view === 2 ? 84 : 92; blob(c, new Path2D(`M${cx - W} ${y0 - 6} Q${cx} ${y0 + (view === 2 ? 4 : 14)} ${cx + W} ${y0 - 6} L${cx + W + 12} ${y0 + 40} Q${cx} ${y0 + 62} ${cx - W - 12} ${y0 + 40}Z`), lea, 3.8); stroke(c, `M${cx - W + 4} ${y0 + 28} Q${cx} ${y0 + 48} ${cx + W - 4} ${y0 + 28}`, 2, 'rgba(0,0,0,0.35)'); },
   face: (c, x) => bushy(c, x.hv, '#4a382a', '#a08a70'),
   hand: (c, x) => { if (x.view === 2 && false) return; gauntlet(c, x.O.torso as string); },
   preArms: (c, x) => {
@@ -436,7 +446,7 @@ const PRINCIP: ExtRig = {
 };
 const TRAVELER: ExtRig = {
   detail: travelerDetail, neckwear: travelerNeck,
-  hand: (c, x) => { if (x.side < 0) watch(c, x.pose?.ww1?.watch?.glow ?? 0.35, -1); },
+  hand: (c, x) => { if (x.side < 0) watch(c, x.pose?.ww1?.watch?.glow ?? 0.35, -1, x.ang); },
 };
 
 /** register the four rigs + outfits with the scratch drawer (idempotent) */

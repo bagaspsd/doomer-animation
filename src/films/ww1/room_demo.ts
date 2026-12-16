@@ -53,7 +53,7 @@ class Demo implements FilmEngine {
     this.scene.updateMatrixWorld();
     this.core.begin();
     const m = set.mood;
-    this.core.view(this.scene, 1, { clear: set.clear(), ink: m.ink, inkFar: 60, bloom: m.bloom, bloomThreshold: m.bloomThr, focus, aperture: sh.spot === 'phone' ? 0.45 : 0.18, post: { haze: { color: [0.5, 0.5, 0.6], density: 0.0 } } });
+    this.core.view(this.scene, 1, { clear: set.clear(), ink: m.ink, inkFar: 60, bloom: m.bloom, bloomThreshold: m.bloomThr, focus, aperture: sh.spot === 'phone' ? 0.14 : 0.1, post: { haze: { color: [0.5, 0.5, 0.6], density: 0.0 } } });
     this.core.setGlitch(0, t);
     this.core.setTime(t);
     this.core.finish({ ...DEFAULT_GRADE, ...m.grade });

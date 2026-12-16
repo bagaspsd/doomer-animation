@@ -129,7 +129,7 @@ export function buildPortal(o: { radius?: number; centreY?: number } = {}): Port
   // ---- the vortex: a base disc (opaque, cel-banded spiral) + an additive streak layer turning the other way
   const mk = (mode: number, dir: number) => new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide,
-    uniforms: { uTime: { value: 0 }, uAmp: { value: 0 }, uDir: { value: dir }, uMode: { value: mode }, uFlash: { value: 0 }, uCore: { value: new THREE.Color('#e8fbff') }, uMid: { value: new THREE.Color('#2fd0ff') }, uOuter: { value: new THREE.Color('#7a4bff') }, uDeep: { value: new THREE.Color('#150a44') } },
+    uniforms: { uTime: { value: 0 }, uAmp: { value: 0 }, uDir: { value: dir }, uMode: { value: mode }, uFlash: { value: 0 }, uCore: { value: new THREE.Color('#e8fbff') }, uMid: { value: new THREE.Color('#2fd0ff') }, uOuter: { value: new THREE.Color('#7a4bff') }, uDeep: { value: new THREE.Color('#2c1a82') } },
     ...(mode ? { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false } : {}),
   });
   const baseMat = mk(0, 1), overMat = mk(1, -1.3);

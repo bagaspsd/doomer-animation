@@ -19,11 +19,11 @@ export function archMats(): ArchMats {
   const dark = new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.9 });
   const curtain = new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 1, side: THREE.DoubleSide });
   M = {
-    plaster: prep(materials.plaster({ base: '#f4ead6', wear: 0.35, scale: 1.4 })),
+    plaster: prep(materials.plaster({ base: '#f4ead6', wear: 0.08, scale: 1.4 })),
     brick: prep(materials.brick({ base: '#c4694a', scale: 0.8 })),
     stone: prep(materials.stone({ base: '#cfc8ba', scale: 0.7 })),
     planks: prep(materials.wood({ base: '#b88a54', scale: 0.7 })),
-    roof: prep(materials.brick({ base: '#c5683f', accent: '#7c3f2a', scale: 0.5, rotate: 0.0 })),
+    roof: prep(materials.brick({ base: '#a8664a', accent: '#5e3a2c', scale: 0.5, rotate: 0.0 })),
     tile: prep(materials.tile({ base: '#e8dcc2', scale: 0.6 })),
     marble: prep(materials.marble({ base: '#f1ece4', scale: 0.8 })),
     awning: prep(materials.fabric({ base: '#ffffff', accent: '#bd3a30', variant: 'stripe', scale: 2.2 })),
@@ -68,6 +68,44 @@ export function signBoard(w: number, h: number, text: string, o: { bg?: string; 
   tex.anisotropy = 8;
   const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55 });
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+}
+
+
+const interiorCache = new Map<string, THREE.CanvasTexture>();
+/** a warm lit room seen through a shop window (painted once, unlit): counter, shelves, bottles, cakes, glowing pendant lamps */
+function shopInterior(kind: 'cafe' | 'shop', seed: number) {
+  const key = kind + (seed % 3);
+  const hit = interiorCache.get(key);
+  if (hit) return hit;
+  const tex = canvasTexture(256, 256, (c) => {
+    const rr = rng(seed * 11 + 3);
+    const g = c.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#5a3a24'); g.addColorStop(0.6, '#8a5a34'); g.addColorStop(1, '#3c2618');
+    c.fillStyle = g; c.fillRect(0, 0, 256, 256);
+    // back wall panelling and arches
+    c.fillStyle = 'rgba(255,214,150,0.16)';
+    for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(32 + i * 64, 100, 26, Math.PI, 0); c.lineTo(58 + i * 64, 170); c.lineTo(6 + i * 64, 170); c.fill(); }
+    // shelves with bottles / cups
+    for (const y of [70, 108, 146]) {
+      c.fillStyle = '#2a1a10'; c.fillRect(0, y, 256, 5);
+      for (let x = 6; x < 250; x += 11 + rr() * 8) { const h = 14 + rr() * 16; c.fillStyle = ['#d9a441', '#7a2d2d', '#5b7f4a', '#e8dcc0', '#9a5a2a'][Math.floor(rr() * 5)]; c.fillRect(x, y - h, 6 + rr() * 4, h); }
+    }
+    // counter with a marble top and some cakes
+    c.fillStyle = '#2b1a10'; c.fillRect(0, 186, 256, 70);
+    c.fillStyle = '#e9e1d2'; c.fillRect(0, 182, 256, 9);
+    for (let x = 12; x < 250; x += 30) { c.fillStyle = ['#e8b66a', '#c9694a', '#f3e2b8'][Math.floor(rr() * 3)]; c.beginPath(); c.ellipse(x, 176, 11, 7, 0, Math.PI, 0); c.fill(); }
+    // pendant lamps: warm pools of light
+    for (const x of [48, 128, 208]) {
+      const rg = c.createRadialGradient(x, 52, 2, x, 52, 70);
+      rg.addColorStop(0, 'rgba(255,238,170,0.95)'); rg.addColorStop(0.25, 'rgba(255,206,120,0.5)'); rg.addColorStop(1, 'rgba(255,190,100,0)');
+      c.fillStyle = rg; c.fillRect(0, 0, 256, 190);
+      c.fillStyle = '#1d1b21'; c.fillRect(x - 1, 0, 2, 40); c.fillStyle = '#f6e2a0'; c.beginPath(); c.arc(x, 48, 9, 0, 7); c.fill();
+    }
+    if (kind === 'cafe') { c.fillStyle = 'rgba(20,12,8,0.7)'; for (const x of [30, 100, 170, 225]) { c.beginPath(); c.arc(x, 200, 8, 0, 7); c.fill(); c.fillRect(x - 6, 205, 12, 40); } }
+  });
+  tex.colorSpace = THREE.SRGBColorSpace;
+  interiorCache.set(key, tex);
+  return tex;
 }
 
 /** one window (opening 1.0 x 1.85 by default) at (cx, cy = sill height) of the facade plane z = 0 */
@@ -292,13 +330,16 @@ function ground(P: Parts, A: ArchMats, r: () => number, G: THREE.Group, o: Build
     // piers
     P.box(0.55, gh - 0.3, 0.3, t, A.stone, { p: [bay * s + 0.28, (gh - 0.3) / 2 + 0.55, 0.15] }, 0);
     // glass with warm interior light + dark interior behind + mullions
-    P.box(gw, gH, 0.04, '#e9c68d', A.glass, { p: [cx, gy + gH / 2, 0.06] }, 0);
-    P.box(gw - 0.2, gH - 0.2, 0.03, '#7a5a3c', A.dark, { p: [cx, gy + gH / 2, 0.04] }, 0);
+    {
+      // the lit room seen through the glass: a painted plane just behind the mullions (unlit), plus a faint sky reflection band
+      const im = new THREE.Mesh(new THREE.PlaneGeometry(gw, gH), new THREE.MeshBasicMaterial({ map: shopInterior(o.ground === 'cafe' ? 'cafe' : 'shop', o.seed + s), color: '#e0d0bc' }));
+      im.position.set(cx, gy + gH / 2, 0.06);
+      G.add(im);
+    }
     const doorX = o.ground === 'cafe' ? (s === 1 ? cx : null) : (s === 0 ? cx + gw * 0.28 : null);
-    const arch = new THREE.CylinderGeometry(gw / 2, gw / 2, 0.14, 20, 1, false, -Math.PI / 2, Math.PI); arch.rotateX(Math.PI / 2);
-    P.add(arch, '#e9c68d', A.glass, { p: [cx, gy + gH, 0.07] });
-    const arch2 = new THREE.TorusGeometry(gw / 2 + 0.05, 0.06, 6, 20, Math.PI);
-    P.add(arch2, t, A.stone, { p: [cx, gy + gH, 0.1] });
+    P.box(gw + 0.2, 0.16, 0.2, t, A.stone, { p: [cx, gy + gH + 0.08, 0.1] }, 0); // flat lintel over the glass
+    P.box(gw, 0.5, 0.05, '#2c3a4a', A.glass, { p: [cx, gy + gH + 0.35, 0.05] }, 0); // transom light
+    for (let k = 1; k < 6; k++) P.box(0.04, 0.5, 0.07, '#2a1c12', A.dark, { p: [cx - gw / 2 + (k * gw) / 6, gy + gH + 0.35, 0.08] }, 0);
     for (const sx of [-1, 1]) P.box(0.1, gH + 0.1, 0.16, t, A.stone, { p: [cx + sx * (gw / 2 + 0.05), gy + gH / 2, 0.09] }, 0);
     P.box(gw + 0.3, 0.2, 0.3, t, A.stone, { p: [cx, gy - 0.1, 0.15] }, 0);
     for (let k = 1; k < 4; k++) P.box(0.04, gH, 0.06, '#2a1c12', A.dark, { p: [cx - gw / 2 + (k * gw) / 4, gy + gH / 2, 0.1] }, 0);
