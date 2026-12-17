@@ -45,6 +45,7 @@ type SceneId = 'street' | 'map' | 'roomN' | 'roomA';
 const REAL_T0 = T.stalled - 10.35; // the car stalls exactly on 'stalled'
 const ALT_T0 = 26.26; // the motorcade's Archduke car crosses x = 12.5 at 31.12 s
 const FLASH1 = T.two + 0.08, FLASH2 = T.shots + 0.3; // two shots: non-graphic muzzle flashes
+const HIT_DT = 0.07; // the bullet's flight: the hit lands this long after Princip's flash
 const SIGN_T = T.what - 0.15; // he pushes the board just before 'What if the driver'
 const SIGN_SCALE = 0.66; // the signpost is scaled so its lower board hangs at hand height (1.8 m): he pushes the arm with his own hand
 const SIGN_SP = V(9.63, 0.16, -4.85); // where the Traveler stands: his raised hand meets the lower board 0.6 m out from the post
@@ -110,7 +111,14 @@ export class Ww1Film implements FilmEngine {
     this.street = new Street({ placeholders: false });
     this.street.plan('real', REAL_T0).plan('alt', ALT_T0).spinSign(SIGN_T, 1.7, 1);
     this.street.trackT0 = 10.9; this.street.whipT0 = 29.4;
-    this.street.shotFlash(FLASH1).object.scale.setScalar(1.9); this.street.shotFlash(FLASH2).object.scale.setScalar(1.9);
+    // Princip's pistol: only a tiny spark + smoke at the muzzle (no glow orb near his face); the real hit effect lands on Franz's tunic
+    this.street.shotFlash(FLASH1).object.scale.setScalar(0.3); this.street.shotFlash(FLASH2).object.scale.setScalar(0.3);
+    for (const tf of [FLASH1, FLASH2]) {
+      const st = this.street.carAt('real', tf), th = tf + HIT_DT;
+      const m = new THREE.Matrix4().compose(V(st.x, st.bob, st.z), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), st.yaw), V(1, 1, 1));
+      const chest = V(0.02, 1.27, -1.05).applyMatrix4(m); // Franz's chest: passenger side of the rear bench, the tunic facing Princip (world +x)
+      this.street.shotFlash(th, { from: chest.add(V(0.12, 0, 0.05)), dir: V(-1, 0.04, 0) }).object.scale.setScalar(1.6);
+    }
     s.add(this.street.group);
     this.table = buildMapTable();
     s.add(this.table.group);
@@ -160,7 +168,7 @@ export class Ww1Film implements FilmEngine {
     add({ id: 'S2c', a: 13.4, b: 16.2, scene: 'street', size: 'medium', shadow: 20, note: "'wrong turn ... stalled': stall medium, slow push, steam rises at 15", cam: move(13.4, 16.2, 'decay', () => cam([10.8, 1.5, -15.8], [16.0, 1.2, -7.6], 48, 9.2, 0.3), () => cam([11.8, 1.5, -14.4], [16.2, 1.25, -7.6], 42, 7.6, 0.3)) });
     add({ id: 'S2d', a: 16.2, b: 18.5, scene: 'street', size: 'medium close', shadow: 18, note: "'assassin' Princip in three-quarter from the avenue, he raises the arm, flash x2 at 'Two shots'", whipOut: true, cam: move(16.2, 18.5, 'drift', () => cam([14.6, 1.5, -15.8], [16.8, 1.4, -7.2], 52, 9.2, 0.2), () => cam([15.0, 1.5, -14.8], [16.8, 1.4, -7.2], 46, 7.8, 0.2)) });
     add({ id: 'M1a', a: 18.5, b: 22.0, scene: 'map', size: 'wide', note: "'Europe exploded' map table crane, dominoes topple from Sarajevo", whipIn: true, cam: TB.track(18.5, 22.0, MAP1_T0, MAP1_TEMPO) });
-    add({ id: 'M1b', a: 22.0, b: T.now, scene: 'map', size: 'wide', note: "'World War II, the Cold War, every border' crane rise over the whole toppling chain", whipOut: true, cam: TB.wide(22.0, T.now) });
+    add({ id: 'M1b', a: 22.0, b: T.now, scene: 'map', size: 'close', note: "'World War II, the Cold War, every border' close on the chain as the wave front reaches Vienna-Berlin, slow decay push", whipOut: true, cam: TB.closeDomino(22.0, T.now, this.table.doms.frontIndex((23.3 - MAP1_T0) * MAP1_TEMPO)) });
     // ---------------- S3: alternate 1914
     add({ id: 'S3a', a: T.now, b: 29.4, scene: 'street', size: 'medium close', shadow: 18, note: "'Now flip the wheel' the Traveler pops out of a portal beside the signpost and spins it", whipIn: true, cam: move(T.now, 29.4, 'decay', () => cam([13.4, 1.5, -0.3], [9.7, 1.5, -5.3], 52, 6.6, 0.2), () => cam([12.4, 1.5, -1.3], [9.8, 1.6, -5.3], 46, 5.2, 0.2)) });
     add({ id: 'S3b', a: 29.4, b: 32.55, scene: 'street', size: 'wide', shadow: 30, note: "'The motorcade speeds past the cafe' whip-follow of the 3 cars", cam: (t) => stc('motorcadeWhip', t - 29.4) });
@@ -249,12 +257,23 @@ export class Ww1Film implements FilmEngine {
         const dp = car.world(car.anchors.driverSeat), v = this.look(heading, dp, camera);
         const stalled = real && t > T.stalled, wrong = real && t > T.wrong;
         const face = stalled ? 'shock' : wrong ? 'worried' : 'neutral';
-        const dpose = pose('driver', 'sit', { t: tq, view: v.view, facing: v.facing, face, noWheel: true, seed: slot * 5 + 1 });
+        let dv = v;
+        if (real && slot === 1 && t > FLASH1 + HIT_DT) { const fq = car.world(car.anchors.consortSeat); dv = this.look(fq.clone().sub(dp).setY(0).normalize(), dp, camera); if (dv.view === 'back') dv = v; }
+        const dpose = pose('driver', 'sit', { t: tq, view: dv.view, facing: dv.facing, face: t > FLASH1 + HIT_DT && real ? 'shock' : face, noWheel: true, seed: slot * 5 + 1 });
         this.put(key, 'driver', dp.clone().setY(dp.y - SEAT_HIP.driver), camera, dpose, 1, tint);
         if (slot === 1) {
           const fp = car.world(car.anchors.consortSeat.clone().setZ(-1.05)), vf = this.look(heading, fp, camera);
-          const fface = real ? (t > FLASH1 + 0.1 ? 'shock' : stalled ? 'worried' : 'neutral') : 'smug';
-          this.put('franz', 'franz', fp.clone().setY(fp.y - SEAT_HIP.franz), camera, pose('franz', 'sit', { t: tq, view: vf.view, facing: vf.facing, face: fface }), 1, tint);
+          const fface = real ? (t > FLASH1 + HIT_DT ? 'shock' : stalled ? 'worried' : 'neutral') : 'smug';
+          const fpose = pose('franz', 'sit', { t: tq, view: vf.view, facing: vf.facing, face: fface }) as Record<string, unknown>;
+          if (real) {
+            // two hits (non-graphic): a 4-frame eased kick back on each, a damped settle, then the hand goes to the chest (eased, 0.3 s)
+            const kick = (T0: number) => { const a = t - (T0 + HIT_DT); return a < 0 ? 0 : (a < 4 / 60 ? outCubic(a / (4 / 60)) : Math.exp(-(a - 4 / 60) * 4.5) * (1 + 0.12 * Math.sin((a - 4 / 60) * 14))); };
+            const j = Math.min(1.2, kick(FLASH1) + 0.8 * kick(FLASH2));
+            fpose.rot = 0.13 * j; fpose.squash = 0.35 * j;
+            const he = clamp01((t - (FLASH1 + HIT_DT)) / 0.3), hk = he * he * (3 - 2 * he);
+            if (hk > 0) fpose.armL = [lerp(0.18, 0.62, hk), lerp(0.05, 2.05, hk)];
+          }
+          this.put('franz', 'franz', fp.clone().setY(fp.y - SEAT_HIP.franz), camera, fpose as ReturnType<typeof pose>, 1, tint);
         }
       }
       // Princip on the pavement corner (faces -x): in the real timeline he raises the pistol arm at 'Two shots', in the alternate one he stands and stares
@@ -264,7 +283,7 @@ export class Ww1Film implements FilmEngine {
       if (real) {
         const k = outCubic((t - (FLASH1 - 0.45)) / (5 / 30));
         const fl = Math.max(clamp01(1 - Math.abs(t - FLASH1 - 0.03) / 0.07), clamp01(1 - Math.abs(t - FLASH2 - 0.03) / 0.07));
-        pp0 = t > FLASH1 - 0.45 ? pose('princip', 'shot', { t: tq, view: v.view, facing: v.facing, face: 'neutral', k: clamp01(k), flash: fl }) : pose('princip', 'stand', { t: tq, view: v.view, facing: v.facing, face: 'neutral' });
+        pp0 = t > FLASH1 - 0.45 ? pose('princip', 'shot', { t: tq, view: v.view, facing: v.facing, face: 'neutral', k: clamp01(k), flash: fl * 0.3 }) : pose('princip', 'stand', { t: tq, view: v.view, facing: v.facing, face: 'neutral' });
       } else pp0 = pose('princip', 'low', { t: tq, view: v.view, facing: v.facing, face: t > T.staring - 0.5 ? 'stare' : 'neutral' });
       this.put('princip', 'princip', pp, camera, pp0!, 1, tint);
       // the Time Traveler beside the signpost (alternate timeline)

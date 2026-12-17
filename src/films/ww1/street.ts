@@ -267,11 +267,30 @@ export class Street {
     const earth = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: '#8a9a68', roughness: 1 }));
     earth.rotation.x = -HP; earth.position.y = -0.06; earth.receiveShadow = true;
     G.add(earth);
-    const roadMat = materials.stone({ base: '#6a5a4a', scale: 0.09, tint: '#b09a84', bump: 1.0 });
+    // the far road: a mip-mapped cobble-pattern texture (same palette / stone size as the real cobbles), so the instanced cobbles near the camera blend into it without a seam and nothing aliases in the distance
+    const cobTex = (() => {
+      const N = 1024, tileM = 4, cvs = document.createElement('canvas'); cvs.width = cvs.height = N;
+      const c = cvs.getContext('2d')!, rr = rng(77);
+      c.fillStyle = '#4a3e36'; c.fillRect(0, 0, N, N);
+      const pal = ['#9a8e7e', '#948774', '#a09484', '#8f8576', '#a3977f', '#8c8272', '#9b9084', '#968a78', '#928a80', '#a0968a'];
+      const sz = (0.125 / tileM) * N, rows = Math.round(N / sz), cols = Math.round(N / sz);
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const x = (i + (j % 2) * 0.5) * (N / cols), y = j * (N / rows);
+        c.fillStyle = pal[Math.floor(rr() * pal.length)];
+        const w = N / cols * 0.88, h = N / rows * 0.86;
+        c.beginPath(); c.roundRect(x + 1, y + 1, w, h, 2); c.fill();
+        c.fillStyle = 'rgba(255,240,215,0.12)'; c.fillRect(x + 2, y + 2, w - 2, h * 0.4);
+        if (x + w > N) { c.fillStyle = pal[Math.floor(rr() * pal.length)]; c.beginPath(); c.roundRect(x - N + 1, y + 1, w, h, 2); c.fill(); }
+      }
+      const t = new THREE.CanvasTexture(cvs);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
+      return { t, tileM };
+    })();
     const road = (x0: number, x1: number, z0: number, z1: number, y = 0.0) => {
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0);
       g.rotateX(-HP);
-      const m = kitMesh(g, roadMat);
+      const tt = cobTex.t.clone(); tt.needsUpdate = true; tt.repeat.set((x1 - x0) / cobTex.tileM, (z1 - z0) / cobTex.tileM);
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tt, color: '#a08f7c', roughness: 0.95, metalness: 0, emissive: '#6a5240', emissiveIntensity: 0.4 }));
       m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
       m.receiveShadow = true;
       G.add(m);
@@ -286,7 +305,7 @@ export class Street {
     G.add(this.cobbles.group);
     // manhole covers and a tram-less gutter line
     const iron = new THREE.MeshStandardMaterial({ color: '#3a373f', roughness: 0.6, metalness: 0.4 });
-    for (const [x, z] of [[-6, -0.6], [21, 1.0], [13.2, -16]] as [number, number][]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.03, 20), iron); m.position.set(x, 0.07, z); m.receiveShadow = true; G.add(m); }
+    void iron; // (the manhole discs were removed: a flat dark disc read as a render glitch on the cobbles)
     // pavements: big flagstones; high kerbs
     const pave = materials.stone({ base: '#cbc2b0', scale: 0.32, bump: 1.2 });
     const slab = (x0: number, x1: number, z0: number, z1: number) => {
@@ -477,7 +496,7 @@ export class Street {
       coughs.forEach((cs_, i) => plumes.push(new Plume({ seed: 20 + i, kind: 'soft', origin: (tb) => worldAnchor(c.anchors.exhaust, tb), count: 5, t0: t0 + cs_, dur: 0.06, life: 1.4, spread: [0.03, 0.03], rise: 0.35, w: [0.24, 0.46], h: [0.2, 0.4], alpha: i > 3 ? 0.5 : 0.36, color: i > 3 ? '#5e5a58' : '#8f8a86', wind: V(0.0, 0, -0.3), grow: 1.5 })));
       // radiator steam after the stall: tall thin wisps from the cap, for a long while
       const cap = worldAnchor(c.anchors.hoodSteam, t0 + REAL.sStop + 1);
-      plumes.push(new Plume({ seed: 3, kind: 'tall', origin: cap, count: 34, t0: t0 + REAL.sStop + 0.3, dur: 8, life: 2.6, spread: [0.22, 0.4], rise: 1.1, w: [0.6, 1.1], h: [0.9, 1.7], alpha: 0.55, color: '#f8fafc', wind }));
+      plumes.push(new Plume({ seed: 3, kind: 'tall', origin: cap, count: 26, t0: t0 + REAL.sStop + 0.3, dur: 8, life: 1.3, spread: [0.05, 0.12], rise: 0.4, w: [0.18, 0.32], h: [0.3, 0.5], alpha: 0.16, color: '#f8fafc', wind: V(0, 0, 0) })); // a thin low column between the two heads (Driver x=-0.34, Archduke x=+0.3): both faces stay readable
       // a thin dust haze kicked up at the kerb as the car dies
       plumes.push(new Plume({ seed: 8, kind: 'flat', origin: V(15.4, 0.1, -7.6), count: 6, t0: t0 + 9.9, dur: 0.9, life: 1.6, spread: [1.2, 1.5], rise: 0.12, w: [1.4, 2.4], h: [0.5, 0.9], alpha: 0.14, color: '#d8c9ae', wind: V(0.2, 0, 0), billboard: false, grow: 1.0 }));
     } else {
@@ -539,7 +558,7 @@ export class Street {
   /** advance everything to film time t (cars, wheels, flags, bunting, smoke, flash, sky) */
   update(t: number, camera: THREE.PerspectiveCamera) {
     this.kit.update(t, camera);
-    this.cobbles.cull(camera.position, 44);
+    this.cobbles.cull(camera.position, 26);
     // cars: show the ones of the active plan
     for (const c of this.cars) c.group.visible = false;
     const act = this.plans.filter((p) => (p.kind === 'real' ? t >= p.t0 - 0.05 && t < p.t0 + 40 : t >= p.t0 - 0.05 && t < p.t0 + 8)).sort((a, b) => b.t0 - a.t0)[0];
