@@ -194,13 +194,13 @@ export const STREET_CAMS: Record<string, StreetCam> = {
   },
   /** 3 medium on the stall: from the west pavement of the side street, low, the stalled car with Princip behind it; slow push */
   stallMedium: {
-    name: 'stall medium', dur: 3.6, note: 'from (9.6, 1.35, -2.8) towards the car; push-in 12 %; Princip is right of the car, the cafe corner behind',
-    rig: (u) => { const k = easeInOutSine(cl(u / 3.6)); return lerpCS(cs(V(9.4, 1.4, -2.2), V(15.6, 1.15, -7.6), 46, 7.6, 0.3), cs(V(10.4, 1.4, -3.2), V(15.8, 1.2, -7.4), 41, 6.6, 0.3), k); },
+    name: 'stall medium', dur: 3.6, note: 'from the side street 8.5 m north of the car, looking south back at it (front 3/4, sunlit side to the lens); slow push-in; Princip stands left of the car, the cafe corner behind',
+    rig: (u) => { const k = easeInOutSine(cl(u / 3.6)); return lerpCS(cs(V(12.4, 1.5, -16.4), V(16.4, 1.2, -7.6), 48, 8.8, 0.3), cs(V(13.2, 1.5, -15.0), V(16.6, 1.25, -7.6), 42, 7.4, 0.3), k); },
   },
   /** 4 over the shoulder of Princip: behind and right of him, looking at the car and the Archduke through the gap */
   principOTS: {
     name: 'Princip over-shoulder', dur: 3.0, note: 'camera 1.4 m behind Princip (east), 0.5 m above his shoulder, looking west at the car; slow creep',
-    rig: (u) => { const k = easeInOutSine(cl(u / 3.0)); return lerpCS(cs(V(20.1, 1.62, -6.0), V(15.4, 1.2, -7.6), 44, 5.2, 0.35), cs(V(19.7, 1.58, -6.25), V(15.4, 1.22, -7.6), 40, 4.8, 0.35), k); },
+    rig: (u) => { const k = easeInOutSine(cl(u / 3.0)); return lerpCS(cs(V(21.2, 1.66, -5.7), V(15.4, 1.2, -7.6), 42, 6.4, 0.35), cs(V(20.8, 1.62, -5.95), V(15.4, 1.22, -7.6), 40, 4.8, 0.35), k); },
   },
   /** 5 signpost close: camera low and near, looking up at the boards, with the side street behind; the top spins during the shot */
   signClose: {
@@ -209,19 +209,17 @@ export const STREET_CAMS: Record<string, StreetCam> = {
   },
   /** 6 motorcade whip: camera on the south pavement looks west along the empty road, then whip-pans east (0.33 s) to follow the lead car as it passes the mouth */
   motorcadeWhip: {
-    name: 'motorcade whip pan', dur: 2.6, note: 'fixed position (12.5, 1.5, 6.4); the lead car passes x = 12.5 at u = 1.05 s; the whip is 0.33 s',
-    rig: (u) => {
-      const w0 = 0.72, w1 = w0 + 0.33; // whip window
-      const k = easeInOutCubic(cl((u - w0) / (w1 - w0)));
-      const slow = 0.0 + 0.04 * Math.sin(u * 0.9);
-      const yaw0 = Math.atan2(-1, -0.05), yaw1 = Math.atan2(1.0, 0.15) ;
-      void yaw0; void yaw1;
-      const a0 = V(-1, 0.0, -0.55).normalize(), a1 = V(1, 0.0, -0.4).normalize();
-      const dir = a0.clone().lerp(a1, k).normalize();
-      const pos = V(12.5, 1.5, 6.4);
-      const tgt = pos.clone().addScaledVector(dir, 12).add(V(0, 0.2 + slow * 0.2, 0));
-      const roll = 0.04 * Math.sin(Math.PI * k);
-      return cs(pos, tgt, 62 + 4 * Math.sin(Math.PI * k), 8, 0.15, roll);
+    name: 'motorcade whip pan', dur: 2.8, note: 'camera fixed over the river parapet at (12.5, 1.7, 9.6); it follows the Archduke\'s car with a 0.16 s lag, so the pan whips as the motorcade crosses x = 12.5 (the lead car at u = 1.05 s, the Archduke car at u = 1.72 s)',
+    rig: (u, S) => {
+      const lag = 0.16;
+      const c = S.carAt('alt', S.whipT0 + u - lag, 1), d = S.carAt('alt', S.whipT0 + u - lag + 0.4, 1);
+      const sp = Math.min(1, Math.abs(d.x - c.x) / 9);
+      const tgt = V(c.x + 2.0, 0.95, c.z);
+      const pos = V(12.5, 1.7, 9.6);
+      const ang = Math.atan2(tgt.x - pos.x, -(tgt.z - pos.z));
+      const roll = 0.045 * Math.sin(Math.min(Math.PI, Math.abs(ang) * 2.2)) * Math.sign(-ang);
+      void sp;
+      return cs(pos, tgt, 58, 8, 0.15, roll);
     },
   },
 };
@@ -242,6 +240,10 @@ export class Street {
   /** film time at which the tracking shot starts (set by the demo so STREET_CAMS.trackCar can look up the car) */
   trackT0 = 0;
   t0real = 0;
+  /** the alt timeline's t0 (set by plan('alt', t0)) */
+  altT0 = 0;
+  /** film time at which the motorcade whip shot starts */
+  whipT0 = 0;
   /** the spin of the signpost top (pure function of t): angle at t */
   signCfg = { t0: 1e9, dur: 1.6, turns: 1, from: HP, to: 0 };
   private cobbles: Cobbles;
@@ -265,7 +267,7 @@ export class Street {
     const earth = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: '#8a9a68', roughness: 1 }));
     earth.rotation.x = -HP; earth.position.y = -0.06; earth.receiveShadow = true;
     G.add(earth);
-    const roadMat = materials.stone({ base: '#5b5662', scale: 0.09, tint: '#b4aab8', bump: 1.6 });
+    const roadMat = materials.stone({ base: '#6a5a4a', scale: 0.09, tint: '#b09a84', bump: 1.0 });
     const road = (x0: number, x1: number, z0: number, z1: number, y = 0.0) => {
       const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0);
       g.rotateX(-HP);
@@ -277,8 +279,8 @@ export class Street {
     road(-90, 90, -5.05, 5.05);
     road(ST.side.x0 - 0.05, ST.side.x1 + 0.05, -88, -4.95);
     const regions = [
-      { x0: -22, x1: 50, z0: -5, z1: 5, along: 'x' as const },
-      { x0: ST.side.x0, x1: ST.side.x1, z0: -42, z1: -5, along: 'z' as const },
+      { x0: -14, x1: 44, z0: -5, z1: 5, along: 'x' as const },
+      { x0: ST.side.x0, x1: ST.side.x1, z0: -46, z1: -5, along: 'z' as const },
     ];
     this.cobbles = new Cobbles(regions, o.seed ?? 5);
     G.add(this.cobbles.group);
@@ -305,7 +307,7 @@ export class Street {
     const WALLS = ['#e6cc98', '#efe3c8', '#e2b49a', '#d2dabd', '#dbbfb2', '#efdcaa', '#c3d2dc', '#e8d6b0'];
     const TRIMS = ['#f6efdd', '#efe6d0', '#e8dcc0', '#f2e9d6'];
     const SHUT = ['#3f6b52', '#7a3b2a', '#2f4f78', '#4d6a46', '#8a5a2e'];
-    const ROOFS = ['#bf8465', '#b07656', '#c58f66', '#a16c52'];
+    const ROOFS = ['#e8b490', '#dca684', '#eebb92', '#d49c7c'];
     let bi = 0;
     const house = (x: number, z: number, rotY: number, w: number, d: number, floors: number, extra: Partial<BuildingOpts> = {}) => {
       const i = bi++;
@@ -356,7 +358,7 @@ export class Street {
     const par = kitMesh(new THREE.BoxGeometry(180, 0.7, 0.5), parapetMat); par.position.set(0, 0.55, 8.5); par.castShadow = par.receiveShadow = true; G.add(par);
     const cop = kitMesh(new THREE.BoxGeometry(180, 0.12, 0.7), kerbMat); cop.position.set(0, 0.96, 8.5); cop.castShadow = true; G.add(cop);
     const wall = kitMesh(new THREE.BoxGeometry(180, 3.7, 0.5), parapetMat); wall.position.set(0, -1.7, 8.6); G.add(wall);
-    const river = new THREE.Mesh(new THREE.PlaneGeometry(500, 34), new THREE.MeshStandardMaterial({ color: '#5c8f88', roughness: 0.28, metalness: 0.0, envMapIntensity: 0.9 }));
+    const river = new THREE.Mesh(new THREE.PlaneGeometry(500, 34), new THREE.MeshStandardMaterial({ color: '#3d6b73', roughness: 0.55, metalness: 0.0, envMapIntensity: 0.25 }));
     river.rotation.x = -HP; river.position.set(0, -3.0, 25.5); G.add(river);
     const far = kitMesh(new THREE.BoxGeometry(180, 4.2, 0.6), parapetMat); far.position.set(0, -1.3, 42.2); G.add(far);
     for (let i = 0; i < 9; i++) { const f = building({ w: 11 + (i % 3), d: 8, floors: 3 + (i % 3), wall: WALLS[(i * 5 + 2) % WALLS.length], trim: TRIMS[i % 4], roofCol: ROOFS[i % 4], shutter: SHUT[i % 5], seed: 40 + i, ground: 'plain', roof: 'gable', lod: true, front: true }); f.position.set(-70 + i * 17.5, 1.4, 44); f.rotation.y = Math.PI; G.add(f); }
@@ -407,7 +409,7 @@ export class Street {
     for (const [bx, by] of [[-2, 11.2], [-28, 12.4], [4.2, 12.4], [-17, 11.4], [-41, 11], [22, 11.8], [28.8, 12.2], [38, 12.4], [52, 11.6], [-54, 12]] as [number, number][]) pole(bx, by - 2.2, -7.85, this.flags.length);
     // tall vertical banners hung from the corner houses
     for (const [bx, by, k] of [[7.2, 15.0, 0], [21.5, 15.5, 3]] as [number, number, number][]) {
-      const f = new FlagCloth(V(bx + 1.3, by, -7.7), V(1, 0, 0), V(0, -1, 0.0), 4.2, 1.3, kinds[k], 4 + k, 0.1, 0.05);
+      const f = new FlagCloth(V(bx + 1.3, by, -7.7), V(1, 0, 0), V(0, -1, 0.0), 4.2, 1.3, 'banner', 4 + k, 0.1, 0.05);
       f.mesh.material = new THREE.MeshStandardMaterial({ map: (f.mesh.material as THREE.MeshStandardMaterial).map, side: THREE.DoubleSide, roughness: 0.9 });
       this.flags.push(f); G.add(f.mesh);
       poleP.rod([bx - 0.1, by + 0.08, -7.7], [bx + 1.5, by + 0.08, -7.7], 0.03, '#2a1c12', 'darkwood', 6);
@@ -475,10 +477,11 @@ export class Street {
       coughs.forEach((cs_, i) => plumes.push(new Plume({ seed: 20 + i, kind: 'soft', origin: (tb) => worldAnchor(c.anchors.exhaust, tb), count: 5, t0: t0 + cs_, dur: 0.06, life: 1.4, spread: [0.03, 0.03], rise: 0.35, w: [0.24, 0.46], h: [0.2, 0.4], alpha: i > 3 ? 0.5 : 0.36, color: i > 3 ? '#5e5a58' : '#8f8a86', wind: V(0.0, 0, -0.3), grow: 1.5 })));
       // radiator steam after the stall: tall thin wisps from the cap, for a long while
       const cap = worldAnchor(c.anchors.hoodSteam, t0 + REAL.sStop + 1);
-      plumes.push(new Plume({ seed: 3, kind: 'tall', origin: cap, count: 26, t0: t0 + REAL.sStop + 0.5, dur: 7, life: 2.3, spread: [0.22, 0.4], rise: 1.15, w: [0.5, 0.95], h: [0.8, 1.5], alpha: 0.36, color: '#f4f6f8', wind }));
+      plumes.push(new Plume({ seed: 3, kind: 'tall', origin: cap, count: 34, t0: t0 + REAL.sStop + 0.3, dur: 8, life: 2.6, spread: [0.22, 0.4], rise: 1.1, w: [0.6, 1.1], h: [0.9, 1.7], alpha: 0.55, color: '#f8fafc', wind }));
       // a thin dust haze kicked up at the kerb as the car dies
       plumes.push(new Plume({ seed: 8, kind: 'flat', origin: V(15.4, 0.1, -7.6), count: 6, t0: t0 + 9.9, dur: 0.9, life: 1.6, spread: [1.2, 1.5], rise: 0.12, w: [1.4, 2.4], h: [0.5, 0.9], alpha: 0.14, color: '#d8c9ae', wind: V(0.2, 0, 0), billboard: false, grow: 1.0 }));
     } else {
+      this.altT0 = t0;
       // dust behind each speeding car: low flat smears left on the road and tall wisps off the wheels
       for (let slot = 0; slot < 3; slot++) {
         const wheelBack = (tb: number) => { const st = altCarState(slot as CarSlot, tb - t0); return V(st.x - 2.1, 0.12, st.z); };
@@ -536,7 +539,7 @@ export class Street {
   /** advance everything to film time t (cars, wheels, flags, bunting, smoke, flash, sky) */
   update(t: number, camera: THREE.PerspectiveCamera) {
     this.kit.update(t, camera);
-    this.cobbles.cull(camera.position, 48);
+    this.cobbles.cull(camera.position, 44);
     // cars: show the ones of the active plan
     for (const c of this.cars) c.group.visible = false;
     const act = this.plans.filter((p) => (p.kind === 'real' ? t >= p.t0 - 0.05 && t < p.t0 + 40 : t >= p.t0 - 0.05 && t < p.t0 + 8)).sort((a, b) => b.t0 - a.t0)[0];

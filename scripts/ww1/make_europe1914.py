@@ -126,7 +126,15 @@ for pw, key, g in UNITS:
 def polys(g):
     if isinstance(g, Polygon): return [g]
     return [x for x in g.geoms if isinstance(x, Polygon)] if hasattr(g, 'geoms') else []
-TOL = 0.0009
+TOL = 0.0013
+def chaikin(r, n=2):
+    for _ in range(n):
+        o = []
+        for i in range(len(r)):
+            a, b = r[i], r[(i+1) % len(r)]
+            o.append((0.75*a[0]+0.25*b[0], 0.75*a[1]+0.25*b[1])); o.append((0.25*a[0]+0.75*b[0], 0.25*a[1]+0.75*b[1]))
+        r = o
+    return r
 def enc(pg):
     out = []
     for p in polys(pg):
@@ -134,6 +142,7 @@ def enc(pg):
         p = p.simplify(TOL, preserve_topology=True)
         if p.is_empty or not isinstance(p, Polygon): continue
         rings = [list(p.exterior.coords)[:-1]] + [list(h.coords)[:-1] for h in p.interiors if Polygon(h).area > 4e-5]
+        rings = [chaikin(r) for r in rings]
         out.append([[ [round(x, 4), round(y, 4)] for x, y in r] for r in rings])
     return out
 res = {'W': round(W_M, 4), 'H': round(H_M, 4), 'units': []}

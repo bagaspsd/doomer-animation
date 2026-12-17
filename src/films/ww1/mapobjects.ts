@@ -82,7 +82,7 @@ export class Dominoes {
   private build() {
     const g = this.group;
     const ebony = mat('#241a22', { rough: 0.38, flat: true }), ivory = '#f0e6c8';
-    const wood = mat('#5a3d28', { rough: 0.8 }), post = mat('#5b3b22', { rough: 0.8 }), brass = mat('#c9a24a', { rough: 0.35, metal: 0.5, flat: false });
+    const wood = mat('#46301f', { rough: 0.85 }), post = mat('#5b3b22', { rough: 0.8 }), brass = mat('#c9a24a', { rough: 0.35, metal: 0.5, flat: false });
     const pips: Record<number, [number, number][]> = { 0: [], 1: [[0.5, 0.5]], 2: [[0.25, 0.25], [0.75, 0.75]], 3: [[0.25, 0.25], [0.5, 0.5], [0.75, 0.75]], 4: [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]], 5: [[0.25, 0.25], [0.75, 0.25], [0.5, 0.5], [0.25, 0.75], [0.75, 0.75]], 6: [[0.25, 0.2], [0.75, 0.2], [0.25, 0.5], [0.75, 0.5], [0.25, 0.8], [0.75, 0.8]] };
     const faceTex = (a: number, b: number, col: string, pipCol: string) => {
       const cv = document.createElement('canvas'); cv.width = 124; cv.height = 232; const c = cv.getContext('2d')!;
@@ -145,6 +145,8 @@ export class Dominoes {
     return this.pl;
   }
   private pl: { w: number; tip: number; Tt: Float64Array; v: Float64Array; T0: number; thI: Float64Array } | null = null;
+  /** seconds after the tap when domino i crosses its tipping angle */
+  tipTime(i: number) { return this.plan().Tt[i]; }
   /** seconds from the tap until the last domino starts to fall, and until it has all settled */
   duration() { const p = this.plan(); const start = Math.max(...p.Tt); return { start, end: start + 0.9 }; }
   private push(tp: number, s: number) {
@@ -191,14 +193,35 @@ export class Dominoes {
 export type RocketMode = 'standing' | 'launch';
 export interface RocketSite { lon: number; lat: number; kind: 0 | 1 | 2; name: string; dir: number }
 export const ROCKET_SITES: RocketSite[] = [
-  { lon: 14.1, lat: 54.1, kind: 0, name: 'Peenemuende', dir: 0.5 },
-  { lon: 29.8, lat: 51.2, kind: 1, name: 'Kiev', dir: -0.8 },
-  { lon: 40.0, lat: 56.8, kind: 2, name: 'Volga', dir: 0.3 },
-  { lon: -1.2, lat: 44.0, kind: 1, name: 'Landes', dir: 2.4 },
-  { lon: -4.2, lat: 57.1, kind: 0, name: 'Scotland', dir: 1.2 },
-  { lon: 9.3, lat: 40.0, kind: 2, name: 'Sardinia', dir: -2.2 },
+  { lon: 28.5, lat: 54.6, kind: 0, name: 'Belarus (Russia)', dir: 0.5 },
+  { lon: 35.5, lat: 49.2, kind: 1, name: 'Kharkov (Russia)', dir: -0.8 },
+  { lon: 39.8, lat: 52.3, kind: 2, name: 'Voronezh (Russia)', dir: 0.3 },
+  { lon: 2.0, lat: 46.2, kind: 1, name: 'Berry (France)', dir: 2.4 },
+  { lon: -3.6, lat: 40.2, kind: 0, name: 'Castile (Spain)', dir: 1.2 },
+  { lon: 15.6, lat: 58.3, kind: 2, name: 'Sweden', dir: -2.2 },
 ];
 interface Puff { m: THREE.Mesh }
+/** one soft thin wisp texture (narrow head, spreading foot, wobbling edge, mottled): billboards, no ink, soft alpha (after titanic2 partD's Wisps) */
+let wispTex: THREE.CanvasTexture | null = null;
+function wispTexture() {
+  if (wispTex) return wispTex;
+  const cv = document.createElement('canvas'); cv.width = 96; cv.height = 192;
+  const g = cv.getContext('2d')!, im = g.createImageData(96, 192);
+  const hs = (x: number, y: number) => { const q = Math.sin(x * 127.1 + y * 311.7 + 5) * 43758.5453; return q - Math.floor(q); };
+  const vn = (x: number, y: number) => { const ix = Math.floor(x), iy = Math.floor(y); let fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); return hs(ix, iy) * (1 - fx) * (1 - fy) + hs(ix + 1, iy) * fx * (1 - fy) + hs(ix, iy + 1) * (1 - fx) * fy + hs(ix + 1, iy + 1) * fx * fy; };
+  for (let y = 0; y < 192; y++) for (let x = 0; x < 96; x++) {
+    const v = y / 191, u = (x - 47.5) / 48;
+    const wid = 0.42 + 0.5 * Math.pow(v, 0.8) * (0.75 + 0.5 * vn(v * 4, 3)) + (vn(v * 6, 9) - 0.5) * 0.25;
+    const edge = Math.max(0, 1 - Math.abs(u) / Math.max(0.12, wid));
+    const along = Math.min(1, v * 5) * (1 - Math.pow(Math.max(0, (v - 0.82) / 0.18), 2));
+    const a = Math.pow(edge, 1.7) * along * (0.3 + 0.7 * vn(x * 0.11 + 3, y * 0.07 + 8));
+    const k = (y * 96 + x) * 4; im.data[k] = 245; im.data[k + 1] = 240; im.data[k + 2] = 250; im.data[k + 3] = Math.round(Math.min(1, a) * 255);
+  }
+  g.putImageData(im, 0, 0);
+  wispTex = new THREE.CanvasTexture(cv); wispTex.colorSpace = THREE.SRGBColorSpace;
+  return wispTex;
+}
+const NO_INK = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
 export class Rockets {
   readonly group = new THREE.Group();
   readonly pos: THREE.Vector3[] = [];
@@ -208,10 +231,9 @@ export class Rockets {
     const white = mat('#f1ece0', { rough: 0.5, flat: false }), red = mat('#c63a2e', { rough: 0.45, flat: false }), black = mat('#2a2530', { rough: 0.5, flat: false });
     const steel = mat('#8e93a0', { rough: 0.4, metal: 0.5, flat: false }), dark = mat('#3a3640', { rough: 0.5, metal: 0.4 }), concrete = mat('#a9a4a0', { rough: 0.95 });
     const orange = mat('#e07a2c', { rough: 0.6 }), cream = mat('#e8e1d0', { rough: 0.7 });
-    const puffMat = new THREE.MeshStandardMaterial({ color: '#f1ecf4', roughness: 1, flatShading: false });
-    const flameO = new THREE.MeshStandardMaterial({ color: '#ff8a24', emissive: '#ff6a10', emissiveIntensity: 1.6, roughness: 1 });
-    const flameI = new THREE.MeshStandardMaterial({ color: '#fff2a8', emissive: '#ffe070', emissiveIntensity: 2.0, roughness: 1 });
-    const pGeo = new THREE.SphereGeometry(1, 14, 10);
+    const flameO = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff7a1c').multiplyScalar(1.5) });
+    const flameI = new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff0a0').multiplyScalar(2.2) });
+    const pGeo = new THREE.PlaneGeometry(1, 1);
     const lathe = (pts: [number, number][], m: THREE.Material, seg = 20) => { const o = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg), m); o.castShadow = o.receiveShadow = true; return o; };
     sites.forEach((s, idx) => {
       const [x, y] = lonlat(s.lon, s.lat), [sx, sz] = toScene(x, y), gy = groundAt(x, y);
@@ -248,9 +270,12 @@ export class Rockets {
       for (let q = 0; q < 4; q++) { const f = new THREE.Mesh(new THREE.ExtrudeGeometry(finShape, { depth: 0.0035, bevelEnabled: false }), red); f.castShadow = f.receiveShadow = true; const a = (q * Math.PI) / 2; const fg = new THREE.Group(); fg.rotation.y = a; f.position.set(rb - 0.001, 0.006, -0.00175); fg.add(f); R.add(fg); }
       // flame
       const flame = new THREE.Group(); R.add(flame);
-      const fo = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.1, 14, 1, true), flameO), fi = new THREE.Mesh(new THREE.ConeGeometry(0.008, 0.07, 12, 1, true), flameI);
-      fo.rotation.x = Math.PI; fi.rotation.x = Math.PI; fo.position.y = -0.05; fi.position.y = -0.035; flame.add(fo, fi); flame.position.y = 0.003; flame.visible = false;
-      fo.castShadow = fi.castShadow = false;
+      const flameProf = (L: number, w: number): THREE.Vector2[] => [[0.0, 0.0], [0.9, 0.0], [1.0, 0.16], [0.82, 0.42], [0.5, 0.7], [0.18, 0.92], [0.0, 1.0]].map(([r, y]) => new THREE.Vector2(r * w, -y * L));
+      const fo = new THREE.Mesh(new THREE.LatheGeometry(flameProf(0.13, 0.0135), 14), flameO), fi = new THREE.Mesh(new THREE.LatheGeometry(flameProf(0.085, 0.0075), 12), flameI);
+      const glowM = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff8a30').multiplyScalar(1.2), transparent: true, opacity: 0.32, depthWrite: false });
+      const fg2 = new THREE.Mesh(new THREE.LatheGeometry(flameProf(0.16, 0.021), 14), glowM); fg2.layers.set(1); fg2.castShadow = false; flame.add(fg2);
+      flame.add(fo, fi); flame.position.y = 0.004; flame.visible = false;
+      fo.castShadow = fi.castShadow = false; fo.layers.set(1); fi.layers.set(1); // layer 1: drawn in colour but not in the ink pass (a flame has no outline)
       // the gantry: two posts, cross braces, a platform, and a swing arm that retracts at ignition
       const gt = new THREE.Group(); gt.position.set(0.05, 0, 0); g.add(gt);
       const tallH = hgt * 0.92 + 0.02;
@@ -260,12 +285,9 @@ export class Rockets {
       sph(0.0036, mat('#ffd36a', { emissive: '#ffc040', ei: 1.0 }), 0, tallH + 0.024, 0, gt, 10, 6);
       const arm = new THREE.Group(); arm.position.set(-0.009, hgt * 0.62 + 0.02, 0); gt.add(arm);
       box(0.05, 0.004, 0.006, steel, -0.0225, 0, 0, arm); box(0.004, 0.004, 0.012, red, -0.046, 0, 0, arm);
-      // two fuel tanks and a hose coil beside the pad: tiny, physical
-      const tk = lathe([[0.0, 0], [0.012, 0.002], [0.014, 0.012], [0.012, 0.03], [0.0, 0.034]], white, 16); tk.position.set(-0.05, 0.012, 0.05); g.add(tk);
-      sph(0.011, cream, -0.07, 0.024, 0.035, g, 14, 10);
       // smoke pools
       const trail: Puff[] = [], ground: Puff[] = [], vent: Puff[] = [];
-      const mk = (arr: Puff[], n: number) => { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(pGeo, puffMat); m.castShadow = true; m.receiveShadow = true; m.visible = false; this.group.add(m); arr.push({ m }); } };
+      const mk = (arr: Puff[], n: number) => { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(pGeo, new THREE.MeshBasicMaterial({ map: wispTexture(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false })); m.userData.normalMaterial = NO_INK; m.renderOrder = 40; m.frustumCulled = false; m.visible = false; this.group.add(m); arr.push({ m }); } };
       mk(trail, 34); mk(ground, 12); mk(vent, 3);
       this.rk.push({ g, arm, flame, fo, fi, base: new THREE.Vector3(sx, gy + 0.02, sz), kind: s.kind, dir: s.dir, trail, ground, vent, hgt });
       this.pos.push(new THREE.Vector3(sx, gy + 0.02 + hgt / 2, sz));
@@ -280,7 +302,14 @@ export class Rockets {
   }
   /** where rocket i is at t (scene, table frame) in mode 'launch' with the first ignition at t0, and its tilt */
   rocketPose(i: number, t: number, t0: number) { return this.rocketPoseAtTau(i, t - t0 - i * this.gap); }
-  update(t: number, t0: number, mode: RocketMode) {
+  private cam: THREE.Camera | null = null;
+  /** shape one wisp: w x h metres, alpha, a small roll; billboarded to the camera */
+  private wisp(p: Puff, w: number, h: number, alpha: number, roll = 0) {
+    p.m.scale.set(Math.max(1e-4, w), Math.max(1e-4, h), 1); (p.m.material as THREE.MeshBasicMaterial).opacity = Math.max(0, alpha);
+    if (this.cam) p.m.quaternion.copy(this.cam.quaternion); p.m.rotateZ(roll);
+  }
+  update(t: number, t0: number, mode: RocketMode, cam?: THREE.Camera) {
+    if (cam) this.cam = cam;
     this.rk.forEach((r, i) => {
       const R = (r.g.userData as { R: THREE.Group }).R;
       const launch = mode === 'launch', tau = t - t0 - i * this.gap;
@@ -289,7 +318,7 @@ export class Rockets {
         R.position.set(0, 0.02, 0); R.rotation.set(0, 0, 0); R.visible = true; r.flame.visible = false; r.arm.rotation.y = 0;
         // standing: a pad lamp's warmth is in the material; the vent breathes three tiny wisps on a slow loop
         hide(r.trail); hide(r.ground);
-        r.vent.forEach((p, k) => { const u = ((t * 0.32 + k / 3 + i * 0.17) % 1), sc = 0.004 + 0.0075 * u; p.m.visible = u < 0.95; p.m.scale.setScalar(sc * (1 - ss(0.7, 0.95, u))); p.m.position.set(r.base.x + 0.026 * Math.cos(r.dir) - 0.05 * 0 + 0.0, r.base.y + 0.07 + u * 0.05, r.base.z + 0.026 * Math.sin(r.dir)); p.m.position.x += 0.003 * Math.sin(u * 5 + k); });
+        r.vent.forEach((p, k) => { const u = ((t * 0.32 + k / 3 + i * 0.17) % 1), sc = 0.004 + 0.0075 * u; p.m.visible = u < 0.95; this.wisp(p, sc * 2.2, sc * 7, 0.4 * (1 - ss(0.55, 0.95, u)) * ss(0, 0.15, u), 0.15 * Math.sin(k)); p.m.position.set(r.base.x + 0.026 * Math.cos(r.dir) - 0.05 * 0 + 0.0, r.base.y + 0.07 + u * 0.05, r.base.z + 0.026 * Math.sin(r.dir)); p.m.position.x += 0.003 * Math.sin(u * 5 + k); });
         return;
       }
       hide(r.vent);
@@ -303,7 +332,7 @@ export class Rockets {
       R.visible = pose.p.y < 4.5;
       r.flame.visible = tau > 0.05 && R.visible;
       const fl = ss(0.05, 0.5, tau) * (0.85 + 0.15 * Math.sin(t * 77 + i * 3) + 0.08 * Math.sin(t * 131));
-      r.flame.scale.set(0.7 + 0.5 * fl, 0.25 + 1.1 * fl, 0.7 + 0.5 * fl);
+      r.flame.scale.set(0.8 + 0.35 * fl + 0.1 * Math.sin(t * 61 + i), 0.2 + 1.0 * fl, 0.8 + 0.35 * fl + 0.1 * Math.sin(t * 53 + i * 2)); r.flame.rotation.z = 0.05 * Math.sin(t * 43 + i);
       r.arm.rotation.y = ss(0.1, 0.55, tau) * 1.25;
       // ground cloud: a ring of puffs rolling out over the slab for the first two seconds
       r.ground.forEach((p, k) => {
@@ -311,7 +340,7 @@ export class Rockets {
         if (u <= 0 || u >= 1) { p.m.visible = false; return; }
         const a = k * 2.399 + i, rr = 0.02 + 0.13 * outCubic(u) * (0.7 + 0.5 * hash(k + i * 9));
         p.m.visible = true; p.m.position.set(r.base.x + Math.cos(a) * rr, r.base.y - 0.008 + 0.016 + 0.028 * Math.sin(Math.PI * Math.min(1, u * 1.3)) + 0.012 * hash(k * 3), r.base.z + Math.sin(a) * rr);
-        p.m.scale.setScalar((0.016 + 0.046 * outCubic(u)) * (1 - ss(0.65, 1, u)));
+        this.wisp(p, (0.05 + 0.13 * outCubic(u)) * (0.8 + 0.5 * hash(k)), 0.03 + 0.05 * outCubic(u), 0.55 * (1 - ss(0.45, 1, u)) * ss(0, 0.08, u), 1.5708 + 0.3 * Math.sin(k + i));
       });
       // the trail: puffs shed from the nozzle every 1/16 s, growing, drifting up, shrinking away
       const n = r.trail.length, life = 2.1, rate = 16;
@@ -323,8 +352,8 @@ export class Rockets {
         const pe = this.rocketPoseAtTau(i, te).p;
         const w = hash(kk * 1.7 + i * 11), a = w * 6.283;
         p.m.visible = true;
-        p.m.position.set(pe.x + Math.cos(a) * 0.012 * u + 0.02 * u * Math.cos(r.dir), pe.y - 0.012 + 0.025 * u, pe.z + Math.sin(a) * 0.012 * u - 0.02 * u * Math.sin(r.dir));
-        p.m.scale.setScalar((0.012 + 0.05 * outCubic(Math.min(1, u * 1.6))) * (1 - ss(0.55, 1, u)) * (0.85 + 0.3 * w));
+        p.m.position.set(pe.x + Math.cos(a) * 0.03 * u + 0.02 * u * Math.cos(r.dir), pe.y - 0.012 + 0.025 * u, pe.z + Math.sin(a) * 0.03 * u - 0.02 * u * Math.sin(r.dir));
+        { const sz = (0.016 + 0.05 * outCubic(Math.min(1, u * 1.5))) * (0.75 + 0.6 * w); this.wisp(p, sz, sz * 2.8, 0.6 * (1 - ss(0.4, 1, u)) * ss(0, 0.06, u), (w - 0.5) * 0.7); }
       }
     });
   }
@@ -426,7 +455,7 @@ export class Crowns {
       const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.0052, 0), pearl); st.position.set(0.0085, topY + 0.0275, 0); add(st);
     } else {
       const cross = new THREE.Group(); cross.position.y = topY + 0.0175;
-      add(box(0.0052, 0.024, 0.0052, gold, 0, 0.012, 0, cross)); add(box(0.0165, 0.0052, 0.0052, gold, 0, 0.0155, 0, cross));
+      add(box(0.0052, 0.024, 0.0052, gold, 0, 0.012, 0), cross); add(box(0.0165, 0.0052, 0.0052, gold, 0, 0.0155, 0), cross);
       const tipJ = new THREE.Mesh(new THREE.SphereGeometry(0.0032, 8, 6), ruby); tipJ.position.set(0, 0.0245, 0); add(tipJ, cross);
       if (kind === 'ah') cross.rotation.z = 0.2; // the Holy Crown's famous bent cross
       add(cross);

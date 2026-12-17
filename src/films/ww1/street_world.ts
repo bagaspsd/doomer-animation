@@ -16,34 +16,48 @@ export interface CobbleRegion { x0: number; x1: number; z0: number; z1: number; 
 export class Cobbles {
   readonly group = new THREE.Group();
   readonly chunks: { mesh: THREE.InstancedMesh; c: THREE.Vector3 }[] = [];
-  constructor(regions: CobbleRegion[], seed = 5, cell = 0.2, step = 6) {
-    const geo = new THREE.CylinderGeometry(0.43, 0.5, 1, 4, 1, false);
-    const mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, metalness: 0 });
-    const pal = ['#948f8a', '#85827f', '#9d9690', '#8a8689', '#a39d94', '#77747a', '#979089', '#858a90', '#a59a90'].map((c) => new THREE.Color(c));
+  /** small setts (~12 cm), 1-2 cm proud with chamfered tops, laid in overlapping fans (segmental arcs), tiny height / tilt / tone variance */
+  constructor(regions: CobbleRegion[], seed = 5, cell = 0.125, step = 5) {
+    const geo = new THREE.CylinderGeometry(0.4, 0.5, 1, 4, 1, false);
+    const mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.95, metalness: 0, emissive: '#6a5240', emissiveIntensity: 0.5 });
+    const pal = ['#9a8e7e', '#948774', '#a09484', '#8f8576', '#a3977f', '#8c8272', '#9b9084', '#968a78', '#928a80', '#a0968a'].map((c) => new THREE.Color(c));
     const r = rng(seed * 101 + 9);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), e = new THREE.Euler();
     for (const rg of regions) {
       for (let cx = rg.x0; cx < rg.x1; cx += step) for (let cz = rg.z0; cz < rg.z1; cz += step) {
         const x1 = Math.min(rg.x1, cx + step), z1 = Math.min(rg.z1, cz + step);
-        const items: { x: number; z: number; sx: number; sz: number; ry: number; h: number; c: THREE.Color }[] = [];
-        const wA = rg.along === 'x' ? cell * 1.12 : cell * 0.88, wB = rg.along === 'x' ? cell * 0.88 : cell * 1.12; // setts: a little longer along the street
-        let row = 0;
-        for (let z = cz + wB / 2; z < z1; z += wB, row++) {
-          const off = (row % 2) * wA * 0.5;
-          for (let x = cx + wA / 2 + off; x < x1 + wA * 0.5; x += wA) {
-            if (x - wA / 2 > x1 || z - wB / 2 > z1) continue;
+        const items: { x: number; z: number; sx: number; sz: number; ry: number; rx: number; rz: number; h: number; c: THREE.Color }[] = [];
+        // fan: arcs around a centre `fanR` behind the cell along the street; arcs are rows, stones are laid along them
+        const alongX = rg.along === 'x';
+        const fanR = 2.4;
+        const fx = Math.floor((alongX ? cx : cz) / (fanR * 2)) ; // which fan along the street
+        const fc = (fx + 0.5) * fanR * 2; // fan centre coordinate along the street
+        const cAcross = alongX ? (rg.z0 + rg.z1) / 2 : (rg.x0 + rg.x1) / 2;
+        const C = alongX ? new THREE.Vector2(fc, cAcross - 9.0) : new THREE.Vector2(cAcross - 9.0, fc);
+        const dir = r() > 0.5 ? 1 : -1;
+        void dir;
+        const rowW = cell * 0.9;
+        const rmin = Math.hypot((alongX ? cx : cx) - C.x, (alongX ? cz : cz) - C.y) - step * 1.6, rmax = rmin + step * 3.4;
+        for (let R = Math.max(0.5, rmin); R < rmax; R += rowW) {
+          const nA = Math.max(4, Math.floor((Math.PI * 2 * R) / (cell * 1.05)));
+          const aStep = (Math.PI * 2) / nA;
+          const off = (Math.round(R / rowW) % 2) * 0.5 * aStep;
+          for (let k = 0; k < nA; k++) {
+            const a = k * aStep + off;
+            const x = C.x + Math.cos(a) * R, z = C.y + Math.sin(a) * R;
+            if (x < cx || x >= x1 || z < cz || z >= z1) continue;
             const c = pal[Math.floor(r() * pal.length)].clone();
-            c.offsetHSL(0, (r() - 0.5) * 0.03, (r() - 0.5) * 0.09);
-            items.push({ x: x + (r() - 0.5) * 0.02, z: z + (r() - 0.5) * 0.02, sx: wA * (0.9 + r() * 0.16), sz: wB * (0.9 + r() * 0.16), ry: Math.PI / 4 + (r() - 0.5) * 0.28, h: 0.06 + r() * 0.025, c });
+            c.offsetHSL(0, (r() - 0.5) * 0.02, (r() - 0.5) * 0.04);
+            items.push({ x: x + (r() - 0.5) * 0.008, z: z + (r() - 0.5) * 0.008, sx: aStep * R * 0.93 * (0.9 + r() * 0.15), sz: rowW * 0.9, ry: -a + Math.PI / 2 + (r() - 0.5) * 0.12, rx: (r() - 0.5) * 0.06, rz: (r() - 0.5) * 0.06, h: 0.028 + r() * 0.016, c });
           }
         }
         if (!items.length) continue;
         const im = new THREE.InstancedMesh(geo, mat, items.length);
         items.forEach((it, i) => {
-          e.set(0, it.ry, 0);
+          e.set(it.rx, it.ry, it.rz, 'YXZ');
           q.setFromEuler(e);
-          s.set(it.sx * 1.0, 0.13, it.sz * 1.0);
-          p.set(it.x, it.h - 0.065, it.z);
+          s.set(it.sx, 0.07, it.sz);
+          p.set(it.x, it.h - 0.035, it.z);
           m.compose(p, q, s);
           im.setMatrixAt(i, m);
           im.setColorAt(i, it.c);
@@ -58,7 +72,7 @@ export class Cobbles {
     }
   }
   /** hide chunks that are far from the camera (the painted road plane below keeps the colour) */
-  cull(cam: THREE.Vector3, range = 46) {
+  cull(cam: THREE.Vector3, range = 34) {
     for (const k of this.chunks) k.mesh.visible = Math.hypot(k.c.x - cam.x, k.c.z - cam.z) < range;
   }
 }
@@ -84,6 +98,7 @@ export function gasLampParts(P: Parts, glass: THREE.Material) {
 }
 
 // ------------------------------------------------------------------------------------------------ plane tree
+function flatIco(rad: number) { const g = new THREE.IcosahedronGeometry(rad, 1).toNonIndexed(); g.computeVertexNormals(); return g; }
 let barkMat: THREE.MeshStandardMaterial | null = null;
 function bark() {
   if (barkMat) return barkMat;
@@ -106,11 +121,18 @@ export function planeTree(seed: number, H = 7.2): THREE.Group {
     const a = (i / 4) * Math.PI * 2 + r();
     P.tube([[0, H * 0.56, 0], [Math.cos(a) * 0.9, H * 0.7, Math.sin(a) * 0.9], [Math.cos(a) * 1.7, H * 0.82 + r() * 0.4, Math.sin(a) * 1.7]], 0.07, trunk, bark(), { segs: 8, radial: 5 });
   }
-  const greens = ['#6f8f3a', '#8aa64a', '#4e6e32', '#9bb455', '#5b7d38', '#7d9a40'];
-  for (let i = 0; i < 56; i++) {
-    const a = r() * Math.PI * 2, d = 0.2 + Math.pow(r(), 0.8) * 2.2, y = H * 0.7 + r() * 2.6 + (1 - d / 2.4) * 0.6;
-    const rad = 0.38 + r() * 0.42;
-    P.add(new THREE.IcosahedronGeometry(rad, 0), greens[Math.floor(r() * greens.length)], 'paint', { p: [Math.cos(a) * d * 1.1, y, Math.sin(a) * d * 1.1], r: [r() * 3, r() * 3, r() * 3], s: [1, 0.8, 1] });
+  // layered canopy: flattened leaf-cluster discs in tiers, lighter on top, darker underneath; smooth shapes so the cel bands do the shading
+  const tiers: [number, number, number][] = [[0.0, 2.7, 14], [0.8, 2.3, 14], [1.55, 1.7, 11], [2.2, 1.0, 7]];
+  for (const [dy, rad, n] of tiers) {
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + r() * 0.8, d = rad * (0.35 + r() * 0.5);
+      const rr = 0.42 + r() * 0.3 + rad * 0.05;
+      const y = H * 0.68 + dy + r() * 0.25;
+      const light = 0.95 + dy * 0.16 + (r() - 0.5) * 0.3;
+      const col = new THREE.Color('#7ba03e').multiplyScalar(light).getStyle();
+      const geo = new THREE.IcosahedronGeometry(rr, 2);
+      P.add(geo, col, 'paint', { p: [Math.cos(a) * d, y, Math.sin(a) * d], s: [1.2, 0.7, 1.2] });
+    }
   }
   const g = P.build();
   const G = new THREE.Group();
@@ -204,7 +226,11 @@ export function streetClutter(spots: { kind: 'tub' | 'menu' | 'barrel' | 'crates
 }
 
 // ------------------------------------------------------------------------------------------------ cloth: flags and bunting
-const flagTex = (kind: 'habsburg' | 'austria' | 'hungary' | 'bosnia') => canvasTexture(256, 160, (c) => {
+const flagTex = (kind: 'habsburg' | 'austria' | 'hungary' | 'bosnia' | 'banner') => kind === 'banner' ? canvasTexture(160, 256, (c) => {
+  c.fillStyle = '#f3c316'; c.fillRect(0, 0, 80, 256); c.fillStyle = '#161316'; c.fillRect(80, 0, 80, 256);
+  c.fillStyle = '#161316'; c.beginPath(); c.arc(40, 110, 22, 0, 7); c.fill(); c.fillStyle = '#f3c316'; c.beginPath(); c.arc(120, 110, 22, 0, 7); c.fill();
+  c.fillStyle = '#d19a1a'; for (let x = 0; x < 160; x += 8) c.fillRect(x, 238, 5, 18);
+}) : canvasTexture(256, 160, (c) => {
   const W = 256, H = 160;
   const bands: Record<string, string[]> = { habsburg: ['#161316', '#f3c316'], austria: ['#c8102e', '#f6f1e6', '#c8102e'], hungary: ['#c8102e', '#f6f1e6', '#2f7d4f'], bosnia: ['#f3c316', '#161316'] };
   const b = bands[kind];
@@ -220,7 +246,7 @@ export class FlagCloth {
   readonly mesh: THREE.Mesh;
   private geo: THREE.PlaneGeometry;
   private sv: Float32Array; // the grid coordinates (s along the fly, v down the hoist), kept: the position buffer is overwritten every frame
-  constructor(private p0: THREE.Vector3, private hoist: THREE.Vector3, private fly: THREE.Vector3, private L: number, private Wd: number, kind: 'habsburg' | 'austria' | 'hungary' | 'bosnia', private seed: number, private amp = 0.14, private droop = 0.15) {
+  constructor(private p0: THREE.Vector3, private hoist: THREE.Vector3, private fly: THREE.Vector3, private L: number, private Wd: number, kind: 'habsburg' | 'austria' | 'hungary' | 'bosnia' | 'banner', private seed: number, private amp = 0.14, private droop = 0.15) {
     this.geo = new THREE.PlaneGeometry(1, 1, 16, 7);
     const p = this.geo.attributes.position as THREE.BufferAttribute;
     this.sv = new Float32Array(p.count * 2);

@@ -118,13 +118,13 @@ export class ShotFlashFx {
     const hot = new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff2b8').multiplyScalar(2.2), transparent: true, fog: false });
     const warm = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb347').multiplyScalar(1.5), transparent: true, fog: false });
     const noInk = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
-    this.core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 1), hot);
-    this.glow = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 1), warm);
+    this.core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 1), hot);
+    this.glow = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 1), warm);
     const r = rng(seed * 31 + 5);
     this.object.add(this.glow, this.core);
     for (let i = 0; i < 7; i++) {
-      const sp = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.34, 5), i % 2 ? warm : hot);
-      sp.geometry.translate(0, 0.17, 0);
+      const sp = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.26, 5), i % 2 ? warm : hot);
+      sp.geometry.translate(0, 0.1, 0);
       const a = (i / 7) * Math.PI * 2 + r() * 0.4, el = (r() - 0.5) * 0.7;
       sp.quaternion.setFromEuler(new THREE.Euler(el, 0, -Math.PI / 2 + (a - Math.PI) * 0.35));
       sp.rotateY(a);

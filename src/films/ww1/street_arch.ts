@@ -23,12 +23,13 @@ export function archMats(): ArchMats {
     brick: prep(materials.brick({ base: '#c4694a', scale: 0.8 })),
     stone: prep(materials.stone({ base: '#cfc8ba', scale: 0.7 })),
     planks: prep(materials.wood({ base: '#b88a54', scale: 0.7 })),
-    roof: prep(materials.brick({ base: '#a8664a', accent: '#5e3a2c', scale: 0.5, rotate: 0.0 })),
+    roof: prep(materials.brick({ base: '#cf9168', accent: '#7a5038', scale: 0.5, rotate: 0.0 })),
     tile: prep(materials.tile({ base: '#e8dcc2', scale: 0.6 })),
     marble: prep(materials.marble({ base: '#f1ece4', scale: 0.8 })),
     awning: prep(materials.fabric({ base: '#ffffff', accent: '#bd3a30', variant: 'stripe', scale: 2.2 })),
     glass, dark, curtain,
   };
+  const rm = M.roof as THREE.MeshStandardMaterial; rm.emissive = new THREE.Color('#5a2e1c'); rm.emissiveIntensity = 0.55;
   return M;
 }
 

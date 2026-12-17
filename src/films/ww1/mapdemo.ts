@@ -9,12 +9,14 @@ import { CamState } from '../../engine/kit/camera';
 import { FilmDef } from '../../types';
 import { buildMapTable, MAP_MOOD, MAP_SHADOW, MapTable } from './maptable';
 
-export const DEMO_T = { topple: 5.4, rocket: 22.4, crown: 31.5, end: 37 };
+export const DEMO_T = { tapReal: 5.4, tempoReal: 0.5, launch: 23.4, tapAlt: 32.2, tempoAlt: 0.6, crownFall: 33.6, end: 39 };
 export const DEMO_DURATION = DEMO_T.end;
 
 class MapDemo {
   core: Core; scene = new THREE.Scene(); rig: InteriorRig; table: MapTable;
   private cams: { a: number; b: number; cam: (t: number) => CamState }[];
+  /** the seconds of the key moments (printed for the stills list) */
+  readonly marks: Record<string, number> = {};
   constructor(canvas: HTMLCanvasElement, o: { width: number; height: number; scale: number }) {
     installToonLighting(); installSoftShadows(12);
     this.core = new Core(canvas, o);
@@ -24,29 +26,33 @@ class MapDemo {
     this.scene.environmentIntensity = 0.2;
     this.table = buildMapTable();
     this.scene.add(this.table.group);
-    const S = this.table.shots, T = DEMO_T;
+    const S = this.table.shots, T = DEMO_T, d = this.table.doms;
+    const idx = d.nearest(6.5, 51.2), tip = T.tapReal + d.tipTime(idx) / T.tempoReal;
+    this.marks.fallingClose = tip + 0.3;
     this.cams = [
       { a: 0, b: 5, cam: S.wide(0, 5) },
-      { a: 5, b: 6.4, cam: S.track(5, 6.4, T.topple, 0.5) },
-      { a: 6.4, b: 8.6, cam: S.closeDomino(6.4, 8.6) },
-      { a: 8.6, b: 14, cam: S.wide(8.6, 14) },
-      { a: 14, b: 18, cam: S.closeDomino(14, 18) },
-      { a: 18, b: 22.4, cam: S.rocket(18, 22.4, 0) },
-      { a: 22.4, b: 27, cam: S.rocket(22.4, 27, 0, T.rocket) },
-      { a: 27, b: 31.5, cam: S.crowns(27, 31.5) },
-      { a: 31.5, b: DEMO_DURATION + 1, cam: S.crowns(31.5, DEMO_DURATION + 1) },
+      { a: 5, b: tip - 0.6, cam: S.track(5, tip - 0.6, T.tapReal, T.tempoReal) },
+      { a: tip - 0.6, b: tip + 1.6, cam: S.closeDomino(tip - 0.6, tip + 1.6, idx) },
+      { a: tip + 1.6, b: 15, cam: S.wide(tip + 1.6, 15) },
+      { a: 15, b: 19, cam: S.closeDomino(15, 19, d.nearest(16.37, 48.21)) },
+      { a: 19, b: 23.4, cam: S.rocket(19, 23.4, 4) },
+      { a: 23.4, b: 28, cam: S.rocket(23.4, 28, 4, T.launch) },
+      { a: 28, b: 32, cam: S.crowns(28, 32) },
+      { a: 32, b: DEMO_DURATION + 1, cam: S.wide(32, DEMO_DURATION + 1) },
     ];
     this.core.collect(this.scene);
   }
   frame(t: number) {
     const c = this.core, T = DEMO_T, tb = this.table;
-    tb.dominoes(T.topple, t >= 5.4 && t < 14 ? 'topple' : 'standing', 0.5);
-    tb.rockets(T.rocket, t >= T.rocket && t < 27 ? 'launch' : 'standing');
-    tb.crowns(T.crown, t >= T.crown ? 'fall' : 'on');
-    tb.update(t);
+    const real = t >= 5 && t < 15; // the 'real 1914' map: only dominoes
+    tb.show({ dominoes: true, rockets: !real, crowns: !real });
+    if (real) tb.dominoes(T.tapReal, 'topple', T.tempoReal); else if (t >= T.tapAlt) tb.dominoes(T.tapAlt, 'topple', T.tempoAlt); else tb.dominoes(0, 'standing');
+    tb.rockets(T.launch, t >= T.launch && t < 28 ? 'launch' : 'standing');
+    tb.crowns(T.crownFall, t >= T.crownFall ? 'fall' : 'on');
     let seg = this.cams[this.cams.length - 1]; for (const s of this.cams) if (t >= s.a) seg = s;
     const cs = seg.cam(t), cam = c.camera;
     cam.fov = cs.fov; cam.updateProjectionMatrix(); cam.position.copy(cs.pos); cam.up.set(0, 1, 0); cam.lookAt(cs.tgt); if (cs.roll) cam.rotateZ(cs.roll); cam.updateMatrixWorld();
+    tb.update(t, cam);
     this.rig.apply(MAP_MOOD, tb.focus, MAP_SHADOW, 1);
     const sh = this.rig.key.shadow; sh.normalBias = 0.004; sh.bias = -0.0002; sh.radius = 2.5;
     if (sh.camera.near !== 40) { sh.camera.near = 40; sh.camera.far = 80; sh.camera.updateProjectionMatrix(); }

@@ -50,7 +50,7 @@ class StreetFilm {
     bindKit(materials);
     this.street = new Street({ placeholders: true });
     this.street.plan('real', T_REAL).plan('alt', T_ALT).spinSign(SPIN_T, 1.7, 1);
-    this.street.trackT0 = 5.5;
+    this.street.trackT0 = 5.5; this.street.whipT0 = 19.7;
     this.street.shotFlash(14.6); this.street.shotFlash(15.05);
     s.add(this.street.group);
     this.core.collect(s);

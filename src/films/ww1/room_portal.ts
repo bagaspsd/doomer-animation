@@ -123,8 +123,8 @@ export function buildPortal(o: { radius?: number; centreY?: number } = {}): Port
   inner.add(runes);
   // a docking pad on the floor + a post holding the ring (physical, so the gateway is not floating)
   const padMat = new THREE.MeshStandardMaterial({ color: '#2a2a40', roughness: 0.5, metalness: 0.3 });
-  const pad = flat(new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.05, 32), padMat)); pad.position.set(0, -CY + 0.025, 0.0); group.add(pad);
-  const padRim = flat(new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.012, 8, 40), new THREE.MeshStandardMaterial({ color: '#0b2a3a', emissive: new THREE.Color('#41dcff'), emissiveIntensity: 2.0 }))); padRim.rotation.x = Math.PI / 2; padRim.position.set(0, -CY + 0.052, 0); group.add(padRim);
+  const pad = flat(new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.42, 0.05, 32), padMat)); pad.position.set(0, -CY + 0.025, 0.0); group.add(pad);
+  const padRim = flat(new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.012, 8, 40), new THREE.MeshStandardMaterial({ color: '#0b2a3a', emissive: new THREE.Color('#41dcff'), emissiveIntensity: 2.0 }))); padRim.rotation.x = Math.PI / 2; padRim.position.set(0, -CY + 0.052, 0); group.add(padRim);
   const post = flat(new THREE.Mesh(new THREE.BoxGeometry(0.09, CY - R - 0.05 + 0.02, 0.07), padMat)); post.position.set(0, (-CY + 0.05 + (-R - 0.04)) / 2, 0); group.add(post);
   // ---- the vortex: a base disc (opaque, cel-banded spiral) + an additive streak layer turning the other way
   const mk = (mode: number, dir: number) => new THREE.ShaderMaterial({
@@ -189,7 +189,7 @@ export function buildPortal(o: { radius?: number; centreY?: number } = {}): Port
     // light: colour pulse between cyan and violet, a spike on the opening flash
     tmp.copy(cyan).lerp(violet, 0.5 + 0.5 * Math.sin(t * 3.1));
     light.color.copy(tmp);
-    light.intensity = s.amp * (9 + 2.5 * Math.sin(t * 7.3)) + s.flash * 12;
+    light.intensity = s.amp * (6.5 + 2 * Math.sin(t * 7.3)) + s.flash * 10;
     (halo.material as THREE.SpriteMaterial).color.copy(tmp).multiplyScalar(0.9 * s.amp + 0.8 * s.flash);
     pool.position.set(0, -CY + 0.012, 0.2); // on the floor (group.position.y is the ring's centre height)
     pool.scale.set(R * 1.7 * s.scale, R * 1.7 * s.scale, 1);

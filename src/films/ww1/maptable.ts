@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { box, cyl, mat, sph, tor } from '../titanic/kit';
 import { boxUVs, canvasTexture, paint } from '../../engine/paint';
 import { rng } from '../../engine/util';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { Mood } from '../../engine/kit/interiors';
 import { CamState } from '../../engine/kit/camera';
 import { makeRig, P, Seg } from '../titanic2/r11_motion';
@@ -52,7 +53,11 @@ export interface MapTable {
   rockets(t0: number, mode: RocketMode): void;
   crowns(t0: number, mode: CrownMode): void;
   /** pose everything at time t (a pure function of t and the t0 / modes set above) */
-  update(t: number): void;
+  update(t: number, camera?: THREE.Camera): void;
+  /** show / hide the three toy sets (the 'real 1914' map has only dominoes) */
+  show(o: { dominoes?: boolean; rockets?: boolean; crowns?: boolean }): void;
+  /** 'real1914': only dominoes (topple at t0); 'alt1914': dominoes + crowns + rockets all standing / on */
+  preset(name: 'real1914' | 'alt1914', t0?: number, tempo?: number): void;
   /** table-local -> world helpers and anchors for characters drawn elsewhere (all world positions, offset included) */
   anchors: Record<string, THREE.Vector3>;
   /** world position of a city / lon-lat on the map top */
@@ -147,8 +152,9 @@ export function buildMapTable(): MapTable {
     for (const poly of EUROPE.powers[key]) {
       const shape = new THREE.Shape(poly[0].map(([x, y]) => new THREE.Vector2(x, y)));
       for (let k = 1; k < poly.length; k++) shape.holes.push(new THREE.Path(poly[k].map(([x, y]) => new THREE.Vector2(x, y))));
-      const g = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 1 });
+      let g: THREE.BufferGeometry = new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 1 });
       g.rotateX(-Math.PI / 2); g.translate(-W / 2, 0, H / 2);
+      g = toCreasedNormals(g, 0.9); // smooth the many tiny coast facets: one soft wall, no striped shading or facet ink lines (groups are kept)
       // top caps: planar UVs over the sheet (so the painting sits exactly on the slab); the sides keep their own
       const uv = g.attributes.uv as THREE.BufferAttribute, pos = g.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + W / 2) / W, (H / 2 - pos.getZ(i)) / H);
@@ -355,22 +361,27 @@ export function buildMapTable(): MapTable {
       const n = doms.nodes[k], [sx, sz] = toScene(n.p[0], n.p[1]);
       const fd = Math.atan2(n.f[0], -n.f[1]); // scene heading of the fall
       const side = (a: number, r: number, y: number): N3 => [Math.sin(fd + a) * r, y, Math.cos(fd + a) * r];
-      const o1 = side(Math.PI / 2 + 0.55, 0.5, 0.17), o2 = side(Math.PI / 2 + 0.3, 0.36, 0.11);
-      return rig([{ t0, t1, cls: 'decay', a: pp(A(sx, n.y0 + 0.05, sz), o1, 46, 1.5), b: pp(A(sx, n.y0 + 0.05, sz), o2, 42, 0) }], t0, t1, {});
+      const o1 = side(Math.PI / 2 + 0.6, 0.78, 0.26), o2 = side(Math.PI / 2 + 0.35, 0.56, 0.17);
+      return rig([{ t0, t1, cls: 'decay', a: pp(A(sx, n.y0 + 0.06, sz), o1, 46, 1.5), b: pp(A(sx, n.y0 + 0.06, sz), o2, 42, 0) }], t0, t1, {});
     },
     crowns: (t0, t1) => {
-      const L = cr.pos, n = L.length, d = (t1 - t0) / (n - 0.0);
+      const L = cr.pos, n = L.length, d = (t1 - t0) / n;
+      const inward = (c: THREE.Vector3, r: number, y: number): N3 => { const l = Math.hypot(c.x, c.z) || 1; return [(c.x / l) * r, y, (c.z / l) * r]; }; // camera OUTSIDE the crown looking in: nothing between lens and crown, the map behind // from the south, high enough to look over the dominoes onto the map
       const segs: Seg[] = [];
       for (let k = 0; k < n; k++) {
-        const c = L[k];
-        const a = k === 0 ? pp(A(c.x, c.y, c.z), [0.46, 0.2, 0.52], 46, 1.2) : pp(A(L[k - 1].x, L[k - 1].y, L[k - 1].z), [0.34, 0.12, 0.36], 40, 0);
-        segs.push({ t0: t0 + k * d, t1: t0 + (k + 1) * d, cls: k === 0 ? 'decay' : 'ramp', a, b: pp(A(c.x, c.y, c.z), [0.34, 0.11, 0.37], 40, k % 2 ? 1.0 : -1.0) });
+        const c = L[k], q = L[(k + n - 1) % n];
+        const aim = A(c.x, c.y - 0.02, c.z);
+        const a = k === 0 ? pp(aim, inward(c, 0.62, 0.34), 46, 1.2) : pp(A(q.x, q.y - 0.02, q.z), inward(q, 0.45, 0.26), 42, 0);
+        segs.push({ t0: t0 + k * d, t1: t0 + (k + 1) * d, cls: k === 0 ? 'decay' : 'ramp', a, b: pp(aim, inward(c, 0.4, 0.2), 40, k % 2 ? 1.0 : -1.0) });
       }
       return rig(segs, t0, t1, {});
     },
     rocket: (t0, t1, i = 0, tL0) => {
-      const aim = (t: number): N3 => { const p = tL0 === undefined ? rk.pos[i] : rk.rocketPose(i, t, tL0).p.clone().add(V(0, 0.09, 0)); const q = tL0 === undefined ? p : p; return A(q.x, Math.min(q.y, 1.1) , q.z); };
-      return rig([{ t0, t1, cls: 'decay', a: pp(aim, [0.55, 0.06, 0.62], 54, 1.5), b: pp(aim, [0.2, 0.02, 0.27], 44, -1) }], t0, t1, {});
+      const base = rk.pos[i];
+      const aim = (t: number): N3 => { const p = tL0 === undefined ? base : rk.rocketPose(i, t, tL0).p.clone().add(V(0, 0.09, 0)); return A(p.x, Math.min(p.y, 0.9), p.z); };
+      const l = Math.hypot(base.x, base.z) || 1, ix = -base.x / l, iz = -base.z / l; // camera on the inside of the table, so the room is the backdrop
+      const o = (r: number, y: number): N3 => [-ix * r, y, -iz * r]; // from outside the table: the map is the backdrop, nothing in front
+      return rig([{ t0, t1, cls: 'decay', a: pp(aim, o(1.0, 0.45), 54, 1.5), b: pp(aim, o(0.5, 0.2), 44, -1) }], t0, t1, {});
     },
     room: (t0, t1) => rig([{ t0, t1, cls: 'drift', a: pp(A(0, 0.3, 0), [-3.4, 1.0, 4.0], 70, 0), b: pp(A(0, 0.3, 0), [0.6, 0.9, 4.3], 70, 0) }], t0, t1, {}),
   };
@@ -387,8 +398,13 @@ export function buildMapTable(): MapTable {
   return {
     group, focus: V(0, 0.03, 0).add(MAP_OFF), doms, rk, cr, anchors, shots, lampLight, at,
     dominoes: (t0, mode, tempo = 1) => { st.dom = [t0, mode, tempo]; }, rockets: (t0, mode) => { st.rk = [t0, mode]; }, crowns: (t0, mode) => { st.cr = [t0, mode]; },
-    update: (t) => {
-      doms.update(t, st.dom[0], st.dom[1], st.dom[2]); rk.update(t, st.rk[0], st.rk[1]); cr.update(t, st.cr[0], st.cr[1]);
+    show: (o) => { if (o.dominoes !== undefined) doms.group.visible = o.dominoes; if (o.rockets !== undefined) rk.group.visible = o.rockets; if (o.crowns !== undefined) cr.group.visible = o.crowns; },
+    preset: (name, t0 = 0, tempo = 1) => {
+      if (name === 'real1914') { doms.group.visible = true; rk.group.visible = false; cr.group.visible = false; st.dom = [t0, 'topple', tempo]; }
+      else { doms.group.visible = rk.group.visible = cr.group.visible = true; st.dom = [t0, 'standing', 1]; st.rk = [t0, 'standing']; st.cr = [t0, 'on']; }
+    },
+    update: (t, camera) => {
+      doms.update(t, st.dom[0], st.dom[1], st.dom[2]); rk.update(t, st.rk[0], st.rk[1], camera); cr.update(t, st.cr[0], st.cr[1]);
       lampLight.intensity = 9 * (1 + 0.012 * Math.sin(t * 7.3) * 0 + 0.02 * Math.sin(t * 1.1)); // a lamp that is alive, never flickering
     },
   };

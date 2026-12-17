@@ -45,10 +45,10 @@ const DESK = { x: -0.7, z: -1.84, w: 1.4, d: 0.7, top: 0.75 };
 const GAL = { x: 1.3 }; // the wall of frames on the back wall, centre x
 const PH_LEAN = 0.42, PH = { x: DESK.x - 0.42, z: DESK.z + 0.2, y: DESK.top + 0.075 * Math.cos(PH_LEAN) + 0.012 }; // the phone on its stand
 export const ROOM_ANCHORS = {
-  stand: V(0.45, 0, 0.35),
+  stand: V(0.35, 0, 0.3),
   standOut: V(1.0, 0, -0.1),
-  watch: V(0.3, 1.02, 0.5),
-  portal: V(1.15, 0.97, -0.85),
+  watch: V(0.5, 1.0, 0.55),
+  portal: V(0.95, 1.12, -1.15),
   phone: V(PH.x, PH.y + 0.005, PH.z),
   desk: V(DESK.x, DESK.top, DESK.z),
   chair: V(-0.55, 0, -1.0),
@@ -57,11 +57,11 @@ export const ROOM_ANCHORS = {
 // ------------------------------------------------------------------ camera spots (recommended shots, room coordinates)
 export interface Spot { name: string; pos: [number, number, number]; tgt: [number, number, number]; fov: number; posEnd?: [number, number, number]; tgtEnd?: [number, number, number]; fovEnd?: number; roll?: number; rollEnd?: number; note: string }
 export const ROOM_SPOTS: Record<'wide' | 'desk' | 'watch' | 'phone' | 'portal' | 'wall', Spot> = {
-  wide: { name: 'wide push-in', pos: [0.45, 1.85, 5.2], tgt: [0.4, 0.85, -1.5], fov: 62, posEnd: [0.45, 1.7, 4.4], tgtEnd: [0.4, 0.85, -1.5], fovEnd: 60, note: 'whole room, window + desk + frames; slow push, ~3 s; the Time Traveler stands at anchors.stand' },
+  wide: { name: 'wide push-in', pos: [0.45, 2.15, 5.4], tgt: [0.4, 0.6, -1.5], fov: 54, posEnd: [0.45, 2.0, 4.5], tgtEnd: [0.4, 0.6, -1.5], fovEnd: 52, note: 'high wide: the ceiling is cropped to a thin strip; whole room, window + desk + frames; slow push, ~3 s; the Time Traveler stands at anchors.stand' },
   desk: { name: 'medium on the desk', pos: [-0.2, 1.3, 0.95], tgt: [-0.7, 0.98, -1.85], fov: 50, posEnd: [-0.35, 1.25, 0.55], tgtEnd: [-0.7, 0.98, -1.85], fovEnd: 48, note: 'monitor, keyboard, lamp, headphones, phone; drift in' },
-  watch: { name: 'close on the watch tap', pos: [0.62, 1.18, 1.45], tgt: [0.3, 1.02, 0.5], fov: 40, posEnd: [0.55, 1.15, 1.25], tgtEnd: [0.3, 1.02, 0.5], fovEnd: 38, note: 'wrist at anchors.watch; the portal (anchors.portal) glows in the background and spills light on the wall' },
+  watch: { name: 'close on the watch tap', pos: [-0.05, 1.2, 1.5], tgt: [0.5, 1.0, 0.55], fov: 38, posEnd: [0.1, 1.15, 1.25], tgtEnd: [0.5, 1.0, 0.55], fovEnd: 36, note: 'wrist at anchors.watch; the portal (anchors.portal) glows in the background and spills light on the wall' },
   phone: { name: 'close on the phone', pos: [PH.x + 0.2, PH.y + 0.26, PH.z + 0.62], tgt: [PH.x, PH.y + 0.0, PH.z], fov: 28, posEnd: [PH.x + 0.1, PH.y + 0.22, PH.z + 0.5], tgtEnd: [PH.x, PH.y + 0.0, PH.z], fovEnd: 25, note: 'phone screen (No GPS signal) fills the frame; rack focus from the foreground edge to the screen' },
-  portal: { name: 'portal wide', pos: [-0.2, 1.4, 3.3], tgt: [1.0, 1.0, -0.8], fov: 66, posEnd: [0.1, 1.35, 2.8], tgtEnd: [1.1, 1.0, -0.8], fovEnd: 62, note: 'the ring opens beside the Time Traveler; the light pulse washes the rug and the gallery wall' },
+  portal: { name: 'portal wide', pos: [-0.1, 1.5, 3.6], tgt: [0.8, 1.0, -1.0], fov: 66, posEnd: [0.2, 1.45, 3.1], tgtEnd: [0.9, 1.0, -1.0], fovEnd: 62, note: 'the ring opens beside the Time Traveler; the light pulse washes the rug and the gallery wall' },
   wall: { name: 'crane to the wall of portraits', pos: [0.9, 1.1, 2.3], tgt: [1.4, 1.35, -2.0], fov: 56, posEnd: [1.15, 1.5, 1.8], tgtEnd: [1.4, 1.5, -2.0], fovEnd: 52, note: 'gilded royal portraits on the back wall (altered variant), a crane rise' },
 };
 /** the camera of a shot at u in 0..1 (an eased slow drift from the spot's start to its end) */
@@ -78,6 +78,26 @@ export function applyRoomLight(rig: InteriorRig, set: RoomSet, keyScale = 1) {
   rig.apply(set.mood, V(0, 1.0, 0), 5.2, keyScale);
 }
 
+// ------------------------------------------------------------------ floor: boards 15 cm wide, 60 cm long, staggered, thin dark joints, quiet grain (1.2 m repeat)
+function plankMat() {
+  const tex = canvasTex(1024, 1024, (g, Wd) => {
+    const rows = 8, rh = Wd / rows, r = rngf(9);
+    for (let i = 0; i < rows; i++) {
+      const off = (i % 2) * (Wd / 4) + (i % 3) * 20; // stagger
+      for (let k = -1; k < 3; k++) {
+        const x = off + k * (Wd / 2), l = 0.93 + r() * 0.1;
+        const v = (r() - 0.5) * 16, base = `rgb(${218 + v},${170 + v},${112 + v})`;
+        g.fillStyle = base; g.fillRect(x, i * rh, Wd / 2, rh);
+        g.strokeStyle = 'rgba(150,100,55,0.16)'; g.lineWidth = 1.4;
+        for (let q = 0; q < 5; q++) { const y = i * rh + 8 + r() * (rh - 16); g.beginPath(); g.moveTo(x + 6, y); g.bezierCurveTo(x + Wd / 6, y + (r() - 0.5) * 6, x + Wd / 3, y + (r() - 0.5) * 6, x + Wd / 2 * l - 6, y + (r() - 0.5) * 4); g.stroke(); }
+        g.fillStyle = 'rgba(120,76,40,0.55)'; g.fillRect(x, i * rh, 2, rh); // end joint
+      }
+      g.fillStyle = 'rgba(120,76,40,0.55)'; g.fillRect(0, i * rh, Wd, 2); // long joint
+    }
+  });
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 16;
+  return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75 });
+}
 // ------------------------------------------------------------------ small helpers
 const P = (c: string, rough = 0.6, metal = 0) => paintMat(c, { rough, metal });
 const noCast = { cast: false };
@@ -112,28 +132,31 @@ function giltFrame(w: number, h: number, tex: THREE.Texture, label: string, cres
   const hi = gp(GILT.hi, '#6a5018'), mid = gp(GILT.mid, '#5a4012'), lo = gp(GILT.lo, '#3a2808');
   const r1 = 0.04, r2 = 0.022, r3 = 0.014; // outer rail, step, inner lip
   const tw = w + 2 * (r2 + r3), th = h + 2 * (r2 + r3); // opening of the rail
-  const strip = (ww: number, hh: number, bw: number, dp: number, mat: THREE.Material, z: number) => {
-    // 4 strips around a rectangle ww x hh (centred at 0, hh/2 + base)
-    const cy = hh / 2;
-    wbox(ww, bw, dp, mat, 0, bw / 2, z, g); wbox(ww, bw, dp, mat, 0, hh - bw / 2, z, g);
-    wbox(bw, hh - 2 * bw, dp, mat, -ww / 2 + bw / 2, cy, z, g); wbox(bw, hh - 2 * bw, dp, mat, ww / 2 - bw / 2, cy, z, g);
+  // moulding bars with a sloped inner face (trapezoid cross-section): the faces then point toward the room, not down, so a camera below the frame no longer sees dark
+  // underside faces (that was the black band along the top inner edge), and no coplanar boxes overlap (the jaggies)
+  const bar = (len: number, bw: number, d: number, mat: THREE.Material, pos: [number, number, number], dirU: THREE.Vector3, dirL: THREE.Vector3) => {
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(bw, 0); sh.lineTo(bw * 0.4, d); sh.lineTo(0, d); sh.closePath();
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false }); geo.translate(0, 0, -len / 2);
+    geo.applyMatrix4(new THREE.Matrix4().makeBasis(dirU, V(0, 0, 1), dirL));
+    const m = new THREE.Mesh(geo, mat); m.position.set(...pos); m.castShadow = false; m.receiveShadow = false; g.add(m);
+  };
+  const strip = (ww: number, hh: number, bw: number, dp: number, mat: THREE.Material, _z: number) => {
+    bar(ww, bw, dp, mat, [0, hh, 0], V(0, -1, 0), V(-1, 0, 0)); bar(ww, bw, dp, mat, [0, 0, 0], V(0, 1, 0), V(1, 0, 0));
+    bar(hh, bw, dp, mat, [-ww / 2, hh / 2, 0], V(1, 0, 0), V(0, -1, 0)); bar(hh, bw, dp, mat, [ww / 2, hh / 2, 0], V(-1, 0, 0), V(0, 1, 0));
   };
   const OW = tw + 2 * r1, OH = th + 2 * r1;
   strip(OW, OH, r1, 0.03, hi, 0.015);
   strip(OW - 2 * r1 + 0.01, OH - 2 * r1 + 0.01, r2, 0.022, mid, 0.011);
   strip(OW - 2 * (r1 + r2) + 0.016, OH - 2 * (r1 + r2) + 0.016, r3, 0.014, lo, 0.007);
-  // a raised ridge along the rail's centre line (one clean silhouette; tiny beads made the ink pass draw crosses)
-  wbox(OW - 2 * r1, 0.008, 0.036, mid, 0, r1 / 2, 0.018, g, noCast); wbox(OW - 2 * r1, 0.008, 0.036, mid, 0, OH - r1 / 2, 0.018, g, noCast);
-  wbox(0.008, OH - 2 * r1, 0.036, mid, -OW / 2 + r1 / 2, OH / 2, 0.018, g, noCast); wbox(0.008, OH - 2 * r1, 0.036, mid, OW / 2 - r1 / 2, OH / 2, 0.018, g, noCast);
   for (const sx of [-1, 1]) for (const sy of [0, 1]) { wbox(r1 * 1.3, r1 * 1.3, 0.04, hi, sx * (OW / 2 - r1 * 0.65), sy ? OH - r1 * 0.65 : r1 * 0.65, 0.026, g); wsph(r1 * 0.3, mid, sx * (OW / 2 - r1 * 0.65), sy ? OH - r1 * 0.65 : r1 * 0.65, 0.042, g, noCast, 12, 8); }
   if (crest) { // a scallop crest on top
-    const c = wcyl(OW * 0.16, OW * 0.16, 0.04, hi, 0, OH + 0.0, 0.025, 20, g); c.rotation.x = Math.PI / 2; c.scale.set(1, 1, 0.5);
+    const c = wcyl(OW * 0.16, OW * 0.16, 0.016, hi, 0, OH + 0.0, 0.01, 20, g); c.rotation.x = Math.PI / 2; c.scale.set(1, 1, 0.5);
     wsph(0.022, hi, 0, OH + 0.075, 0.03, g, noCast, 10, 8);
   }
   // the canvas, recessed
   const cv = new THREE.Mesh(new THREE.PlaneGeometry(w, h), asMat(tex, { rough: 0.6, emissive: 0.3 }));
-  cv.position.set(0, OH / 2, 0.0125); cv.receiveShadow = false; g.add(cv);
-  wbox(OW, OH, 0.006, P('#1a1018', 0.9), 0, OH / 2, 0.003, g, noCast);
+  cv.position.set(0, OH / 2, 0.0135); cv.receiveShadow = false; g.add(cv);
+  wbox(OW, OH, 0.006, P('#b8903e', 0.9), 0, OH / 2, 0.003, g, noCast);
   // brass nameplate on the bottom rail
   const pl = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.03, 0.012), [P('#b4852c', 0.4, 0.4), P('#b4852c', 0.4, 0.4), P('#b4852c', 0.4, 0.4), P('#b4852c', 0.4, 0.4), asMat(plaqueTex(label), { rough: 0.4 }), P('#b4852c', 0.4, 0.4)]);
   pl.position.set(0, r1 / 2, 0.038); pl.castShadow = true; g.add(pl);
@@ -219,7 +242,7 @@ export function buildPhone(state: PhoneState = 'nogps'): Phone {
   const g = new THREE.Group();
   const PW = 0.0745, PH = 0.1535, PT = 0.0078, rr = 0.011;
   const rrect = (w: number, h: number, r: number) => { const s = new THREE.Shape(); const x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(PW, PH, rr), { depth: PT, bevelEnabled: true, bevelSize: 0.0012, bevelThickness: 0.0012, bevelSegments: 2, curveSegments: 10 }), P('#6f6c86', 0.6, 0.12));
+  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(PW, PH, rr), { depth: PT, bevelEnabled: true, bevelSize: 0.0012, bevelThickness: 0.0012, bevelSegments: 2, curveSegments: 10 }), P('#4a4860', 0.6, 0.12));
   body.geometry.translate(0, 0, -PT / 2); body.castShadow = body.receiveShadow = true; g.add(body);
   const glassG = new THREE.ShapeGeometry(rrect(PW - 0.0034, PH - 0.0034, rr - 0.0015), 10);
   const glass = new THREE.Mesh(glassG, P('#07070c', 0.2)); glass.position.z = PT / 2 + 0.0014; g.add(glass);
@@ -272,14 +295,16 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
   const lib0 = o.lib ?? makeRealLib(7);
   const flatCache = new Map<string, { material: THREE.Material; tile: number }>();
   // walls / ceiling / trim are ONE flat painted tone (reference: walls = one tone + a soft light gradient); the kit's plaster blotches read as stains under the ink pass
-  const lib: MaterialLib = { get: (name, opts) => { if (name === 'plaster' || name === 'paint') { const k = opts?.tint ?? '#ffffff'; if (!flatCache.has(k)) flatCache.set(k, { material: paintMat(k, { rough: 0.92 }), tile: 1 }); return flatCache.get(k)!; } return lib0.get(name, opts); } };
+  const lib: MaterialLib = { get: (name, opts) => { if (name === 'ceilFlat') { const k = 'c' + (opts?.tint ?? ''); if (!flatCache.has(k)) flatCache.set(k, { material: paintMat(opts?.tint ?? '#ddd8e6', { rough: 0.95, emissive: '#8f8ba8', ei: 0.55 }), tile: 1 }); return flatCache.get(k)!; }
+    if (name === 'floorPlank') { if (!flatCache.has('floor')) flatCache.set('floor', { material: plankMat(), tile: 1.2 }); return flatCache.get('floor')!; }
+    if (name === 'plaster' || name === 'paint') { const k = opts?.tint ?? '#ffffff'; if (!flatCache.has(k)) flatCache.set(k, { material: paintMat(k, { rough: 0.92 }), tile: 1 }); return flatCache.get(k)!; } return lib0.get(name, opts); } };
   const altered = variant === 'altered';
   const room = new Room({
     w: W, d: D, h: H, seed, lightSlots: 5,
     wall: { mat: 'paint', tint: altered ? '#7fb6b4' : '#82b8b8', trim: { mat: 'paint', tint: '#f4efe6' }, base: 0.14, crown: 0.07 },
     walls: { front: false },
-    floor: { mat: 'pine', tint: '#c99a62' },
-    ceiling: { mat: 'plaster', tint: '#cfc8dc' },
+    floor: { mat: 'floorPlank' },
+    ceiling: { mat: 'ceilFlat', tint: '#dcd7e6' },
     openings: [{ wall: 'back', kind: 'window', x: DESK.x, y: 0.98, w: 1.25, h: 1.4, mullV: 1, mullH: 1, frame: { mat: 'paint', tint: '#f6f1e8' }, beyond: 'city', sill: true }],
   }, lib);
   const r = rngf(seed * 31 + 5);
@@ -288,7 +313,7 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
 
   // ---- desk (oak top on black steel legs, LED strip under the edge, felt desk mat)
   const desk = new THREE.Group();
-  const oak = P('#e4b676', 0.7);
+  const oak = P('#c4905a', 0.75);
   const steel = P('#26232e', 0.5, 0.3);
   wbox(DESK.w, 0.04, DESK.d, oak, 0, DESK.top - 0.02, 0, desk);
   for (const sx of [-1, 1]) { wbox(0.04, 0.71, DESK.d - 0.06, steel, sx * (DESK.w / 2 - 0.06), 0.355, 0, desk); wbox(0.2, 0.025, DESK.d - 0.06, steel, sx * (DESK.w / 2 - 0.16), 0.0125, 0, desk); }
@@ -459,18 +484,19 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
   const twinkle: THREE.Sprite[] = [];
   pts.forEach((p, i) => { if (i % 1 === 0) { wsph(0.015, bulbMat, p.x, p.y - 0.02, p.z + 0.01, room.group, noCast, 8, 6); const gsp = glow('#ffc88a', 0.17, 0.55, p.x, p.y - 0.02, p.z + 0.03, room.group); twinkle.push(gsp); } });
   // ---- lights (real point lights, 5 slots) and the lamp / window glow halos
-  room.light(V(-1.27, 1.1, -1.55), '#ffb25a', 3.6, 3.0); // desk lamp
+  room.light(V(-1.27, 1.1, -1.55), '#ffb25a', 2.0, 2.6); // desk lamp
   room.light(V(-0.75, 1.0, -1.9), '#6fd8ff', 0.9, 2.2); // monitor spill
   room.light(V(1.2, 1.55, -1.3), '#ffc27a', 1.1, 2.6); // string lights over the frames
   room.light(V(0.0, 1.5, 1.2), '#aab4ff', 0.9, 5); // cool fill from the open front
   room.light(V(-1.8, 1.4, 0.4), '#ff9a70', 1.0, 3.5); // warm bounce at the bed
-  glow('#ffd09a', 0.55, 0.9, -1.0, 1.28, -1.62, room.group); // lamp halo
+  glow('#ffd09a', 0.4, 0.4, -1.0, 1.28, -1.62, room.group); // lamp halo
   glow('#7fe0ff', 0.9, 0.35, -0.7, 1.12, -1.74, room.group); // monitor halo
   // the glowing window: warm sunset spill
   room.animate((t) => { const k = 1 + 0.03 * Math.sin(t * 1.7); for (let i = 0; i < twinkle.length; i++) (twinkle[i].material as THREE.SpriteMaterial).opacity = 0.9 + 0.1 * Math.sin(t * 2.0 + i * 1.7) * k; });
 
-  wbox(W + 0.6, 0.3, 8, room.m(room.spec.floor), 0, -0.15, D / 2 + 0.3 + 4, room.group, noCast); // the floor runs on past the open front
+  wbox(W + 0.6, 0.3, 8, room.m(room.spec.floor), 0, -0.153, D / 2 + 0.3 + 4.05, room.group, noCast); // the floor runs on past the open front
   { const cm = room.m(room.spec.ceiling as { mat: string; tint?: string }); wbox(W + 0.6, 0.25, 8, cm, 0, H + 0.125, D / 2 + 0.3 + 4, room.group, noCast); } // the open front: the ceiling runs on, so a high wide shot never sees the void
+  { const fx = new THREE.Group(); wcyl(0.3, 0.3, 0.035, P('#efeaf6', 0.6), 0, 0, 0, 36, fx, noCast); wcyl(0.24, 0.24, 0.02, emissive('#fff4dc', 2.2, '#fff4dc'), 0, -0.02, 0, 36, fx, noCast); fx.position.set(0.1, H - 0.02, 0.2); room.group.add(fx); glow('#fff0d0', 1.1, 0.25, 0.1, H - 0.2, 0.2, room.group); } // flush ceiling light
   room.finalize();
   const group = new THREE.Group();
   group.add(room.group);
@@ -482,7 +508,7 @@ export function buildRoom(variant: RoomVariant, o: { seed?: number; lib?: Materi
   const rod = wbox(0.06, 0.1, 0.01, P('#26232e', 0.4, 0.3), 0, 0.05, -0.04, stand); rod.rotation.x = -0.9;
   stand.position.set(px, DESK.top, pz + 0.01); group.add(stand);
   phone.group.position.set(px, py - 0.012 + 0.012, pz); phone.group.rotation.x = -lean; group.add(phone.group);
-  const portal = buildPortal({ radius: 0.82, centreY: ROOM_ANCHORS.portal.y });
+  const portal = buildPortal({ radius: 0.98, centreY: ROOM_ANCHORS.portal.y });
   portal.group.position.copy(ROOM_ANCHORS.portal); portal.group.rotation.y = -0.4; group.add(portal.group);
   const mood = altered ? MOOD_ALTERED : MOOD_NORMAL;
   const closed = portalOpen(1e9, 0);
