@@ -45,7 +45,9 @@ type SceneId = 'street' | 'map' | 'roomN' | 'roomA';
 const REAL_T0 = T.stalled - 10.35; // the car stalls exactly on 'stalled'
 const ALT_T0 = 26.26; // the motorcade's Archduke car crosses x = 12.5 at 31.12 s
 const FLASH1 = T.two + 0.08, FLASH2 = T.shots + 0.3; // two shots: non-graphic muzzle flashes
-const SIGN_T = T.wheel - 0.25;
+const SIGN_T = T.what - 0.15; // he pushes the board just before 'What if the driver'
+const SIGN_SCALE = 0.66; // the signpost is scaled so its lower board hangs at hand height (1.8 m): he pushes the arm with his own hand
+const SIGN_SP = V(9.63, 0.16, -4.85); // where the Traveler stands: his raised hand meets the lower board 0.6 m out from the post
 const TAP = T.rewind + 0.12; // the watch tap
 const MAP1_T0 = 18.9, MAP1_TEMPO = 0.36; // the dominoes fall through 'every border on your map'
 const RETURN_T = T.back + 0.05; // the Traveler zaps back into the altered 2026 room
@@ -85,7 +87,6 @@ export class Ww1Film implements FilmEngine {
   streetPortal: Portal;
   actors: Record<string, ReturnType<typeof createActor>> = {};
   watchGlow: THREE.PointLight;
-  pole: THREE.Mesh;
   shots: Shot[] = [];
   private shadowDefault: { near: number; far: number; nb: number; b: number; r: number };
   private camDefault: { near: number; far: number };
@@ -120,10 +121,8 @@ export class Ww1Film implements FilmEngine {
     s.add(this.streetPortal.group);
     this.watchGlow = new THREE.PointLight(0x3ff1ff, 0, 1.6, 2);
     s.add(this.watchGlow);
-    // the long wooden pole the Traveler pushes the signpost boards round with (the boards hang at 2.8 m, out of reach of a hand)
-    this.pole = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.03, 1, 8), new THREE.MeshStandardMaterial({ color: '#7a5634', roughness: 0.75 }));
-    this.pole.castShadow = true; this.pole.visible = false;
-    s.add(this.pole);
+    this.street.signpost.group.scale.setScalar(SIGN_SCALE);
+    this.street.signCfg.from = -Math.PI / 2; // the Cumurija board starts pointing at the Traveler's side (+z); one push sets it right
 
     // ---- the cast (cast.ts only)
     registerWw1Cast();
@@ -149,20 +148,23 @@ export class Ww1Film implements FilmEngine {
     add({ id: 'S1b', a: 2.9, b: 5.4, scene: 'roomN', size: 'medium', note: 'slow push-in on the Traveler (waist up), orbit 12 deg', cam: move(2.9, 5.4, 'drift', () => cam([off.roomN.x + 1.15, 1.45, 3.2], [off.roomN.x + 0.35, 1.2, 0.3], 44, 3.0, 0.12), () => cam([off.roomN.x + 0.8, 1.42, 2.5], [off.roomN.x + 0.38, 1.22, 0.3], 40, 2.3, 0.12)) });
     add({ id: 'S1c', a: 5.4, b: T.inJune, scene: 'roomN', size: 'close', note: "close on the wrist: at 'rewind' he taps the watch, the portal opens behind him", whipOut: true, cam: move(5.4, T.inJune, 'decay', () => cam([off.roomN.x - 0.9, 1.35, 4.3], [off.roomN.x + 0.6, 1.15, -0.2], 46, 4.6, 0.12), () => cam([off.roomN.x - 0.5, 1.3, 3.5], [off.roomN.x + 0.6, 1.2, -0.2], 42, 3.8, 0.12)) });
     // ---------------- S2: real 1914
-    add({ id: 'S2a', a: T.inJune, b: 10.9, scene: 'street', size: 'extreme wide', shadow: 44, note: "'In June 1914' establishing crane rise over the avenue, the car rolls in", cam: (t) => {
-      const u = Math.pow(PROF.bell(clamp01((t - T.inJune) / (10.9 - T.inJune))), 1.4);
+    add({ id: 'S2a', a: T.inJune, b: 10.9, scene: 'street', size: 'wide', shadow: 30, note: "'In June 1914' low establishing move: pans with the car along the avenue and swings to the cafe corner where Princip waits", cam: (t) => {
+      const u = clamp01((t - T.inJune) / (10.9 - T.inJune));
+      const e = u * u * (3 - 2 * u);
       const c = S.carAt('real', t - 0.2);
-      return lerpCam(cam([9.5, 1.8, 5.0], [c.x + 1.5, 1.3, c.z], 62, 14, 0.15), cam([14, 8.0, 10.5], [c.x + 2.5, 1.0, c.z - 3.0], 58, 14, 0.15), u);
+      const sw = clamp01((t - 9.7) / 1.2), s2 = sw * sw * (3 - 2 * sw);
+      const tgt = V(c.x + 1.5, 1.3, c.z).lerp(V(16.6, 1.5, -4.6), s2);
+      return cam([lerp(3.5, 6.5, e), lerp(3.3, 3.5, e), lerp(13.8, 12.6, e)], [tgt.x, tgt.y, tgt.z], lerp(46, 36, e), 20, 0.15);
     } });
     add({ id: 'S2b', a: 10.9, b: 13.4, scene: 'street', size: 'medium wide', shadow: 26, note: "'riding through Sarajevo' tracking pan with the car over the river parapet", cam: (t) => stc('trackCar', t - 10.9) });
     add({ id: 'S2c', a: 13.4, b: 16.2, scene: 'street', size: 'medium', shadow: 20, note: "'wrong turn ... stalled': stall medium, slow push, steam rises at 15", cam: move(13.4, 16.2, 'decay', () => cam([10.8, 1.5, -15.8], [16.0, 1.2, -7.6], 48, 9.2, 0.3), () => cam([11.8, 1.5, -14.4], [16.2, 1.25, -7.6], 42, 7.6, 0.3)) });
-    add({ id: 'S2d', a: 16.2, b: 18.5, scene: 'street', size: 'medium close', shadow: 18, note: "'assassin' Princip in three-quarter from the avenue, he raises the arm, flash x2 at 'Two shots'", whipOut: true, cam: move(16.2, 18.5, 'drift', () => cam([13.2, 1.5, -15.8], [17.0, 1.4, -7.2], 46, 9.2, 0.2), () => cam([13.8, 1.5, -14.6], [17.0, 1.4, -7.2], 40, 7.8, 0.2)) });
-    add({ id: 'M1a', a: 18.5, b: 22.0, scene: 'map', size: 'wide', note: "'Europe exploded' map table crane, dominoes topple from Sarajevo", whipIn: true, cam: TB.wide(18.5, 22.0) });
-    add({ id: 'M1b', a: 22.0, b: T.now, scene: 'map', size: 'medium close', note: "'World War II, the Cold War, every border' tracking the toppling front", whipOut: true, cam: TB.track(22.0, T.now, MAP1_T0, MAP1_TEMPO) });
+    add({ id: 'S2d', a: 16.2, b: 18.5, scene: 'street', size: 'medium close', shadow: 18, note: "'assassin' Princip in three-quarter from the avenue, he raises the arm, flash x2 at 'Two shots'", whipOut: true, cam: move(16.2, 18.5, 'drift', () => cam([14.6, 1.5, -15.8], [16.8, 1.4, -7.2], 52, 9.2, 0.2), () => cam([15.0, 1.5, -14.8], [16.8, 1.4, -7.2], 46, 7.8, 0.2)) });
+    add({ id: 'M1a', a: 18.5, b: 22.0, scene: 'map', size: 'wide', note: "'Europe exploded' map table crane, dominoes topple from Sarajevo", whipIn: true, cam: TB.track(18.5, 22.0, MAP1_T0, MAP1_TEMPO) });
+    add({ id: 'M1b', a: 22.0, b: T.now, scene: 'map', size: 'wide', note: "'World War II, the Cold War, every border' crane rise over the whole toppling chain", whipOut: true, cam: TB.wide(22.0, T.now) });
     // ---------------- S3: alternate 1914
-    add({ id: 'S3a', a: T.now, b: 29.4, scene: 'street', size: 'medium close', shadow: 18, note: "'Now flip the wheel' the Traveler pops out of a portal beside the signpost and spins it", whipIn: true, cam: move(T.now, 29.4, 'decay', () => cam([13.2, 1.5, -0.5], [9.2, 2.0, -5.2], 52, 6.4, 0.2), () => cam([12.2, 1.5, -1.3], [9.2, 2.2, -5.0], 46, 5.2, 0.2)) });
+    add({ id: 'S3a', a: T.now, b: 29.4, scene: 'street', size: 'medium close', shadow: 18, note: "'Now flip the wheel' the Traveler pops out of a portal beside the signpost and spins it", whipIn: true, cam: move(T.now, 29.4, 'decay', () => cam([13.4, 1.5, -0.3], [9.7, 1.5, -5.3], 52, 6.6, 0.2), () => cam([12.4, 1.5, -1.3], [9.8, 1.6, -5.3], 46, 5.2, 0.2)) });
     add({ id: 'S3b', a: 29.4, b: 32.55, scene: 'street', size: 'wide', shadow: 30, note: "'The motorcade speeds past the cafe' whip-follow of the 3 cars", cam: (t) => stc('motorcadeWhip', t - 29.4) });
-    add({ id: 'S3c', a: 32.55, b: 35.7, scene: 'street', size: 'medium close', shadow: 16, note: "'leaving the assassin staring at an empty street' Princip, slow push", cam: move(32.55, 35.7, 'decay', () => cam([17.6, 1.6, 2.0], [18.0, 1.3, -6.5], 46, 9.0, 0.12), () => cam([17.9, 1.55, -0.8], [18.3, 1.35, -6.5], 36, 5.8, 0.12)) });
+    add({ id: 'S3c', a: 32.55, b: 35.7, scene: 'street', size: 'medium close', shadow: 16, note: "'leaving the assassin staring at an empty street' Princip, slow push", cam: move(32.55, 35.7, 'decay', () => cam([29.5, 1.7, -3.6], [13.0, 1.7, -8.0], 44, 11, 0.12), () => cam([28.0, 1.65, -4.3], [13.5, 1.7, -8.0], 38, 9.5, 0.12)) });
     add({ id: 'M2a', a: 35.7, b: 38.9, scene: 'map', size: 'wide', note: "'No assassination means no World War I' dominoes standing, slow crane", cam: TB.wide(35.7, 38.9) });
     add({ id: 'M2b', a: 38.9, b: T.hitler - 0.02, scene: 'map', size: 'close', note: "'empires like Austria-Hungary never collapse' crowns hero, orbit over the four crowns", cam: TB.crowns(38.9, T.hitler - 0.02) });
     add({ id: 'M2c', a: T.hitler - 0.02, b: 45.0, scene: 'map', size: 'close', note: "'Hitler never rises' standing dominoes at Berlin", cam: TB.closeDomino(T.hitler - 0.02, 45.0) });
@@ -201,7 +203,6 @@ export class Ww1Film implements FilmEngine {
   /** the actors of a shot at time t (everything else is hidden) */
   private cast(shot: Shot, t: number, camera: THREE.PerspectiveCamera, tint: [number, number, number]) {
     for (const a of Object.values(this.actors)) a.hide();
-    this.pole.visible = false;
     const tq = q30(t);
     const A = this.actors;
     for (const a of Object.values(A)) a.setLight({ strength: 1 });
@@ -251,7 +252,7 @@ export class Ww1Film implements FilmEngine {
         const dpose = pose('driver', 'sit', { t: tq, view: v.view, facing: v.facing, face, noWheel: true, seed: slot * 5 + 1 });
         this.put(key, 'driver', dp.clone().setY(dp.y - SEAT_HIP.driver), camera, dpose, 1, tint);
         if (slot === 1) {
-          const fp = car.world(car.anchors.archdukeSeat), vf = this.look(heading, fp, camera);
+          const fp = car.world(car.anchors.consortSeat.clone().setZ(-1.05)), vf = this.look(heading, fp, camera);
           const fface = real ? (t > FLASH1 + 0.1 ? 'shock' : stalled ? 'worried' : 'neutral') : 'smug';
           this.put('franz', 'franz', fp.clone().setY(fp.y - SEAT_HIP.franz), camera, pose('franz', 'sit', { t: tq, view: vf.view, facing: vf.facing, face: fface }), 1, tint);
         }
@@ -269,27 +270,16 @@ export class Ww1Film implements FilmEngine {
       // the Time Traveler beside the signpost (alternate timeline)
       if (!real && t < 36) {
         const portalT = T.now + 0.06, stepT = portalT + 0.45;
-        const u = clamp01((t - stepT) / 0.8), e = 0.5 - 0.5 * Math.cos(Math.PI * u);
-        const sp = V(9.1, 0.16, -4.75);
+        const u = clamp01((t - stepT) / 0.5), e = 0.5 - 0.5 * Math.cos(Math.PI * u);
+        const sp = SIGN_SP.clone();
         const behind = V(sp.x - 0.75, 0.16, sp.z - 0.1);
         const feet = behind.clone().lerp(sp, e).setY(0.16);
         const hd2 = ST.sign.clone().sub(sp).setY(0).normalize();
         const v2 = this.look(hd2, feet, camera);
-        const reach = clamp01(outCubic((t - (SIGN_T - 0.25)) / (5 / 30))) * (1 - clamp01((t - (SIGN_T + 1.9)) / 0.3));
+        const reach = clamp01(outCubic((t - (SIGN_T - 0.2)) / (5 / 30))) * (1 - clamp01((t - (SIGN_T + 0.45)) / 0.3));
         let p = u < 1 ? pose('traveler', 'walk', { t: tq, view: v2.view, facing: v2.facing, face: 'smug', walk: (t - stepT) * 1.45 }) : pose('traveler', 'stand', { t: tq, view: v2.view, facing: v2.facing, face: 'smug', glow: 0.5 });
-        if (u >= 1 && reach > 0) { const q = pose('traveler', 'stand', { t: tq, view: v2.view, facing: v2.facing, face: 'smug', glow: 0.8 }) as Record<string, unknown>; q.armR = [lerp(0.18, 2.75, reach), lerp(0.05, 0.1, reach)]; p = q as ReturnType<typeof pose>; }
+        if (u >= 1 && reach > 0) { const q = pose('traveler', 'stand', { t: tq, view: v2.view, facing: v2.facing, face: 'smug', glow: 0.8 }) as Record<string, unknown>; q.armR = [lerp(0.18, 3.0, reach), lerp(0.05, 0.1, reach)]; p = q as ReturnType<typeof pose>; }
         if (t >= stepT - 0.1) this.put('traveler', 'traveler', feet, camera, p, 0.4 + 0.6 * outCubic((t - portalT) / 0.5), tint);
-        const fw = new THREE.Vector3(); camera.getWorldDirection(fw); fw.y = 0; fw.normalize();
-        const right = V(-fw.z, 0, fw.x);
-        const on = u >= 1 && reach > 0.15;
-        this.pole.visible = on;
-        if (on) { // from his raised fist up to the underside of the lower board, resting against the post
-          const a = feet.clone().addScaledVector(right, 0.36 * v2.facing).add(V(0, 1.55 + 0.17 * reach, 0)).addScaledVector(fw, -0.06);
-          const b = V(ST.sign.x - 0.06, 2.66, ST.sign.z + 0.12);
-          const d = b.clone().sub(a);
-          this.pole.position.copy(a).addScaledVector(d, 0.5); this.pole.scale.set(1, d.length(), 1);
-          this.pole.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
-        }
       }
       return;
     }
@@ -327,7 +317,7 @@ export class Ww1Film implements FilmEngine {
       const real = t < 26.0;
       S.cars.forEach((car, slot) => { if (real) car.group.visible = slot === 1 && car.group.visible; else car.group.visible = t < 34.2 && car.group.visible; });
       // the portal that delivers the Traveler beside the signpost (mode out: a flash, sparks burst out)
-      const pp = V(8.35, 0.16, -4.85);
+      const pp = V(8.7, 0.16, -4.85);
       this.streetPortal.group.position.set(pp.x - 0.15, pp.y, pp.z - 0.35);
       this.streetPortal.group.rotation.y = Math.atan2(camera.position.x - pp.x, camera.position.z - pp.z);
       this.streetPortal.apply(t, portalOpen(T.now + 0.06, t, { mode: 'out', hold: 1.0, closeDur: 0.7 }));

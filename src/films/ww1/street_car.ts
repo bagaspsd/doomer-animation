@@ -343,6 +343,7 @@ export class Car {
       const gp = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.54), glassMat);
       gp.position.set(x, (wsBase + wsTop) / 2, wz - tilt * 0.27);
       gp.rotation.x = -tilt * 0.9;
+      gp.visible = false; // no pane: a transparent pane tints the billboard faces behind it (QA)
       this.sprung.add(gp);
     }
     for (const sx of [-1, 1]) {
