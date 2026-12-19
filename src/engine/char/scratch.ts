@@ -201,12 +201,13 @@ const fromDown = (a: number, len: number): V => [Math.sin(a) * len, Math.cos(a) 
 // Hand-drawn hands, ONE unified silhouette per hand: every finger/thumb/palm is a round-stamped capsule; all the ink rings are stamped first, then all the fills,
 // so the outline is a single outer contour (no overlapping seams). Interior finger divisions / knuckle arcs are thin strokes on top.
 // Local frame: wrist at (0,0), fingers along +y (the forearm direction), thumb toward -x (mirrored for side<0 so the thumb is always on the body-inner side in front view).
-export type Gest = 'relax' | 'rim' | 'grip' | 'point' | 'thumb' | 'open' | 'fist' | 'hip' | 'face';
+export type Gest = 'relax' | 'rim' | 'grip' | 'point' | 'thumb' | 'open' | 'fist' | 'hip' | 'face' | 'cup';
 /** gestures whose hands belong IN FRONT of the head (the director may also read this to set handsFront) */
 export const GEST_FRONT: readonly Gest[] = ['face'];
-export interface HandOpt { view?: 0 | 1 | 2; wr?: number; cuff?: boolean; npc?: boolean; pass?: 'ink' | 'fill' }
+/** gw = gesture weights (sum ~1): the hand silhouette / finger capsules are a weighted morph of those gestures (used by the Run cast so hand shapes never swap in one frame; absent = the plain gesture g) */
+export interface HandOpt { view?: 0 | 1 | 2; wr?: number; cuff?: boolean; npc?: boolean; pass?: 'ink' | 'fill'; gw?: Partial<Record<Gest, number>> }
 type Part = [V[], number[], ('free' | number)?]; // 3rd: 'free' = ink not clipped at the wrist line; a number t = overlay part (thumb in front of fingers) whose inner contour starts at t along its length
-interface HandShape { parts: Part[]; lines: string[]; sil?: V[][] }
+interface HandShape { parts: Part[]; lines: string[]; sil?: V[][]; fade?: { lines: string[]; a: number }[] }
 const fin = (x: number, y0: number, len: number, r: number, bend = 0, bx = 0): Part => [[[x, y0], [x + bx, (y0 + len) / 2], [x + bend, len]], [r, r, r * 0.92]];
 const ray = (x: number, y0: number, a: number, len: number, r: number, bend = 0): Part => {
   const d = (k: number, b = 0): V => [x + Math.sin(a + b) * len * k, y0 + Math.cos(a + b) * len * k];
@@ -279,6 +280,14 @@ function handShape(g: Gest, view: number, W: number, npc = false): HandShape {
     out.push([21, 20], [w + 2, 6], [w, 0], [w, -10]);
     const lines = ['M-10 30 Q0 26 12 32', ...(back ? ['M-14 40 L-14 34', 'M-4 42 L-4 36', 'M5 41 L5 35', 'M14 36 L14 31'] : [])];
     return { parts: [], lines, sil: [out] };
+  } else if (g === 'cup') {
+    // cupped flat hand (palm up, fingers together, tips curled toward -x = the "up" side when the hand points sideways) with the thumb lobe lifted: holds a small object on the palm
+    const w = W - 2.5;
+    const cu = (p: V): V => [p[0] - Math.pow(Math.max(0, p[1] - 38) / 10, 2) * 0.55, p[1] > 38 ? 38 + (p[1] - 38) * 0.9 : p[1]];
+    const base: V[] = [[-w, -10], [-w, 0], [-w - 3, 12], [-27, 24], [-29, 40], [-26, 54], [-22, 66], [-19, 80], [-13, 86], [-6, 88], [2, 87], [9, 83], [15, 76], [19, 64], [21.5, 50], [22.5, 36], [22, 22], [w + 2, 10], [w, -8], [w, -10]];
+    const sil = base.map((p, i) => (i < 3 || i > 16 ? p : cu(p)));
+    P.push([[[-18, 16], [-34, 18], [-44, 8], [-46, -6]], [8.5, 7.6, 6.8, 6], 'free']);
+    return { parts: P, lines: ['M-8 56 L-12 82', 'M2 56 L-1 86', 'M12 52 L11 80'], sil: [sil] };
   } else if (g === 'point') {
     // index finger out, other three curled into the palm, thumb across them
     const w = W - 2.5;
@@ -303,10 +312,43 @@ function handShape(g: Gest, view: number, W: number, npc = false): HandShape {
   return { parts: P, lines: L };
 }
 
+
+/** closed Catmull-Rom curve (same spline as smoothPath) sampled to n points at equal arc length, starting at pts[0] */
+function resampleClosed(pts: V[], n: number): V[] {
+  const m = pts.length, P = (i: number) => pts[((i % m) + m) % m], dense: V[] = [];
+  for (let i = 0; i < m; i++) {
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2), k = 1 / 6;
+    const b1: V = [p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k], b2: V = [p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k];
+    for (let j = 0; j < 24; j++) { const t = j / 24, u = 1 - t; dense.push([u * u * u * p1[0] + 3 * u * u * t * b1[0] + 3 * u * t * t * b2[0] + t * t * t * p2[0], u * u * u * p1[1] + 3 * u * u * t * b1[1] + 3 * u * t * t * b2[1] + t * t * t * p2[1]]); }
+  }
+  const cum = [0]; for (let i = 1; i <= dense.length; i++) { const a = dense[i - 1], b = dense[i % dense.length]; cum.push(cum[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+  const tot = cum[cum.length - 1], out: V[] = []; let j = 0;
+  for (let i = 0; i < n; i++) { const d = (i / n) * tot; while (cum[j + 1] < d) j++; const a = dense[j], b = dense[(j + 1) % dense.length], t = (d - cum[j]) / (cum[j + 1] - cum[j] || 1); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+  return out;
+}
+/** weighted morph of several gesture shapes: silhouettes are resampled to the same arc-length parametrisation (all start at the outer wrist) and blended; finger capsules scale with their weight, interior lines fade */
+function morphHand(gw: Partial<Record<Gest, number>> | undefined, g: Gest, view: number, W: number, npc: boolean): HandShape {
+  if (!gw) return handShape(g, view, W, npc);
+  const ent = (Object.keys(gw) as Gest[]).map((k) => [k, gw[k] ?? 0] as [Gest, number]).filter(([, w]) => w > 0.0004);
+  const tot = ent.reduce((a, [, w]) => a + w, 0) || 1;
+  const top = ent.reduce((a, b) => (b[1] > a[1] ? b : a), ent[0] ?? [g, 1]);
+  if (ent.length <= 1 || top[1] / tot > 0.9995) return handShape(top[0], view, W, npc);
+  const shapes = ent.map(([k, w]) => ({ sh: handShape(k, view, W, npc), w: w / tot }));
+  const N = 220, outs = shapes.map((x) => ({ r: resampleClosed(x.sh.sil![0], N), w: x.w }));
+  const sil: V[] = [];
+  for (let i = 0; i < N; i++) { let X = 0, Y = 0; for (const o of outs) { X += o.r[i][0] * o.w; Y += o.r[i][1] * o.w; } sil.push([X, Y]); }
+  const parts: Part[] = [], fade: { lines: string[]; a: number }[] = [];
+  for (const x of shapes) {
+    for (const q of x.sh.parts) { if (x.w > 0.03) parts.push([q[0], q[1].map((r) => r * Math.min(1, x.w * 1.15)), q[2]] as Part); }
+    fade.push({ lines: x.sh.lines, a: x.w * x.w });
+  }
+  return { parts, lines: [], sil: [sil], fade };
+}
+
 export function hand(c: CanvasRenderingContext2D, at: V, ang: number, side: number, g: Gest, skin: string, big = 1, opt: HandOpt = {}) {
   c.save(); c.translate(at[0], at[1]); c.rotate(-ang); c.scale(side < 0 ? -1 : 1, 1); c.scale(big, big);
   const W = clamp((opt.wr ?? 21 * big) / big, 15, 28), pad = PAD / big, view = opt.view ?? 0;
-  const sh = handShape(g, view, W, !!opt.npc);
+  const sh = morphHand(opt.gw, g, view, W, !!opt.npc);
   const stamp = (part: Part, extra: number, col: string, from = 0) => {
     const [pts, rad] = part; let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     const sp = samples(pts, Math.max(12, Math.ceil(len / 1.6))), n = sp.length - 1; c.fillStyle = col;
@@ -329,6 +371,7 @@ export function hand(c: CanvasRenderingContext2D, at: V, ang: number, side: numb
     over.forEach((q) => { stamp(q, 3, INK, q[2] as number); stamp(q, 0, skin); });
     c.strokeStyle = INK; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 3 / big;
     for (const l of sh.lines) c.stroke(new Path2D(l));
+    for (const f of sh.fade ?? []) { c.globalAlpha = f.a; for (const l of f.lines) c.stroke(new Path2D(l)); c.globalAlpha = 1; }
     if (opt.cuff) { c.lineWidth = pad * 1.0; c.lineCap = 'butt'; c.beginPath(); c.moveTo(-W - pad, 0); c.lineTo(W + pad, 0); c.stroke(); }
   }
   c.restore();
@@ -2136,7 +2179,7 @@ export function drawScratch(c: CanvasRenderingContext2D, kind: Kind, outfitId: s
     const extHand = (wr: V, ang: number, sd: -1 | 1, gst: string) => { const hk = extOf(O)?.hand; if (!hk) return; c.save(); c.translate(wr[0], wr[1]); c.rotate(-ang); hk(c, { side: sd, view: body.view, gest: gst, O, pose: EXT_STATE.pose, kind, ang }); c.restore(); };
     const raised = O.detail === 'captain' && A.wr[1] < A.sh[1] + 40, armRad = raised ? ((t: number) => rOf([10, 20.5, P.armR[1] + 0.5, P.armR[2] - 1])(t) + 1.8) : armRad0;
     const jersey = O.detail === 'jersey' || O.detail === 'peacoat';
-    const ang = Math.atan2(A.wr[0] - A.el[0], A.wr[1] - A.el[1]), gs = side < 0 ? body.gestL : body.gestR, ho = { view: body.view, wr: P.armR[2] - 1, cuff: sleeve !== skin, npc: kind === 'npc' };
+    const ang = Math.atan2(A.wr[0] - A.el[0], A.wr[1] - A.el[1]), gs = side < 0 ? body.gestL : body.gestR, ho = { view: body.view, wr: P.armR[2] - 1, cuff: sleeve !== skin, npc: kind === 'npc', gw: (EXT_STATE.pose as any)?.run?.gw?.[side < 0 ? 'L' : 'R'] };
     if (bareArm && !jersey) { // bare arm + hand = one welded outline: all ink first, then all fills
       const lo = { inkClip: welded ? { out: T.path, n: kind === 'npc' ? NPC34.weld : O.torso ? 9 : 54 } : undefined };
       limb(c, sp, armRad, sleeve, { ...lo, layers: 'ink' }); hand(c, A.wr, ang, side, gs, O.glove ?? skin, 1, { ...ho, pass: 'ink' });

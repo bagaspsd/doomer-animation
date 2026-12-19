@@ -1,0 +1,217 @@
+[
+{
+"name": "t_stand",
+"id": "traveler",
+"move": "stand",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "t_hold",
+"id": "traveler",
+"move": "hold",
+"o": {
+"face": "smug",
+"t": 1.3
+}
+},
+{
+"name": "t_tap",
+"id": "traveler",
+"move": "tap",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "t_point",
+"id": "traveler",
+"move": "point",
+"o": {
+"aim": 0,
+"t": 1.3
+}
+},
+{
+"name": "t_peek",
+"id": "traveler",
+"move": "peek",
+"o": {
+"k": 1,
+"swap": 0,
+"t": 1.3
+}
+},
+{
+"name": "t_wave",
+"id": "traveler",
+"move": "wave",
+"o": {
+"face": "smug",
+"t": 1.3
+}
+},
+{
+"name": "d_stand",
+"id": "dutch",
+"move": "stand",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "d_slide",
+"id": "dutch",
+"move": "slide",
+"o": {
+"dir": 1,
+"t": 1.3
+}
+},
+{
+"name": "d_stamp",
+"id": "dutch",
+"move": "stamp",
+"o": {
+"k": 1,
+"t": 1.3
+}
+},
+{
+"name": "d_triumph",
+"id": "dutch",
+"move": "triumph",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "d_shock",
+"id": "dutch",
+"move": "shock",
+"o": {
+"tau": 0.8,
+"t": 1.3
+}
+},
+{
+"name": "d_indignant",
+"id": "dutch",
+"move": "indignant",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "d_smug",
+"id": "dutch",
+"move": "smug",
+"o": {
+"smug": 1,
+"t": 1.3
+}
+},
+{
+"name": "b_stand",
+"id": "british",
+"move": "stand",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "b_slide",
+"id": "british",
+"move": "slide",
+"o": {
+"dir": 1,
+"t": 1.3
+}
+},
+{
+"name": "b_stamp",
+"id": "british",
+"move": "stamp",
+"o": {
+"k": 1,
+"t": 1.3
+}
+},
+{
+"name": "b_triumph",
+"id": "british",
+"move": "triumph",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "b_shock",
+"id": "british",
+"move": "shock",
+"o": {
+"tau": 0.8,
+"t": 1.3
+}
+},
+{
+"name": "b_indignant",
+"id": "british",
+"move": "indignant",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "b_smug",
+"id": "british",
+"move": "smug",
+"o": {
+"smug": 1,
+"t": 1.3
+}
+},
+{
+"name": "g_stand",
+"id": "bored",
+"move": "stand",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "g_squint",
+"id": "bored",
+"move": "squint",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "g_crossed",
+"id": "bored",
+"move": "crossed",
+"o": {
+"t": 1.3
+}
+},
+{
+"name": "g_shift",
+"id": "bored",
+"move": "shift",
+"o": {
+"k": 1,
+"t": 1.3
+}
+},
+{
+"name": "g_sigh",
+"id": "bored",
+"move": "sigh",
+"o": {
+"k": 0.5,
+"t": 1.3
+}
+}
+]
