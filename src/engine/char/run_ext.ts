@@ -32,7 +32,7 @@ const runOf = () => (EXT_STATE.pose?.run ?? {}) as { smug?: number; jaw?: number
 // ------------------------------------------------------------------------------------------------ shared face furniture: smug grin / shock jaw (own mouth)
 /** the engine's Gray NPC nose foot sits ~7.5 head units too high and its mouth ~5.4 too high against gray_npc_sheet.png (measured in eye-spacing units: sheet nose foot 0.77 e / mouth 1.02 e below the eyes, engine 0.69 / 0.955): the Run NPCs repaint both (skin patch + redraw) from the face hook, the shared engine head is untouched */
 const MOUTH_DY = 5.4, NOSE_DY = 7.5;
-function fixNoseMouth(c: CanvasRenderingContext2D, v: number) {
+export function fixNoseMouth(c: CanvasRenderingContext2D, v: number) {
   const q = v ? 27 : 0, nose: V[] = v ? [[49 + q - 27 + 27, -123], [62 + q, -67], [17 + q, -69]] : [[14, -125], [28, -70], [-24, -69]];
   const nn: V[] = [nose[0], [nose[1][0] + (nose[1][0] - nose[0][0]) * (NOSE_DY / (nose[1][1] - nose[0][1])), nose[1][1] + NOSE_DY], [nose[2][0], nose[2][1] + NOSE_DY]];
   c.save(); c.lineJoin = 'miter'; c.lineCap = 'butt'; c.miterLimit = 6;
@@ -84,7 +84,7 @@ function mouthShape(c: CanvasRenderingContext2D, v: number) {
 }
 
 /** hand hook base: report the palm anchor (1024 frame, y down) and the hand angle for 3D props */
-function reportHand(c: CanvasRenderingContext2D, side: -1 | 1, ang: number) {
+export function reportHand(c: CanvasRenderingContext2D, side: -1 | 1, ang: number) {
   const q = extCanvasPt(c, 0, 30); // extCanvasPt adds the feet-centre offset (512, 1000): report plain canvas px (1024 frame, y down, figure centre x = 512, feet y = 1000)
   EXT_STATE.out[side < 0 ? 'handL' : 'handR'] = [q[0] - 512, q[1] - 1000];
   EXT_STATE.out[side < 0 ? 'angL' : 'angR'] = [ang, 0];

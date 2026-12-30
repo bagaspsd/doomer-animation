@@ -13,3 +13,9 @@ teardown/v1/
 node_modules
 public/ww1/voice.mp3
 public/run/
+public/gate/
+countryballs/assets/audio/
+countryballs/assets/voices/
+countryballs/assets/voice/
+countryballs/assets/sfx/
+countryballs/out/

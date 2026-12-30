@@ -11,7 +11,11 @@ import { ww1Street } from './ww1/street_film';
 import { ww1Episode } from './ww1/film_ww1';
 import { runHall } from './run/hall_demo';
 import { runCast } from './run/castdemo';
+import { gateCast } from './gate/castdemo';
 import { runIsland, runFarm } from './run/run_demo';
 import { runEpisode } from './run/film_run';
+import { gateSet } from './gate/gate_demo';
+import { gateForest, gateCity } from './gate/gate_world_demo';
+import { gateSea } from './gate/seamap_demo';
 
-export const FILMS: FilmDef[] = [runEpisode, runIsland, runFarm, ww1Episode, ww1Street, titanicR8, titanicR10, titanicR11, motionTest, titanic, coup, mill, starterDay, starterNight, ww1Room, ww1Zap, ww1Cast, ww1Map, runCast, runHall];
+export const FILMS: FilmDef[] = [gateSet, gateForest, gateCity, gateSea, runEpisode, runIsland, runFarm, ww1Episode, ww1Street, titanicR8, titanicR10, titanicR11, motionTest, titanic, coup, mill, starterDay, starterNight, ww1Room, ww1Zap, ww1Cast, ww1Map, runCast, runHall, gateCast];

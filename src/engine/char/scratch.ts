@@ -77,6 +77,8 @@ export interface ExtRig {
   hand?: (c: CanvasRenderingContext2D, x: { side: -1 | 1; view: number; gest: string; O: Outfit; pose: any; kind: Kind; ang: number }) => void;
   /** neckwear drawn after the head in the upper-body frame (collars, hood rings), like captainCollar */
   neckwear?: (c: CanvasRenderingContext2D, x: { P: Prof; O: Outfit; tw: number; shift: number; view: number; st: HeadSt; pose: any }) => void;
+  /** drawn over a clothed arm (upper-body frame) right before its hand: puffy / wide sleeves. sh/el/wr = shoulder, elbow, wrist joints */
+  arm?: (c: CanvasRenderingContext2D, x: { side: -1 | 1; view: number; sh: V; el: V; wr: V; O: Outfit; pose: any; kind: Kind }) => void;
 }
 export const EXT_RIGS: Record<string, ExtRig> = {};
 /** the pose being drawn (hooks read pose.ww1 ...) and values the hooks report back (canvas px of anchors, 1024 frame, y down) */
@@ -2200,6 +2202,7 @@ export function drawScratch(c: CanvasRenderingContext2D, kind: Kind, outfitId: s
     if (kind === 'npc' && A.wr[1] > A.sh[1] + 60) { penEdge(c, sp, armRad, shift, true, 0.34, 0.96, 1.5, 6.5, side); penEdge(c, sp, armRad, shift, false, 0.22, 0.97, 0.4, 3.6, side + 2); }
     if (O.grime) grime(c, f, 3 + side, -300, 300);
     if (O.detail === 'captain') sleeveStripes(c, sp, armRad, f, (O.bands ?? []).length || 3); else if (!jersey) bandsOn(c, f, sp, armBands(A, side));
+    { const ak = extOf(O)?.arm; if (ak) ak(c, { side, view: body.view, sh: A.sh, el: A.el, wr: A.wr, O, pose: EXT_STATE.pose, kind }); }
     hand(c, A.wr, ang, side, gs, O.glove ?? skin, 1, ho); extHand(A.wr, ang, side, gs);
   };
   const upper = (stage: 'far' | 'torso' | 'arms' | 'head') => {

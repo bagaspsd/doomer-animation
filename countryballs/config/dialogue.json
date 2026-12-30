@@ -1,0 +1,151 @@
+{
+ "note": "Start times (s) are targets on the 62.0 s timeline; the engine snaps scene cuts to beats.json, audio must fit the slots (max_dur). speakers get unique English TTS voices.",
+ "speakers": {
+  "HOOK": "comment reader",
+  "ID": "Indonesia (cheerful, young)",
+  "NL": "Netherlands (posh, smug)",
+  "PT": "Portugal (dramatic, deep)",
+  "JP": "Japan (calm, crisp)",
+  "NAR": "narrator (deep epic announcer)",
+  "MY": "Malaysia (friendly, hopeful)",
+  "SG": "Singapore (dry, tiny)"
+ },
+ "lines": [
+  {
+   "id": "h1",
+   "spk": "HOOK",
+   "t": 0.5,
+   "max_dur": 2.0,
+   "text": "Do Indonesia next!"
+  },
+  {
+   "id": "h2",
+   "spk": "ID",
+   "t": 3.0,
+   "max_dur": 2.6,
+   "text": "Ooh, all my favorite things!"
+  },
+  {
+   "id": "r1",
+   "spk": "NL",
+   "t": 6.3,
+   "max_dur": 2.4,
+   "text": "I want my spice islands back!"
+  },
+  {
+   "id": "r2",
+   "spk": "ID",
+   "t": 8.8,
+   "max_dur": 1.8,
+   "text": "Excuse me? I live here."
+  },
+  {
+   "id": "r3",
+   "spk": "PT",
+   "t": 10.6,
+   "max_dur": 2.4,
+   "text": "Your spices? I found them first!"
+  },
+  {
+   "id": "r4",
+   "spk": "NL",
+   "t": 13.0,
+   "max_dur": 2.6,
+   "text": "Found them? I owned them for three hundred years!"
+  },
+  {
+   "id": "r5",
+   "spk": "JP",
+   "t": 15.8,
+   "max_dur": 1.9,
+   "text": "And I took them last!"
+  },
+  {
+   "id": "r6",
+   "spk": "PT",
+   "t": 17.6,
+   "max_dur": 1.2,
+   "text": "Mine!"
+  },
+  {
+   "id": "r7",
+   "spk": "NL",
+   "t": 18.7,
+   "max_dur": 1.0,
+   "text": "Mine!"
+  },
+  {
+   "id": "r8",
+   "spk": "JP",
+   "t": 19.6,
+   "max_dur": 0.9,
+   "text": "Mine!"
+  },
+  {
+   "id": "p1",
+   "spk": "NAR",
+   "t": 21.2,
+   "max_dur": 3.6,
+   "text": "Get up, Indonesia. You are the Archipelago Giant."
+  },
+  {
+   "id": "p2",
+   "spk": "ID",
+   "t": 26.06,
+   "max_dur": 1.2,
+   "text": "MERDEKA!",
+   "style": "battle_cry"
+  },
+  {
+   "id": "a1",
+   "spk": "NL",
+   "t": 49.6,
+   "max_dur": 2.0,
+   "text": "We are so sorry, Indonesia."
+  },
+  {
+   "id": "a2",
+   "spk": "PT",
+   "t": 51.5,
+   "max_dur": 1.6,
+   "text": "Never again. Promise."
+  },
+  {
+   "id": "a3",
+   "spk": "JP",
+   "t": 52.9,
+   "max_dur": 1.2,
+   "text": "Please. Mercy."
+  },
+  {
+   "id": "m1",
+   "spk": "MY",
+   "t": 54.0,
+   "max_dur": 2.0,
+   "text": "Can I claim Rendang?"
+  },
+  {
+   "id": "m2",
+   "spk": "ID",
+   "t": 56.07,
+   "max_dur": 0.8,
+   "text": "NO.",
+   "style": "shout"
+  },
+  {
+   "id": "s1",
+   "spk": "SG",
+   "t": 56.99,
+   "max_dur": 2.0,
+   "text": "Can I at least have the chili sauce?"
+  },
+  {
+   "id": "s2",
+   "spk": "ID",
+   "t": 58.84,
+   "max_dur": 0.8,
+   "text": "NO!",
+   "style": "shout"
+  }
+ ]
+}

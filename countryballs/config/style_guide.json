@@ -1,0 +1,29 @@
+{
+  "resolution": [1080, 1920],
+  "fps": 60,
+  "outline_px": 7,
+  "outline_color": "#111111",
+  "shadow_color": "rgba(0,0,0,0.34)",
+  "cel_shade_color": "rgba(0,0,0,0.16)",
+  "physics": {
+    "hit_stop_frames": 3,
+    "squash_on_impact": [1.28, 0.74],
+    "stretch_on_launch": [0.78, 1.24],
+    "camera_shake_drop_px": 18,
+    "smear_arc_opacity": 0.72
+  },
+  "subtitles": {
+    "font_family": "Archivo Black, Impact, Arial Black, sans-serif",
+    "font_size_px": 74,
+    "fill": "#FFFFFF",
+    "stroke": "#000000",
+    "stroke_width_px": 12,
+    "position_y_ratio": 0.16
+  },
+  "outro_split_screen": {
+    "style": "monochrome_bw",
+    "left_text": "SUBSCRIBE",
+    "right_text": "LIKE",
+    "divider_px": 8
+  }
+}

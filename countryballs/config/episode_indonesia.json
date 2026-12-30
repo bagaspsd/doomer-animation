@@ -1,0 +1,64 @@
+{
+  "episode_id": "indonesia_skit_01",
+  "mode": "skit_action",
+  "language": "en",
+  "comment_hook": {
+    "username": "@historyfan99",
+    "text": "do Indonesia next!"
+  },
+  "hero": {
+    "country": "ID",
+    "name": "Indonesia",
+    "flag_colors": ["#CE1126", "#FFFFFF"],
+    "props": ["indomie_bowl", "rendang_plate", "spice_sack"],
+    "powerup": {
+      "voice_line": "Get up, Indonesia. You are the Archipelago Giant.",
+      "battle_cry": "MERDEKA!",
+      "headgear": "golden_garuda_crown_or_blangkon",
+      "weapon": "bambu_runcing_and_keris",
+      "bg_style": "crimson_radial_speedlines"
+    }
+  },
+  "rivals": [
+    {
+      "country": "NL",
+      "name": "Netherlands",
+      "hat": "dutch_buckled_hat",
+      "weapon": "cutlass",
+      "line": "I want my spice islands back!"
+    },
+    {
+      "country": "PT",
+      "name": "Portugal",
+      "hat": "morion_helmet",
+      "weapon": "rapier",
+      "line": "Your spices? I found them first!"
+    },
+    {
+      "country": "JP",
+      "name": "Japan",
+      "hat": "imperial_cap",
+      "weapon": "katana",
+      "line": "And I took them last!"
+    }
+  ],
+  "punchline": {
+    "guest_country": "MY",
+    "guest_name": "Malaysia",
+    "guest_line": "Can I claim Rendang?",
+    "hero_reply": "NO."
+  },
+  "audio": {
+    "youtube_url": "https://www.youtube.com/watch?v=mtjOMC19gTw",
+    "track_credit": "Track: MXZI, Deno - FAVELA [NCS Release] | Free Download / Stream: https://ncs.io/favela/yt",
+    "full_music_path": "assets/audio/music_full.mp3",
+    "music_path": "assets/audio/music.mp3",
+    "beats_json": "config/beats.json",
+    "allow_generated_bgm": false,
+    "allow_sfx": true
+  },
+  "qa": {
+    "png_first_gate": true,
+    "zero_excuse_100_match_loop": true
+  }
+}

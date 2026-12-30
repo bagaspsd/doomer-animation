@@ -1,0 +1,19 @@
+We are pivoting from 3D Wojak scenes to crisp 2D Countryballs animations modeled directly after Vioball. Read CLAUDE.md, SKILL.md, config/style_guide.json, and config/episode_indonesia.json before writing any code.
+
+Critical runtime rule for monetization: The final video MUST be between 61 and 65 seconds long (minimum 1 full minute, never under 60 seconds).
+
+Step 1 music setup: Do not synthesize or generate any background music. Run scripts/fetch_and_cut_music.py to download MXZI and Deno FAVELA from this official NCS link:
+https://www.youtube.com/watch?v=mtjOMC19gTw
+
+The script will automatically find the hardest beat drop, slice a crisp 62 second build up plus drop climax into assets/audio/music.mp3 with a clean half second fade out, and write config/beats.json with the exact BPM, beat timestamps, impact peaks, and drop timestamp. Report the exact timestamps cut from the full song.
+
+Step 2 build engine: Create our reusable 2D Countryballs beat synced engine using HTML5 Canvas 2D rendered headless via Playwright and encoded with FFmpeg at 1080x1920 and 60fps. Lock every idle bounce, cut, clash, power up flash, camera shake, and outro split screen strictly to config/beats.json. You may layer light impact SFX such as sword clang, whoosh, and pop on top of my track.
+
+First episode to build is config/episode_indonesia.json using the extended 62 second Skit Action format so pacing stays snappy with zero filler:
+1. Opening comment screenshot hook showing do Indonesia next while Indonesia plays happily with three iconic props (0 to 6s).
+2. Three rivals enter one by one with distinct hats, weapons, unique English TTS voices, and funny back and forth arguing over who owned Indonesia first (6 to 20s).
+3. Dramatic darkening power up moment right before the beat drop in beats.json where Indonesia unlocks its glowing archipelago territory, traditional headgear, keris and bambu runcing weapon, radial speedlines background, and battle cry (20 to 26s).
+4. High energy beat drop fight montage snapped precisely to beats.json impact peaks with extreme squash and stretch, smear arcs, map crack lines, three frame hit stop freezes, camera shake, flying hats, and a second escalating wave so the fight feels earned (26 to 49s).
+5. Aftermath with bandaged rivals apologizing, a short funny punchline with Malaysia asking to claim Rendang and Indonesia answering NO, a quick Singapore or second rival cameo gag, and a monochrome black and white split screen SUBSCRIBE and LIKE outro locked to the final beat around 62s (49 to 62s).
+
+Strict QA gate: Do not accept any agent excuse or reason for not 100 percent matching the Vioball reference style, thick black ink outlines, flag wrapping, expressive mouthless eyes, and beat sync energy. If anything falls short even slightly, reject it and loop until it matches 100 percent. Do not render the MP4 video yet. Generate the PNG keyframes for every beat first and show them to me for approval before rendering.
