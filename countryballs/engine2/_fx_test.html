@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#222}</style></head><body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script src="core.js"></script><script src="motion.js"></script><script src="fx.js"></script><script src="ui.js"></script>
+<script>
+/* FX/UI verification harness (stubs for map/ball). Square 1080x1080 = the reference geometry (576 px clip x 1.875). */
+CB2.cfg.H = 1080; CB2.cfg.W = 1080;
+const K = 1080 / 576, OCEAN = '#4B597E';
+const c = document.getElementById('c'), ctx = CB2.core.setup(c);
+const cam1 = { cx: 540, cy: 540, z: 1, shakeX: 0, shakeY: 0 };      // identity camera: world == screen
+const R = (v) => v * K;
+function bg(col = OCEAN) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = col; ctx.fillRect(0, 0, 1080, 1080); }
+function ball(x, y, d, o = {}) {        // stub ball: flag-ish circle + ink + shadow (x,y = centre, ref px)
+  const X = R(x), Y = R(y), D = R(d), ink = 0.0382 * D;
+  ctx.save(); ctx.fillStyle = 'rgba(15,15,30,0.33)'; ctx.beginPath(); ctx.ellipse(X, Y + D / 2 + 0.02 * D, 0.475 * D, 0.0925 * D, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(X, Y, D / 2 - ink / 2, 0, 7); ctx.fillStyle = o.fill || '#E5E5E5'; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.fillStyle = o.stripe || '#C8102E'; for (let i = 0; i < 7; i += 2) ctx.fillRect(X - D / 2, Y - D / 2 + (i + 0.5) * D / 7, D, D / 7); ctx.restore();
+  ctx.lineWidth = ink; ctx.strokeStyle = '#0A0709'; ctx.stroke(); ctx.restore();
+}
+const T0 = 10; const tf = (f) => T0 + f / 30 + 0.001;
+const CASES = {
+  ring_sparks: { ref: 'mal397', box: [150, 230, 450, 480], draw() { bg(); ball(273, 377, 130); for (const f of [1]) { const t = tf(f); CB2.fx.ring(ctx, cam1, { x: R(273), y: R(377), d: R(130), t, t0: T0 }); CB2.fx.sparks(ctx, cam1, { x: R(273), y: R(377), d: R(130), t, t0: T0, seed: 5, n: 5 }); } } },
+  slash_804: { ref: 'mal804', box: [100, 80, 400, 280], draw() { bg(); CB2.fx.slash(ctx, cam1, { x: R(300), y: R(246), r: R(146), a0: -105 * Math.PI / 180, a1: -38 * Math.PI / 180, d: R(150), t: tf(1), t0: T0 }); CB2.fx.diamonds(ctx, cam1, { x: R(380), y: R(200), d: R(150), t: tf(1), t0: T0, seed: 4 }); } },
+  dust_700: { ref: 'ita700', box: [150, 300, 450, 500], draw() { bg(); ball(305, 317, 140); CB2.fx.dust(ctx, cam1, { x: R(305), y: R(387), d: R(140), t: tf(2), t0: T0 }); } },
+  crack_700: { ref: 'ita700', box: [150, 300, 450, 500], draw() { bg(); CB2.fx.crack(ctx, cam1, { x: R(305), y: R(387), d: R(140), t: tf(4), t0: T0, seed: 3 }); ball(305, 317, 140); } },
+  crack_715: { ref: 'mal715', box: [150, 300, 450, 500], draw() { bg(); CB2.fx.crack(ctx, cam1, { x: R(300), y: R(380), d: R(123), t: tf(6), t0: T0, seed: 8 }); ball(300, 330, 123); } },
+  title_mal: { ref: 'mal590', box: [0, 0, 576, 576], draw() { CB2.ui.titleCard(ctx, { t: tf(5), t0: T0, palette: 'mal', text: 'MALAYSIA', seed: 11, textY: 0.075 * 1.0 * 1, heroY: 0.60, hero: (cx, h) => { ctx.save(); ctx.fillStyle = '#E5E5E5'; ctx.strokeStyle = '#0A0709'; ctx.lineWidth = 0.0382 * h.d; ctx.beginPath(); ctx.arc(h.x, h.y, h.d / 2, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } }); } },
+  title_ita: { ref: 'ita640', box: [0, 0, 576, 576], draw() { CB2.ui.titleCard(ctx, { t: tf(15), t0: T0, palette: 'ita', text: "L'ITALIA!", seed: 5, textY: 0.075, heroY: 0.60, hero: (cx, h) => { ctx.save(); ctx.fillStyle = '#E5E5E5'; ctx.strokeStyle = '#0A0709'; ctx.lineWidth = 0.0382 * h.d; ctx.beginPath(); ctx.arc(h.x, h.y, h.d / 2, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } }); } },
+  comment_60: { ref: 'mal60', box: [120, 0, 460, 110], draw() { bg(); CB2.ui.commentCard(ctx, { t: tf(60), t0: T0, y: R(11) }); } },
+  comment_slide: { ref: 'mal10', box: [120, 0, 460, 110], draw() { bg(); CB2.ui.commentCard(ctx, { t: tf(3), t0: T0, y: R(11) }); } },
+  sub_60: { ref: 'mal60', box: [100, 150, 360, 230], draw() { bg(); CB2.ui.subtitle(ctx, { text: 'ONE FOR ME...', t: tf(5), t0: T0, y: R(170), x: R(219) }); } },
+  sub_ita300: { ref: 'ita300', box: [60, 80, 360, 160], draw() { bg(); CB2.ui.subtitle(ctx, { text: 'FOR TWO HUNDRED', t: tf(5), t0: T0, y: R(98), x: R(196) }); } },
+  outro_1170: { ref: 'ita1170', box: [0, 0, 576, 576], needImg: 'ita1130', draw(img) { bg(); CB2.ui.outro(ctx, { t: tf(38), t0: T0, scene: (g) => g.drawImage(img, 0, 0, 1080, 1080), y: R(495) / 1080 }); } },
+  dark_442: { ref: 'mal442', box: [0, 0, 576, 576], needImg: 'mal430', draw(img) { ctx.drawImage(img, 0, 0, 1080, 1080); CB2.ui.darkOverlay(ctx, CB2.ui.darkAmount(tf(20), T0)); } },
+};
+window.CASES = CASES;
+window.imgs = {};
+window.loadImg = (name, url) => new Promise((res) => { const i = new Image(); i.onload = () => { imgs[name] = i; res(); }; i.src = url; });
+window.renderCase = async (name) => {
+  await CB2.ui.loadFonts('../assets/fonts/'); await document.fonts.ready;
+  const cs = CASES[name]; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1080, 1080);
+  cs.draw(imgs[cs.needImg]); const [x, y, x2, y2] = cs.box; const out = document.createElement('canvas'); out.width = (x2 - x) * K; out.height = (y2 - y) * K;
+  out.getContext('2d').drawImage(c, x * K, y * K, out.width, out.height, 0, 0, out.width, out.height); return out.toDataURL('image/png');
+};
+</script></body></html>

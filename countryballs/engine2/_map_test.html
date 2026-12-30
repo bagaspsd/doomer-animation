@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="mapdata2.js"></script><script src="map.js"></script>
+<script>
+window.renderMap = (cam, opts, W, H) => { const c = document.getElementById('c'); c.width = W || 1080; c.height = H || 1920; const ctx = c.getContext('2d'); CB2.map.draw(ctx, cam, opts || {}); return true; };
+window.ready = true;
+</script>

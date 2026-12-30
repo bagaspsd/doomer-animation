@@ -10,6 +10,14 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/antonio": "^6.0.0",
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/bebas-neue": "^6.0.0",
+    "@fontsource/fjalla-one": "^6.0.1",
+    "@fontsource/league-gothic": "^6.0.1",
+    "@fontsource/oswald": "^6.0.1",
+    "@fontsource/permanent-marker": "^6.0.0",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   }

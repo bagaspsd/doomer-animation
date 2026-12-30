@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#222">
+<canvas id="c"></canvas>
+<script>window.CB2 = window.CB2 || {};
+// minimal local camera stub (contract: screen = (world - c)*z + (540,960))
+CB2.cam = CB2.cam || {cx:540, cy:960, z:1, shakeX:0, shakeY:0};</script>
+<script src="ball_flags.js"></script><script src="ball_parts.js"></script><script src="ball.js"></script>
+<script>
+// job = {w,h,S,crop:[x0,y0], bg:[{poly:[[x,y]..],fill}], ocean, items:[{t:'ball',b:{...}}|{t:'prop',p:{}}|{t:'fn',...}], z}
+window.renderJob = function(job){
+  const c=document.getElementById('c'); const S=job.S||1; c.width=Math.round(job.w*S); c.height=Math.round(job.h*S);
+  const ctx=c.getContext('2d');
+  ctx.fillStyle=job.ocean||'#4B597E'; ctx.fillRect(0,0,c.width,c.height);
+  ctx.save(); ctx.scale(S,S); ctx.translate(-(job.crop?job.crop[0]:0), -(job.crop?job.crop[1]:0));
+  const cam={cx:540,cy:960,z:job.z||1,shakeX:0,shakeY:0}; // world == reference px at z=1
+  for(const g of (job.bg||[])){ ctx.beginPath(); g.poly.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fillStyle=g.fill; ctx.fill(); ctx.lineWidth=1.1; ctx.strokeStyle='#2F2033'; ctx.stroke(); }
+  for(const it of job.items){ if(it.t==='ball') CB2.ball.draw(ctx,cam,it.b); else if(it.t==='prop') CB2.ball.drawProp(ctx,cam,it.p);
+    else if(it.t==='text'){ ctx.fillStyle='#fff'; ctx.font=it.font||'12px sans-serif'; ctx.fillText(it.s,it.x,it.y); } }
+  ctx.restore();
+  return c.toDataURL('image/png');
+};
+</script>

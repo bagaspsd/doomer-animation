@@ -1,0 +1,500 @@
+{
+ "mal228_my": {
+  "ref": "mal/0228.png",
+  "crop": [
+   190,
+   290,
+   190,
+   160
+  ],
+  "S": 3,
+  "bg": [
+   {
+    "poly": [
+     [
+      240,
+      420
+     ],
+     [
+      300,
+      440
+     ],
+     [
+      340,
+      510
+     ],
+     [
+      310,
+      505
+     ],
+     [
+      255,
+      460
+     ]
+    ],
+    "fill": "#F2B22D"
+   }
+  ],
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 276,
+     "y": 425,
+     "d": 120.5,
+     "flag": "MY",
+     "eyes": {
+      "kind": "neutral",
+      "look": -1,
+      "y": 0.0
+     },
+     "sx": 1.06,
+     "sy": 0.94
+    }
+   }
+  ]
+ },
+ "mal228_nl": {
+  "ref": "mal/0228.png",
+  "crop": [
+   10,
+   240,
+   190,
+   160
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 89,
+     "y": 370,
+     "d": 118,
+     "flag": "NL",
+     "eyes": {
+      "kind": "angry",
+      "look": 0.55,
+      "brow": 1,
+      "tilt": 10,
+      "y": 0.05
+     },
+     "weapon": {
+      "kind": "cutlass",
+      "angle": -1.15,
+      "side": 1
+     },
+     "sx": 1.06,
+     "sy": 0.94
+    }
+   }
+  ]
+ },
+ "mal250_uk": {
+  "ref": "mal/0250.png",
+  "crop": [
+   200,
+   60,
+   200,
+   200
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 284,
+     "y": 240,
+     "d": 123,
+     "sx": 1.02,
+     "sy": 0.98,
+     "flag": "UK",
+     "hat": "tophat",
+     "eyes": {
+      "kind": "angry",
+      "look": -1,
+      "brow": 1,
+      "y": 0.1,
+      "tilt": 9
+     },
+     "weapon": {
+      "kind": "sabre",
+      "angle": -1.23,
+      "side": 1
+     }
+    }
+   }
+  ]
+ },
+ "mal250_nl": {
+  "ref": "mal/0250.png",
+  "crop": [
+   0,
+   190,
+   200,
+   200
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 88,
+     "y": 371,
+     "d": 120,
+     "sx": 1.05,
+     "sy": 0.95,
+     "flag": "NL",
+     "eyes": {
+      "kind": "angry",
+      "look": 0.55,
+      "brow": 1,
+      "tilt": 10,
+      "y": 0.05
+     },
+     "weapon": {
+      "kind": "cutlass",
+      "angle": -1.15,
+      "side": 1
+     }
+    }
+   }
+  ]
+ },
+ "mal372_my": {
+  "ref": "mal/0372.png",
+  "crop": [
+   170,
+   200,
+   200,
+   190
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 272,
+     "y": 365,
+     "d": 142,
+     "flag": "MY",
+     "eyes": {
+      "kind": "angry",
+      "look": 0.0,
+      "brow": 1,
+      "tilt": 16,
+      "y": 0.06
+     }
+    }
+   }
+  ]
+ },
+ "mal426_pt": {
+  "ref": "mal/0426.png",
+  "crop": [
+   340,
+   200,
+   236,
+   200
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 515,
+     "y": 376,
+     "d": 134,
+     "flag": "PT",
+     "flagOff": {
+      "x": -0.42,
+      "y": 0
+     },
+     "eyes": {
+      "kind": "bored",
+      "look": 1,
+      "y": 0.05,
+      "open": 0.35
+     },
+     "weapon": {
+      "kind": "rapier",
+      "angle": -2.05,
+      "side": -1,
+      "knob": "#3C8E2F",
+      "y": 0.1
+     },
+     "sx": 1.05,
+     "sy": 0.95
+    }
+   }
+  ]
+ },
+ "ita300_it": {
+  "ref": "ita/0300.png",
+  "crop": [
+   30,
+   280,
+   190,
+   160
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 122,
+     "y": 420,
+     "d": 125,
+     "flag": "IT",
+     "eyes": {
+      "kind": "shock",
+      "look": 1,
+      "y": 0.02
+     },
+     "sx": 1.08,
+     "sy": 0.93
+    }
+   }
+  ]
+ },
+ "ita300_es": {
+  "ref": "ita/0300.png",
+  "crop": [
+   90,
+   130,
+   200,
+   220
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 185,
+     "y": 335,
+     "d": 130,
+     "flag": "ES",
+     "hat": "morion",
+     "eyes": {
+      "kind": "angry",
+      "look": 0.4,
+      "y": 0.2,
+      "brow": 1
+     },
+     "weapon": {
+      "kind": "rapier",
+      "angle": -0.6,
+      "side": 1,
+      "knob": "#C81D1E"
+     }
+    }
+   }
+  ]
+ },
+ "ita300_at": {
+  "ref": "ita/0300.png",
+  "crop": [
+   360,
+   210,
+   190,
+   190
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 455,
+     "y": 385,
+     "d": 132,
+     "flag": "AT",
+     "hat": "tyrolean",
+     "eyes": {
+      "kind": "shock",
+      "look": -0.7,
+      "y": -0.05
+     },
+     "flagOff": {
+      "x": 0,
+      "y": -0.095
+     }
+    }
+   }
+  ]
+ },
+ "ita300_fr": {
+  "ref": "ita/0300.png",
+  "crop": [
+   230,
+   110,
+   190,
+   190
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 315,
+     "y": 292,
+     "d": 115,
+     "flag": "FR",
+     "hat": "bicorne",
+     "eyes": {
+      "kind": "shock",
+      "look": 0.3,
+      "y": 0.0
+     },
+     "weapon": {
+      "kind": "rapier",
+      "angle": -0.9,
+      "side": 1,
+      "knob": "#2A56C8"
+     }
+    }
+   }
+  ]
+ },
+ "mal590_card": {
+  "ref": "mal/0590.png",
+  "crop": [
+   130,
+   80,
+   330,
+   390
+  ],
+  "S": 2,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 285,
+     "y": 448,
+     "d": 228,
+     "flag": "MY",
+     "hat": "tanjak",
+     "hatScale": 1.0,
+     "eyes": {
+      "kind": "angry",
+      "look": 0,
+      "y": 0.1,
+      "tilt": 19,
+      "scale": 1.1
+     },
+     "weapon": {
+      "kind": "keris",
+      "angle": -1.62,
+      "side": 1,
+      "knob": "#F2B22D",
+      "y": -0.06
+     },
+     "sx": 1.04,
+     "sy": 0.96
+    }
+   }
+  ]
+ },
+ "mal735_nl": {
+  "ref": "mal/0735.png",
+  "crop": [
+   70,
+   170,
+   200,
+   200
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 170,
+     "y": 346,
+     "d": 160,
+     "flag": "NL",
+     "eyes": {
+      "kind": "bored",
+      "look": 0.6,
+      "y": 0.07,
+      "brow": 0,
+      "tilt": -12
+     },
+     "weapon": {
+      "kind": "cutlass",
+      "angle": -1.5,
+      "side": 1,
+      "extend": 0
+     },
+     "rot": -0.14,
+     "sx": 0.96,
+     "sy": 1.04
+    }
+   }
+  ]
+ },
+ "mal735_my": {
+  "ref": "mal/0735.png",
+  "crop": [
+   360,
+   100,
+   215,
+   270
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 465,
+     "y": 350,
+     "d": 140,
+     "flag": "MY",
+     "hat": "tanjak",
+     "eyes": {
+      "kind": "bored",
+      "look": -0.5,
+      "y": 0.07
+     },
+     "sx": 1.2,
+     "sy": 0.83,
+     "rot": 0.05,
+     "hatSeat": 0.1
+    }
+   }
+  ]
+ },
+ "mal648_pt": {
+  "ref": "mal/0648.png",
+  "crop": [
+   290,
+   230,
+   286,
+   170
+  ],
+  "S": 3,
+  "items": [
+   {
+    "t": "ball",
+    "b": {
+     "x": 432,
+     "y": 365,
+     "d": 152,
+     "sx": 1.48,
+     "sy": 0.68,
+     "flag": "PT",
+     "flagOff": {
+      "x": -0.4,
+      "y": 0
+     },
+     "eyes": {
+      "kind": "bored",
+      "look": 0.6,
+      "y": 0.0
+     },
+     "blur": {
+      "x": 30,
+      "y": 0
+     }
+    }
+   }
+  ]
+ }
+}
