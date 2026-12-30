@@ -2,7 +2,7 @@
 (function () {
   const CB = window.CB;
   CB.keyframes = function () {
-    const B = CB.beats, TL = CB.TL, F = CB.F, L = id => CB.lines.find(l => l.id === id); const kf = []; const add = (name, t, note) => kf.push({ name, t: +t.toFixed(4), note });
+    const B = CB.beats, TL = CB.TL, F = CB.F, V = CB.V, L = id => CB.lines.find(l => l.id === id); const kf = []; const add = (name, t, note) => kf.push({ name, t: +t.toFixed(4), note });
     const fr = 1 / 60;
     const en = id => { const e = TL.entry[id]; return B.at(B.idx(e.land + 1e-6) - e.n); };
     add('hook_card', 0.62, 'comment screenshot hook, Indonesia idle');
@@ -25,10 +25,14 @@
     add('unlock_headgear', TL.unlock[1] + 0.3, 'blangkon + golden garuda crest');
     add('unlock_weapons', TL.unlock[2] + 0.3, 'keris + bambu runcing');
     add('riser_peak', TL.drop - 0.05, 'riser peak, screen darkest');
-    add('drop_flash', TL.drop + 0.008, 'HARD DROP white-out frame');
-    add('drop_flash_decay', TL.drop + 0.1, 'HARD DROP flash decaying + MERDEKA');
-    add('drop_after', TL.drop + 0.2, 'shake + shock rings, rivals charge');
-    F.hits.forEach((h, i) => { const w = h.wave === 1 ? 'w1' : h.wave === 2 ? 'w2' : 'fin'; add(`hit${String(i).padStart(2, '0')}_${w}_${h.kind}_${h.defs.map(d => d.id).join('')}`, h.t + 0.012, `impact peak ${h.t.toFixed(3)} ${h.kind}${h.final ? ' FINISHER' : ''}`); });
+    TL.regions.forEach((r, i) => add('region_unlock_' + ['sumatra', 'java_nusa', 'kalimantan', 'sulawesi_maluku_papua'][i], r + 0.28, 'Indonesia territory unlocks region by region on the beat'));
+    add('card_flash', TL.drop + 0.06, 'MERDEKA title card (only speedline moment) drop flash');
+    add('card_mid', TL.drop + 0.45, 'MERDEKA title card');
+    add('card_end', TL.cardEnd - 0.05, 'MERDEKA title card last frame before whip');
+    F.hits.forEach((h, i) => { const w = h.wave === 1 ? 'w1' : h.wave === 2 ? 'w2' : 'fin'; const nm = String(i).padStart(2, '0'); const d0 = h.defs[0];
+      if (i > 0 && V.len(V.sub(h.camT.f, F.hits[i - 1].camT.f)) > 700) add(`whip${nm}`, h.t - 0.09, `whip pan between islands before hit ${i}`);
+      add(`hit${nm}_${w}_${h.kind}_${h.defs.map(d => d.id).join('')}`, h.t + 0.012, `impact peak ${h.t.toFixed(3)} ${h.kind}${h.final ? ' FINISHER' : ''}${h.slow ? ' SLOW-MO' : ''}`);
+      if (i < 12 || i % 5 === 0) add(`fly${nm}_${d0.id}`, h.t + h.hs + Math.min(0.35, d0.tf * 0.55), `knocked-back ${d0.id} in flight / bouncing to the next island`); });
     add('gap_ready', (TL.gapA + TL.gapB) / 2, 'bass gap: ready pose / push-in');
     add('drop2_flash', TL.drop2 + 0.03, 'SECOND DROP: wave 2 begins');
     add('white_out', F.finalT + 0.9, 'finisher white-out fading, slow-mo debris');
@@ -48,6 +52,8 @@
     add('outro_final', TL.finalBeat + 0.5, 'clean held final pose');
     return kf;
   };
+  CB.renderMapOnly = function (o) { const ctx = CB.ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.fillStyle = CB.OCEAN; ctx.fillRect(0, 0, 1080, 1920);
+    const f = 1080 / (60 * CB.mapK), c = CB.mapP(121, 3); ctx.save(); ctx.translate(540, 960); ctx.scale(f, f); ctx.translate(-c.x, -c.y); CB.drawGeoMap(ctx, { era: o.era, hi: o.hi, all: o.all, glow: !!o.glow, px: 1 / f }); ctx.restore(); };
   CB.hitstopSet = function (i) { const h = CB.F.hits[i]; return [h.t - 0.034, h.t + 0.004, h.t + 0.025, h.t + h.hs - 0.004, h.t + h.hs + 0.03].map(x => +x.toFixed(4)); };
 
   CB.sfxEvents = function () {

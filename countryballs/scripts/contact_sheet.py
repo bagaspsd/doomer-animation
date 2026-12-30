@@ -3,7 +3,7 @@
 import sys, glob, os
 from PIL import Image, ImageDraw, ImageFont
 d = sys.argv[1] if len(sys.argv) > 1 else 'out/key'
-files = sorted(f for f in glob.glob(d + '/[0-9][0-9]_*.png'))
+files = sorted((f for f in glob.glob(d + '/[0-9]*_*.png')), key=lambda f: int(os.path.basename(f).split('_')[0]))
 cols, tw, th = 6, 360, 640
 try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 20)
 except: font = None

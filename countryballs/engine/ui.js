@@ -39,7 +39,7 @@
     let best = null; for (const l of CB.lines) { if (t >= l.t - 0.02 && t <= l.t + l.dur + 0.28) best = l; } return best;
   };
   CB.drawSubs = function (ctx, t, o = {}) {
-    const L = CB.activeLine(t); if (!L) return; const st = CB.style.subtitles;
+    const L = CB.activeLine(t); if (!L || L.id === 'p2') return; const st = CB.style.subtitles;
     const big = L.style === 'battle_cry' || L.style === 'shout';
     let size = big ? 128 : st.font_size_px; const age = t - L.t;
     const words = L.text.split(/\s+/).map(s => ({ s })); const total = words.reduce((a, w) => a + w.s.length + 1, 0); let acc = 0;

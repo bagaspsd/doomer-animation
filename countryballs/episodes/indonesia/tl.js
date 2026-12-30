@@ -27,7 +27,8 @@
     TL.finalBeat = (B.down.filter(x => x <= dur - 0.45).pop()) || B.beats.filter(x => x <= dur - 0.45).pop();
     TL.lastBeat = B.beats.filter(x => x <= dur - 0.2).pop();
     // beat-snapped unlock steps inside the build: map, headgear, weapons, drop
-    TL.unlock = [B.nth(d, -3), B.nth(d, -2), B.nth(d, -1)];
+    TL.unlock = [B.nth(d, -3), B.nth(d, -2), B.nth(d, -1)]; TL.regions = [B.nth(d, -4), B.nth(d, -3), B.nth(d, -2), B.nth(d, -1)];
+    TL.cardEnd = B.ceil(d + 0.88);
     TL.entry = {}; const L = id => CB.lines.find(l => l.id === id);
     TL.entry.NL = { land: B.floor(L('r1').t), n: 2, from: 'left' };
     TL.entry.PT = { land: B.floor(L('r3').t), n: 2, from: 'right' };
